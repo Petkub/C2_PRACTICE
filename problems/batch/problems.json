@@ -49,7 +49,7 @@
   "samples": 5
  },
  "108": {
-  "title": "พลิกเหรียญทั้งแถวทั้งหลัก",
+  "title": "พลิกเหรียญทั้งแถวทั้งคอลัมน์",
   "en": "Flipping Coins on a Board",
   "tier": 2,
   "dir": "01_Brute_Force_and_Implementation/8",
@@ -98,7 +98,7 @@
   "samples": 5
  },
  "115": {
-  "title": "สามใบเรขาคณิต",
+  "title": "ไพ่สามใบฤกษ์ดี",
   "en": "Geometric Card Triples",
   "tier": 2,
   "dir": "01_Brute_Force_and_Implementation/15",
@@ -112,7 +112,7 @@
   "samples": 5
  },
  "117": {
-  "title": "หอคอยชั้นที่ 47 กับพื้นที่ต้องปูให้เต็ม",
+  "title": "ชั้น 47 ปูพื้นให้เต็ม",
   "en": "Covering the Board with Pieces",
   "tier": 3,
   "dir": "01_Brute_Force_and_Implementation/17",
@@ -455,7 +455,7 @@
   "samples": 6
  },
  "406": {
-  "title": "ฮันเตอร์แรงก์ E กับบันไดเชือกแห่งหุบเหว",
+  "title": "ฮันเตอร์ rank E กับบันไดเชือกแห่งหุบเหว",
   "en": "Strength for the Rope Ladder",
   "tier": 1,
   "dir": "04_Binary_Search/6",
@@ -567,7 +567,7 @@
   "samples": 6
  },
  "502": {
-  "title": "nerf จนกว่าจะเข้าแถว",
+  "title": "เนิร์ฟจนกว่าจะเข้าแถว",
   "en": "Nerf Them Into Line",
   "tier": 1,
   "dir": "05_Greedy/2",
@@ -994,7 +994,7 @@
   "samples": 5
  },
  "803": {
-  "title": "สับไพ่ซ้ำ ๆ",
+  "title": "สับไพ่ซ้ำๆ",
   "en": "Repeated Shuffle",
   "tier": 1,
   "dir": "08_Divide_and_Conquer/3",
@@ -1498,7 +1498,7 @@
   "samples": 6
  },
  "1115": {
-  "title": "กัปตันกับคนจดคะแนน",
+  "title": "GM กับคนจดคะแนน",
   "en": "Captains and Scorekeepers",
   "tier": 2,
   "dir": "11_DP_III_Faster_Transitions/15",
@@ -1582,7 +1582,7 @@
   "samples": 6
  },
  "1207": {
-  "title": "วิทยุส่งต่อเป็นทอด ๆ",
+  "title": "วิทยุส่งต่อเป็นทอดๆ",
   "en": "Relaying the Radio Call",
   "tier": 1,
   "dir": "12_Graph_Traversal/7",
@@ -2038,7 +2038,7 @@
   "samples": 5
  },
  "1512": {
-  "title": "ขุมทรัพย์ต้องสาปหลังประตูมิติแรงก์ B",
+  "title": "ขุมทรัพย์ต้องสาปหลังประตูมิติ rank B",
   "en": "Mining Crews",
   "tier": 2,
   "dir": "15_Trees/12",
@@ -2253,7 +2253,7 @@
   "samples": 5
  },
  "1710": {
-  "title": "ฮันเตอร์แรงก์ S ก็เบิกได้ไม่เกินเพดาน",
+  "title": "ฮันเตอร์ rank S ก็เบิกได้ไม่เกินเพดาน",
   "en": "Capped Claims",
   "tier": 2,
   "dir": "17_Fenwick_and_Segment_Tree/10",
@@ -2449,7 +2449,7 @@
   "samples": 5
  },
  "1911": {
-  "title": "ฮันเตอร์แรงก์ E ผู้เฝ้าถนน",
+  "title": "ฮันเตอร์ rank E ผู้เฝ้าถนน",
   "en": "Lane Closures",
   "tier": 3,
   "dir": "19_Lazy_Segment_Tree/11",
@@ -2533,7 +2533,7 @@
   "samples": 6
  },
  "2011": {
-  "title": "ฮีลเลอร์แรงก์ E แห่งสถานีอนามัย",
+  "title": "ฮีลเลอร์ rank E แห่งสถานีอนามัย",
   "en": "Home Visits",
   "tier": 3,
   "dir": "20_Tree_DP/11",
@@ -2666,7 +2666,7 @@
   "samples": 5
  },
  "2206": {
-  "title": "ฮันเตอร์แรงก์ S แห่งตู้ไส้กรอก",
+  "title": "ฮันเตอร์ rank S แห่งตู้ไส้กรอก",
   "en": "The Inspector's K-th Stop",
   "tier": 2,
   "dir": "22_Euler_Tour/6",
@@ -2827,7 +2827,7 @@
   "samples": 6
  },
  "2405": {
-  "title": "ฮันเตอร์แรงก์ E ผู้ไม่เคยกลับมือเปล่า",
+  "title": "ฮันเตอร์ rank E ผู้ไม่เคยกลับมือเปล่า",
   "en": "Treasure in One-Way Tunnels",
   "tier": 2,
   "dir": "24_SCC_Bridges_and_Articulation_Points/5",
@@ -2925,7 +2925,7 @@
   "samples": 5
  },
  "2507": {
-  "title": "บันทึกคลื่นพลังแห่งประตูมิติแรงก์ S",
+  "title": "บันทึกคลื่นพลังแห่งประตูมิติ rank S",
   "en": "Short Stretch with Largest XOR",
   "tier": 2,
   "dir": "25_Trie/7",
@@ -3772,7 +3772,7 @@
   "samples": 5
  },
  "4402": {
-  "title": "แรงก์ช็อกหลังจบคัพ",
+  "title": "rank ช็อกหลังจบคัพ",
   "en": "Rating Shock After the Cup",
   "tier": 0,
   "dir": "M04/2",
@@ -3828,7 +3828,7 @@
   "samples": 6
  },
  "4504": {
-  "title": "ตารางไลฟ์ของสตรีมเมอร์ขี้แลค",
+  "title": "ตารางไลฟ์ของสตรีมเมอร์ขี้ lag",
   "en": "The Laggy Streamer's Schedule",
   "tier": 0,
   "dir": "M05/4",
@@ -3877,8 +3877,8 @@
   "samples": 5
  },
  "4605": {
-  "title": "เดี๋ยวก่อน ขอสลับวาระ",
-  "en": "Hold On, Reorder the Agenda",
+  "title": "ไม่รู้ ไม่สลับ",
+  "en": "Don't Know, Won't Swap",
   "tier": 0,
   "dir": "M06/5",
   "samples": 5

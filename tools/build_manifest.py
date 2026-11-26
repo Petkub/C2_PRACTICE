@@ -204,6 +204,7 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Christmas Tree Lamps': 'Christmas Fair Lamps',              # 22_Euler_Tour/11 (4.1.0 story pass)
     'Matching the Keys': 'Keys to the Sealed Scroll',            # 25_Trie/4 (4.1.0 story pass)
     'Reinforcing the Bridges': 'Will the Trucks Make It Across', # 28_Heavy_Light_Decomposition/2 (4.1.0 story pass)
+    'Hold On, Reorder the Agenda': "Don't Know, Won't Swap",     # M06/5 (teacher review 2026-11-25)
 }
 REPLACED_FILE = os.path.join(REPO, "tools", "replaced.json")   # old English title -> "NN_Name/n" (C2_PRACTICE_SRC bank/)
 
