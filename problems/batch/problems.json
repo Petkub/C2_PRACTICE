@@ -3883,9 +3883,9 @@
   "dir": "M06/5",
   "samples": 5
  },
- "4606": {
-  "title": "สกิลรีเซ็ตทุกเควสต์",
-  "en": "Skills Reset Every Quest",
+ "5206": {
+  "title": "ถ้าสายเส้นนี้ราคาเท่านี้ล่ะ",
+  "en": "What If This Cable Cost That?",
   "tier": 0,
   "dir": "M06/6",
   "samples": 5
@@ -4098,6 +4098,48 @@
   "en": "Tidying the Congratulation Signs",
   "tier": 0,
   "dir": "M11/6",
+  "samples": 5
+ },
+ "5201": {
+  "title": "ซ้อมหนีไฟวันแรก",
+  "en": "Fire Drill on Day One",
+  "tier": 0,
+  "dir": "M12/1",
+  "samples": 5
+ },
+ "5202": {
+  "title": "โบกมือให้คนบังเวที",
+  "en": "Wave at Whoever Blocks the Stage",
+  "tier": 0,
+  "dir": "M12/2",
+  "samples": 5
+ },
+ "5203": {
+  "title": "เชือกนำทางสองฝั่งลำธาร",
+  "en": "Guide Ropes Across the Stream",
+  "tier": 0,
+  "dir": "M12/3",
+  "samples": 5
+ },
+ "5204": {
+  "title": "เส้นตัดไอติมคืนควิซ",
+  "en": "Ice Cream Line on Quiz Night",
+  "tier": 0,
+  "dir": "M12/4",
+  "samples": 5
+ },
+ "5205": {
+  "title": "รื้อเต็นท์ใหญ่เช้าวันกลับ",
+  "en": "Taking Down the Big Tent",
+  "tier": 0,
+  "dir": "M12/5",
+  "samples": 5
+ },
+ "4606": {
+  "title": "สกิลรีเซ็ตทุกเควสต์",
+  "en": "Skills Reset Every Quest",
+  "tier": 0,
+  "dir": "M12/6",
   "samples": 5
  }
 }

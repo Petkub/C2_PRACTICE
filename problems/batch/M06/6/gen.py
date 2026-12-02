@@ -1,101 +1,153 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(4606)
-MAXN, MAXQ, MAXC, MAXT = 100, 100000, 10**9, 10**9
+random.seed(460606)
+MAXN, MAXM, MAXQ, MAXW = 2000, 5000, 200000, 10 ** 9
+R = random.random
 tests = []
 
 
-def add(n, study, trails, queries):
-    m, q = len(trails), len(queries)
-    assert 1 <= n <= MAXN and 0 <= m <= n * (n - 1) // 2 and 1 <= q <= MAXQ
-    assert len(study) == 4 and all(0 <= x <= MAXT for x in study)
-    seen = set()
-    for u, v, c, t in trails:
-        assert 1 <= u <= n and 1 <= v <= n and u != v and 1 <= c <= MAXC and 1 <= t <= 4
-        key = (min(u, v), max(u, v))
-        assert key not in seen
-        seen.add(key)
-    assert all(1 <= s <= n and 1 <= e <= n for s, e in queries)
-    tests.append(f"{n} {m} {q}\n" + " ".join(map(str, study)) + "\n"
-                 + "".join(f"{u} {v} {c} {t}\n" for u, v, c, t in trails)
-                 + "".join(f"{s} {e}\n" for s, e in queries))
+def ri(lo, hi):
+    return lo + int(R() * (hi - lo + 1))
 
 
-def graph(n, m, clo, chi, terr=(1, 2, 3, 4), tw=None, comps=1):
-    group = [i % comps for i in range(n + 1)]
-    pairs = [(u, v) for u in range(1, n + 1) for v in range(u + 1, n + 1) if group[u] == group[v]]
-    m = min(m, len(pairs))
-    trails = []
-    for u, v in random.sample(pairs, m):
-        if random.random() < 0.5:
-            u, v = v, u
-        trails.append((u, v, random.randint(clo, chi), random.choices(terr, tw)[0]))
-    return trails
+def add(n, edges, queries):
+    m, q = len(edges), len(queries)
+    assert 2 <= n <= MAXN and 1 <= m <= MAXM and 1 <= q <= MAXQ
+    for u, v, w in edges:
+        assert 1 <= u <= n and 1 <= v <= n and u != v and 1 <= w <= MAXW
+    for e, c in queries:
+        assert 1 <= e <= m and 1 <= c <= MAXW
+    parts = [f"{n} {m} {q}\n"]
+    parts += [f"{u} {v} {w}\n" for u, v, w in edges]
+    parts += [f"{e} {c}\n" for e, c in queries]
+    tests.append("".join(parts))
 
 
-def path(n, clo, chi):
-    order = random.sample(range(1, n + 1), n)
-    return [(order[i], order[i + 1], random.randint(clo, chi), random.randint(1, 4)) for i in range(n - 1)]
+def shuffled(n, tree, extra):
+    lab = list(range(1, n + 1))
+    random.shuffle(lab)
+    items = [(u, v, w, 1) for u, v, w in tree] + [(u, v, w, 0) for u, v, w in extra]
+    random.shuffle(items)
+    edges, flag = [], []
+    for u, v, w, t in items:
+        a, b = lab[u - 1], lab[v - 1]
+        if R() < 0.5:
+            a, b = b, a
+        edges.append((a, b, w))
+        flag.append(t)
+    return edges, flag
 
 
-def queries(n, q, same=0.02):
+def tree_shape(n, kind):
+    if kind == "path":
+        return [0, 0] + [i - 1 for i in range(2, n + 1)]
+    if kind == "star":
+        return [0, 0] + [1] * (n - 1)
+    if kind == "deep":
+        return [0, 0] + [max(1, i - ri(1, 3)) for i in range(2, n + 1)]
+    return [0, 0] + [ri(1, i - 1) for i in range(2, n + 1)]
+
+
+def planted(n, m, kind, tw, xw, span=None):
+    par = tree_shape(n, kind)
+    tree = [(i, par[i], ri(*tw)) for i in range(2, n + 1)]
+    extra = []
+    while len(tree) + len(extra) < m:
+        u = ri(1, n)
+        if span is None:
+            v = ri(1, n)
+        else:
+            v = min(n, max(1, u + ri(-span, span)))
+        if u != v:
+            extra.append((u, v, ri(*xw)))
+    return shuffled(n, tree, extra)
+
+
+def random_graph(n, m, wl, wh, connected=True):
+    tree = [(i, ri(1, i - 1), ri(wl, wh)) for i in range(2, n + 1)] if connected else []
+    extra = []
+    while len(tree) + len(extra) < m:
+        u, v = ri(1, n), ri(1, n)
+        if u != v:
+            extra.append((u, v, ri(wl, wh)))
+    edges, _ = shuffled(n, tree, extra)
+    return edges
+
+
+def rand_queries(m, q, cl, ch):
+    return [(ri(1, m), ri(cl, ch)) for _ in range(q)]
+
+
+def aimed_queries(edges, flag, q, hi):
+    tr = [i + 1 for i in range(len(edges)) if flag[i]]
+    nt = [i + 1 for i in range(len(edges)) if not flag[i]] or tr
     out = []
     for _ in range(q):
-        s = random.randint(1, n)
-        out.append((s, s) if random.random() < same else (s, random.randint(1, n)))
+        x = R()
+        if x < 0.45:
+            e = tr[int(R() * len(tr))]
+            w = edges[e - 1][2]
+            c = ri(w, MAXW) if R() < 0.5 else ri(w, min(MAXW, hi))
+        elif x < 0.6:
+            e = tr[int(R() * len(tr))]
+            c = ri(1, edges[e - 1][2])
+        elif x < 0.9:
+            e = nt[int(R() * len(nt))]
+            c = ri(1, edges[e - 1][2])
+        else:
+            e = nt[int(R() * len(nt))]
+            c = ri(edges[e - 1][2], MAXW)
+        out.append((e, c))
     return out
 
 
-def rnd4(lo, hi):
-    return [random.randint(lo, hi) for _ in range(4)]
+add(4, [(1, 2, 3), (2, 3, 5), (3, 4, 4), (1, 3, 6)], [(4, 2), (1, 1), (3, 6)])
+add(5, [(1, 2, 4), (2, 3, 2), (1, 3, 5), (3, 4, 6), (4, 5, 3), (4, 5, 8)], [(4, 20), (6, 1), (2, 5), (3, 4)])
+add(3, [(1, 2, 5), (2, 3, 5), (3, 1, 5)], [(3, 1), (2, 3)])
+add(6, [(1, 2, 7), (2, 3, 3), (3, 4, 8), (4, 5, 2), (5, 6, 6), (1, 6, 9), (2, 5, 5)], [(7, 8), (6, 4), (1, 9)])
+add(5, [(1, 2, 4), (2, 3, 1), (3, 4, 9), (4, 5, 2), (3, 5, 9)], [(3, 3), (5, 8), (4, 9)])
 
 
-add(6, [4, 1, 6, 2], [(1, 2, 3, 1), (2, 3, 3, 1), (1, 4, 2, 2), (4, 3, 2, 3), (3, 5, 1, 1)],
-    [(1, 3), (1, 5), (2, 6), (6, 6)])
-add(4, [10, 0, 0, 0], [(1, 2, 1, 1), (2, 4, 1, 1), (1, 3, 5, 2), (3, 4, 5, 3)], [(1, 4), (4, 1)])
-add(1, [5, 5, 5, 5], [], [(1, 1)])
-add(3, [0, 0, 0, 0], [(1, 2, 7, 4), (2, 3, 8, 4), (1, 3, 20, 2)], [(1, 3), (3, 2), (2, 1)])
-add(5, [100, 1, 1, 1], [(1, 2, 2, 1), (2, 3, 2, 2), (3, 4, 2, 3), (4, 5, 2, 4), (1, 5, 50, 1)],
-    [(1, 5), (5, 3)])
+add(2, [(1, 2, 5), (2, 1, 3), (1, 2, 9)], [(2, 10), (2, 4), (1, 1), (3, 2), (2, 1), (1, 6)])
+add(8, random_graph(8, 14, 1, 5), rand_queries(14, 60, 1, 6))
+e, f = planted(10, 18, "random", (1, 50), (51, 100))
+add(10, e, aimed_queries(e, f, 80, 120))
+add(6, [(1, 2, 4), (2, 3, 7), (3, 1, 2), (4, 5, 3), (5, 6, 6), (6, 4, 8), (1, 3, 9)], rand_queries(7, 10, 1, 30))
+e, f = planted(12, 11, "random", (1, 1000), (1, 1))
+add(12, e, rand_queries(11, 50, 1, 2000))
+add(30, random_graph(30, 60, 10 ** 8, MAXW), rand_queries(60, 300, 1, MAXW))
+e, f = planted(50, 120, "deep", (5 * 10 ** 8, 7 * 10 ** 8), (7 * 10 ** 8 + 1, MAXW))
+add(50, e, aimed_queries(e, f, 500, MAXW))
 
-add(2, [0, 0, 0, 0], [(1, 2, MAXC, 3)], [(1, 2), (2, 1), (2, 2)])
-add(2, [3, 3, 3, 3], [], [(1, 2)])
-n = 6
-add(n, rnd4(0, 20), graph(n, 15, 1, 10), queries(n, 30))
-n = 8
-add(n, rnd4(0, 50), graph(n, 12, 1, 20), queries(n, 50))
-n = 10
-add(n, rnd4(0, MAXT), graph(n, 25, 1, MAXC, comps=2), queries(n, 60))
-n = 12
-add(n, [1000, 1000, 1000, 1000], graph(n, 40, 1, 300), queries(n, 80))
-n = 15
-add(n, rnd4(0, 100), path(n, 1, 30), queries(n, 80))
-n = 20
-add(n, rnd4(0, 1000), graph(n, 60, 1, 400), queries(n, 100))
-n = 30
-add(n, rnd4(0, MAXT), graph(n, 200, 1, MAXC), queries(n, 150))
+e, f = planted(300, 800, "path", (1, 10 ** 6), (10 ** 6 + 1, 2 * 10 ** 6), span=60)
+add(300, e, aimed_queries(e, f, 2000, 3 * 10 ** 6))
+add(400, random_graph(400, 1000, 1, 4), rand_queries(1000, 1500, 1, 5))
+e, f = planted(1000, 3000, "random", (1, 10 ** 9 // 2), (10 ** 9 // 2 + 1, MAXW))
+add(1000, e, aimed_queries(e, f, 20000, MAXW))
 
-N, Q = MAXN, MAXQ
-FULL = N * (N - 1) // 2
-add(N, rnd4(0, MAXT), graph(N, FULL, 1, MAXC), queries(N, Q))
-add(N, [MAXT] * 4, graph(N, FULL, MAXC - 1000, MAXC), queries(N, Q))
-add(N, rnd4(0, 1000), graph(N, 3000, 1, 1000), queries(N, Q))
-add(N, [0, 0, 0, 0], graph(N, 2500, 1, MAXC), queries(N, Q))
-add(N, rnd4(10**8, MAXT), graph(N, 4500, 1, 10**6, tw=[10, 1, 1, 1]), queries(N, Q))
-add(N, [MAXT, 1, 1, MAXT], graph(N, 4000, 1, 10**7), queries(N, Q))
-add(N, rnd4(0, MAXT), graph(N, 3000, 1, MAXC, comps=3), queries(N, Q))
-trails = path(N, MAXC - 10, MAXC) + graph(N, 2500, MAXC // 2, MAXC)
-seen, uniq = set(), []
-for u, v, c, t in trails:
-    key = (min(u, v), max(u, v))
-    if key not in seen:
-        seen.add(key)
-        uniq.append((u, v, c, t))
-add(N, rnd4(0, 10**6), uniq, queries(N, Q))
-add(N, rnd4(0, 10**5), graph(N, FULL, 1, 10**5, tw=[1, 1, 1, 5]), queries(N, Q))
-add(N, rnd4(MAXT // 2, MAXT), graph(N, 3500, 1, MAXC // 1000), queries(N, Q))
-add(N, rnd4(0, 50), graph(N, 2000, 1, 100), queries(N, Q))
+add(MAXN, random_graph(MAXN, MAXM, 1, MAXW), rand_queries(MAXM, MAXQ, 1, MAXW))
+e, f = planted(MAXN, MAXM, "random", (1, 5 * 10 ** 8), (5 * 10 ** 8 + 1, MAXW))
+add(MAXN, e, aimed_queries(e, f, MAXQ, MAXW))
+e, f = planted(MAXN, MAXM, "path", (1, 10 ** 6), (10 ** 6 + 1, 10 ** 7))
+add(MAXN, e, aimed_queries(e, f, MAXQ, 2 * 10 ** 7))
+add(MAXN, random_graph(MAXN, MAXM, 1, 3), rand_queries(MAXM, MAXQ, 1, 4))
+e, f = planted(MAXN, MAXN - 1 + 50, "deep", (1, 10 ** 8), (10 ** 8 + 1, 10 ** 9))
+add(MAXN, e, aimed_queries(e, f, MAXQ, MAXW))
+e, f = planted(MAXN, MAXN - 1, "random", (1, MAXW), (1, 1))
+add(MAXN, e, rand_queries(MAXN - 1, MAXQ, 1, MAXW))
+add(MAXN, [(u, v, MAXW) for u, v, _ in random_graph(MAXN, MAXM, 1, 1)],
+    [(ri(1, MAXM), MAXW if R() < 0.7 else ri(1, MAXW)) for _ in range(MAXQ)])
+half = MAXN // 2
+left = random_graph(half, MAXM // 2, 1, MAXW)
+right = [(u + half, v + half, w) for u, v, w in random_graph(half, MAXM // 2, 1, MAXW)]
+add(MAXN, left + right, rand_queries(MAXM, MAXQ, 1, MAXW))
+e, f = planted(MAXN, MAXM, "star", (1, 10 ** 6), (10 ** 6 + 1, MAXW))
+add(MAXN, e, aimed_queries(e, f, MAXQ, MAXW))
+e, f = planted(MAXN, MAXM, "path", (10 ** 8, 2 * 10 ** 8), (2 * 10 ** 8 + 1, 3 * 10 ** 8), span=5)
+add(MAXN, e, aimed_queries(e, f, MAXQ, 4 * 10 ** 8))
+e, f = planted(MAXN, MAXM, "deep", (1, 10 ** 9 // 2), (10 ** 9 // 2 + 1, MAXW), span=MAXN)
+add(MAXN, e, aimed_queries(e, f, MAXQ, MAXW))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

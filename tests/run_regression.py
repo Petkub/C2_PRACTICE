@@ -838,7 +838,7 @@ def next_version(v):
 def make_next_release(tmp, version=None):
     """A copy of the repo as a later release that changes topic 3: problems 2 and 9 are re-titled, 3, 6 and 8 are
     replaced by new problems, 4 and 5 swap places, and the old problem 6 moves to a new slot 21. In the Mixed sets
-    (plans/V4_MIXED_FOLDER.md): a new set after the last one (now 00_Mixed/M12, a copy of M11's data and PDFs with
+    (plans/V4_MIXED_FOLDER.md): a new set after the last one (now 00_Mixed/M13, a copy of M12's data and PDFs with
     new titles) and problem 4 of the second set re-titled.
     Returns (repo2, the old English titles {slot: title})."""
     version = version or next_version(build_version())

@@ -5,12 +5,13 @@ organised by topic. **4.0.0 is the first release students get** (no student has 
 code for older layouts; plans `C2_PRACTICE_SRC/plans/V4_RESTRUCTURE.md` and `V4_LAYOUT.md`): English numbered topic
 folders in study order (`01_Brute_Force_and_Implementation` ... `33_Mo_Algorithm`), in three groups (Core 01-14 with
 20 problems, Intermediate 15-25 with 12 (15 has 20, 17 has 15), Advanced (TOI) 26-33 with 12), plus the
-group **Mixed**: 11 sets of 6 problems with no topic label (student folders `00_Mixed/M01` ... `00_Mixed/M11`: one
+group **Mixed**: 12 sets of 6 problems with no topic label (student folders `00_Mixed/M01` ... `00_Mixed/M12`: one
 folder `00_Mixed/` at the top of the package, plans `V4_MIXED_FOLDER.md`; `sets.json` "dir" stays `M01` and the test
-data stays in `problems/batch/M01/`; set numbers 41-51, `sets.json` "group": "Mixed", tier 0 = no level shown;
+data stays in `problems/batch/M01/`; set numbers 41-52, `sets.json` "group": "Mixed", tier 0 = no level shown;
 nothing a student sees may name a topic or technique, `00_Mixed/README.txt` included: `is_mixed`, `set_label`,
 `set_folder`, `MIXED_ROOT`, `MIXED_DIR` in `judge.py`; regression `test_mixed_sets`). Problem id =
-100 * topic + n. `sets.json` gives each topic's `set` number, `dir`, `group` and problem ids; the judge looks a topic
+100 * topic + n, except a problem that moved to another Mixed set: it keeps its id (4606 is M12/6; the new
+M06/6 is 5206; source meta.json "id", C2_MOCK_SRC/plans/COVERAGE_MST_TIMELINE.md). `sets.json` gives each topic's `set` number, `dir`, `group` and problem ids; the judge looks a topic
 up by its number and recognises a topic folder by its two-digit prefix. In the judge, the data files and options keep
 the mock-exam names (`sets.json`, `--set K`): a "set" here is a topic.
 The student package has **one folder per problem**: `04_Binary_Search/05/04-05.cpp` (the student's code) and

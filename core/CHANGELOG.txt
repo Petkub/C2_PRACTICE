@@ -1,5 +1,20 @@
 POSN Practice Judge - changes
 
+4.4.0  ชุดฝึกรวมใหม่ M12 · โจทย์ใหม่ 6 ข้อ · M06/6 เดิมย้ายไปเป็น M12/6 · ถ้อยคำชัดขึ้นใน 4 ข้อ
+       - ชุดฝึกรวมใหม่ 00_Mixed/M12 (ชุดฝึกรวมมี 12 ชุดแล้ว) และโจทย์ใหม่ 6 ข้อ ไฟล์โค้ดของข้อใหม่เริ่มเป็นไฟล์ว่าง
+         A new Mixed set, 00_Mixed/M12 (12 Mixed sets now), and 6 new problems; their code files start empty:
+           M12/1 ซ้อมหนีไฟวันแรก, M12/2 โบกมือให้คนบังเวที, M12/3 เชือกนำทางสองฝั่งลำธาร,
+           M12/4 เส้นตัดไอติมคืนควิซ, M12/5 รื้อเต็นท์ใหญ่เช้าวันกลับ, M06/6 ถ้าสายเส้นนี้ราคาเท่านี้ล่ะ
+       - โจทย์ M06/6 เดิม (สกิลรีเซ็ตทุกเควสต์) ย้ายไปเป็น M12/6 และ M06/6 เป็นโจทย์ใหม่
+         เมื่อสั่งตรวจครั้งถัดไป ไฟล์โค้ดของคุณจะย้ายตามโจทย์ไปเองโดยอัตโนมัติ และ judge จะแสดงรายการที่ย้ายหนึ่งครั้ง
+         คะแนนที่เคยได้ยังอยู่กับโจทย์ข้อเดิม
+         The old M06/6 (Skills Reset Every Quest) moves to M12/6, and M06/6 is a new problem. On your next
+         judge run your code moves with its problem automatically, and the judge prints the move once. Your
+         scores stay with their problems.
+       - เนื้อเรื่องหรือถ้อยคำชัดขึ้นใน 4 ข้อ: M03/5, M05/4, M08/4, M12/6 ตัวโจทย์ ขอบเขต ตัวอย่าง และชุดทดสอบไม่เปลี่ยน
+         Clearer stories or wording in M03/5, M05/4, M08/4 and M12/6. Problems, limits, samples and tests are
+         unchanged.
+
 4.3.0  เนื้อเรื่องใหม่และถ้อยคำชัดขึ้นในโจทย์จำนวนมาก · โจทย์ 56 ข้อมีชื่อใหม่ · ขอบเขตและชุดทดสอบของ 9 ข้อเปลี่ยน
        - โจทย์จำนวนมากมีเนื้อเรื่องใหม่และถ้อยคำที่ชัดขึ้น ตัวโจทย์ ขอบเขต และตัวอย่างไม่เปลี่ยน ยกเว้นข้อที่ระบุไว้ด้านล่าง
          New stories and clearer wording in many statements: character and party names, terms (คอลัมน์, แชท,
