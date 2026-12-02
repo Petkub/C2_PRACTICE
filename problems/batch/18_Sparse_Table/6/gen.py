@@ -2,7 +2,7 @@
 import os, random
 
 random.seed(180006)
-MAXN, MAXQ, MAXV = 200_000, 200_000, 10**9
+MAXN, MAXQ, MAXV = 500_000, 200_000, 10**9
 tests = []
 
 
@@ -60,17 +60,39 @@ add(40, s, queries(2000, 40, 2000, 0.3, 0.3))
 s = [ri(1, MAXV) for _ in range(2000)]
 add(2000, s, queries(2000, 2000, 2000, 0.3, 0.3))
 
+N2 = 200_000
+s = [MAXV] * N2
+add(N2 // 3, s, queries(N2, N2 // 3, 50_000, 0.8))
+s = list(range(1, N2 + 1))
+add(1000, s, queries(N2, 1000, 130_000, 0.8))
+
+
+def strong_runs(n, k, runs):
+    s = [1] * n
+    for i in range(runs):
+        ln = min(n, k + ri(0, k + 2))
+        edge = n // 8
+        lo = ri(1, edge) if i % 4 == 0 else ri(n - edge, n) if i % 4 == 1 else ri(1, n)
+        lo = max(1, min(lo, n - ln + 1))
+        d = ri(2, 9)
+        for x in range(lo - 1, lo - 1 + ln):
+            s[x] = d
+    return s
+
+
+def weak_points(n, cnt):
+    s = [9] * n
+    for _ in range(cnt):
+        s[ri(0, n - 1)] = ri(1, 8)
+    return s
+
+
 N = MAXN
-for k, q in ((1, 120_000), (2, 120_000), (50, 120_000), (700, 120_000), (N // 2, 110_000), (5000, 120_000)):
-    add(k, [ri(1, 999_999) for _ in range(N)], queries(N, k, q, 0.8))
-s = [MAXV] * N
-add(N // 3, s, queries(N, N // 3, 50_000, 0.8))
-s = list(range(1, N + 1))
-add(1000, s, queries(N, 1000, 130_000, 0.8))
-s = [ri(1, 999_999) for _ in range(N)]
-for i in range(0, N, 300):
-    s[i] = 1
-add(300, s, queries(N, 300, 120_000, 0.8, 0.2))
+BIGQ = 140_000
+for k, runs in ((1, 300), (2, 300), (3, 200), (5, 200), (30, 120), (300, 60)):
+    add(k, strong_runs(N, k, runs), queries(N, k, BIGQ, 0.9, 0.05))
+for k in (50, 700, 2000, 5000):
+    add(k, weak_points(N, 3 * N // k), queries(N, k, BIGQ, 0.9, 0.05))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

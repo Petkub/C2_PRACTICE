@@ -104,6 +104,11 @@ add([(-C, 0), (C, 0), (0, -C), (0, C)],
     [(random.randint(-C, C), random.randint(-C, C), random.randint(10 ** 9, 13 * 10 ** 8)) for _ in range(3000)])
 add(T, [nowhere() for _ in range(MAXN - 4)] + [near(0), near(1), near(2), near(3)])
 
+
+add(T, filler(MAXN - 4, ["o", 0, 1, 2]) + [near(3)] + filler(3, ["o"]))
+add(T, filler(MAXN - 4, ["o", 1, 2, 3]) + [near(0)] + filler(3, ["o"]))
+add(T, filler(MAXN, ["v", "o", 0, 2, 3]))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

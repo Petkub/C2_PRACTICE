@@ -109,14 +109,14 @@ case(5000, "path", 8000, 0.7, MAXV, top=2500, p_top=0.5)
 
 case(MAXN, "path", MAXQ, 0.3, MAXV, top=2000, p_top=0.95, ahi=99)
 case(MAXN, "path", MAXQ, 0.3, MAXV, top=100, p_top=0.95, ahi=99)
-case(MAXN, "deep", MAXQ, 0.3, MAXV, top=2000, p_top=0.95, ahi=99)
+case(MAXN, "deep", MAXQ, 0.1, MAXV, top=1, p_top=0.9, ahi=99)
 case(MAXN, "caterpillar", MAXQ, 0.3, MAXV, top=3000, p_top=0.95, ahi=99)
 case(MAXN, "broom", MAXQ, 0.3, 1000, top=20_000, p_top=0.95)
-case(MAXN, "chains", MAXQ, 0.3, MAXV, top=200, p_top=0.95, ahi=99)
+case(MAXN, "chains", MAXQ, 0.3, MAXV, top=20, p_top=0.95, ahi=99)
 case(MAXN, "star", MAXQ, 0.3, 1000, top=1, p_top=0.9)
-case(MAXN, "binary", MAXQ, 0.3, 1000, top=3, p_top=0.95)
+case(MAXN, "binary", MAXQ, 0.2, 1000, top=1, p_top=0.95)
 case(MAXN, "random", MAXQ, 0.3, 1000, top=1, p_top=0.9)
-case(MAXN, "deep", MAXQ, 0.2, MAXV, top=50, p_top=0.97, ahi=99)
+case(MAXN, "deep", MAXQ, 0.05, MAXV, top=1, p_top=0.97, ahi=99)
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

@@ -14,7 +14,7 @@
   "samples": 5
  },
  "103": {
-  "title": "แผง switch ไฟ",
+  "title": "แผง switch",
   "en": "Switch Panel",
   "tier": 1,
   "dir": "01_Brute_Force_and_Implementation/3",
@@ -99,7 +99,7 @@
  },
  "115": {
   "title": "ไพ่สามใบฤกษ์ดี",
-  "en": "Geometric Card Triples",
+  "en": "Auspicious Card Triples",
   "tier": 2,
   "dir": "01_Brute_Force_and_Implementation/15",
   "samples": 5
@@ -126,7 +126,7 @@
   "samples": 6
  },
  "119": {
-  "title": "ขนสินค้าสี่สิบชิ้น",
+  "title": "ขนของสี่สิบชิ้น",
   "en": "Forty Items on One Plane",
   "tier": 3,
   "dir": "01_Brute_Force_and_Implementation/19",
@@ -350,7 +350,7 @@
   "samples": 5
  },
  "311": {
-  "title": "ผนึกจัตุรัสแห่งดุลยภาพ",
+  "title": "ภารกิจลับจัตุรัสสมดุล",
   "en": "Balanced Squares",
   "tier": 2,
   "dir": "03_Prefix_Sums_and_Two_Pointers/11",
@@ -399,7 +399,7 @@
   "samples": 5
  },
  "318": {
-  "title": "ตรายางต้องสาปแห่งขาวและดำ",
+  "title": "ตรายางกลับสี",
   "en": "Inverting Stamp",
   "tier": 3,
   "dir": "03_Prefix_Sums_and_Two_Pointers/18",
@@ -1120,8 +1120,8 @@
   "samples": 5
  },
  "901": {
-  "title": "เดินเก็บผลไม้ในสวน",
-  "en": "Orchard Path",
+  "title": "เดินเก็บ Rupee ในทุ่งหญ้า",
+  "en": "Rupee Meadow",
   "tier": 1,
   "dir": "09_DP_I_Foundations/1",
   "samples": 6
@@ -1190,7 +1190,7 @@
   "samples": 5
  },
  "911": {
-  "title": "ผู้ย้อนกาลแห่งตลาดหุ้น (รอบที่ 99)",
+  "title": "เข็มทิศชี้กำไรของกัปตันแจ็ค",
   "en": "Trading with Rest",
   "tier": 2,
   "dir": "09_DP_I_Foundations/11",
@@ -1225,15 +1225,15 @@
   "samples": 6
  },
  "916": {
-  "title": "เดินในนาขั้นบันได",
-  "en": "Terraced Rice Fields",
+  "title": "Gyrosphere ไหลลงเนิน",
+  "en": "Gyrosphere Downhill",
   "tier": 2,
   "dir": "09_DP_I_Foundations/16",
   "samples": 5
  },
  "917": {
-  "title": "คนเก็บผลไม้สองคน",
-  "en": "Two Pickers",
+  "title": "ทางลัดไปไร่เห็ด",
+  "en": "Shortcut to Mushrooms",
   "tier": 3,
   "dir": "09_DP_I_Foundations/17",
   "samples": 6
@@ -1421,7 +1421,7 @@
   "samples": 6
  },
  "1104": {
-  "title": "กระดานต้องสาปของเทพเจ้าขี้เบื่อ",
+  "title": "กระดานท้าดวลของดุ๊ก",
   "en": "Diagonal Leaps",
   "tier": 1,
   "dir": "11_DP_III_Faster_Transitions/4",
@@ -1498,8 +1498,8 @@
   "samples": 6
  },
  "1115": {
-  "title": "GM กับคนจดคะแนน",
-  "en": "Captains and Scorekeepers",
+  "title": "ไกด์กับคนนับหัว",
+  "en": "Guides and Headcounters",
   "tier": 2,
   "dir": "11_DP_III_Faster_Transitions/15",
   "samples": 6
@@ -1519,7 +1519,7 @@
   "samples": 6
  },
  "1118": {
-  "title": "ราชันย์พ่อค้าผู้ย้อนเวลา",
+  "title": "ขายแร่ให้บีเดิล",
   "en": "Selling Crates Over K Days",
   "tier": 3,
   "dir": "11_DP_III_Faster_Transitions/18",
@@ -1561,8 +1561,8 @@
   "samples": 6
  },
  "1204": {
-  "title": "หมากกระโดดบนกระดานน้ำท่วม",
-  "en": "Leaper on a Flooded Board",
+  "title": "กระโดดข้าม Dead Marshes",
+  "en": "Leaping the Dead Marshes",
   "tier": 1,
   "dir": "12_Graph_Traversal/4",
   "samples": 6
@@ -1589,14 +1589,14 @@
   "samples": 6
  },
  "1208": {
-  "title": "นับเส้นทางถนนทางเดียว",
+  "title": "นับเส้นทางไป Isla de Muerta",
   "en": "Counting One-Way Routes",
   "tier": 2,
   "dir": "12_Graph_Traversal/8",
   "samples": 6
  },
  "1209": {
-  "title": "ผนึกวงล้อแห่งประตูใต้ดิน",
+  "title": "วงล้อรหัสของห้องควบคุมเก่า",
   "en": "Multi-Wheel Combination Lock",
   "tier": 2,
   "dir": "12_Graph_Traversal/9",
@@ -1631,8 +1631,8 @@
   "samples": 6
  },
  "1214": {
-  "title": "เกิดใหม่ต่างโลกเป็นกบที่เบรกไม่เป็น",
-  "en": "Leaping to a Standstill",
+  "title": "ซิดจอดเรือเหาะไม่เป็น",
+  "en": "Landing the Highwind",
   "tier": 2,
   "dir": "12_Graph_Traversal/14",
   "samples": 6
@@ -1890,7 +1890,7 @@
   "samples": 6
  },
  "1411": {
-  "title": "ผู้พิทักษ์รังแห่งหุบเขานกเพลิง",
+  "title": "แบ่งเขตรังที่ฟาร์ม Chocobo",
   "en": "Grouping Nests",
   "tier": 2,
   "dir": "14_DSU_and_MST/11",
@@ -1932,8 +1932,8 @@
   "samples": 5
  },
  "1417": {
-  "title": "จักรพรรดิขี้งกแห่งดาราจักร",
-  "en": "Cheap Tunnels Between Stars",
+  "title": "ขุดอุโมงค์ใน Moria",
+  "en": "Cheap Tunnels in Moria",
   "tier": 3,
   "dir": "14_DSU_and_MST/17",
   "samples": 5
@@ -1953,7 +1953,7 @@
   "samples": 5
  },
  "1420": {
-  "title": "กฎแปลกของเทศบาล",
+  "title": "กฎแปลกของสภาโจรสลัด",
   "en": "The Council's Strange Rule",
   "tier": 3,
   "dir": "14_DSU_and_MST/20",
@@ -1974,8 +1974,8 @@
   "samples": 6
  },
  "1503": {
-  "title": "ราชันย์แห่งเนินเขาผู้ไม่เคยได้ขึ้นกระเช้า",
-  "en": "Parcels on the Hillside",
+  "title": "ส่งพัสดุบน Death Mountain",
+  "en": "Parcels on Death Mountain",
   "tier": 1,
   "dir": "15_Trees/3",
   "samples": 5
@@ -2038,8 +2038,8 @@
   "samples": 5
  },
  "1512": {
-  "title": "ขุมทรัพย์ต้องสาปหลังประตูมิติ rank B",
-  "en": "Mining Crews",
+  "title": "ทองต้องสาปแห่ง Isla de Muerta",
+  "en": "Treasure Crews",
   "tier": 2,
   "dir": "15_Trees/12",
   "samples": 5
@@ -2750,7 +2750,7 @@
   "samples": 5
  },
  "2306": {
-  "title": "ถามทางในเมืองตุ๊กตุ๊กบุรี",
+  "title": "ถามทางในเมืองบางหลุม",
   "en": "Ring Road Town",
   "tier": 2,
   "dir": "23_LCA_and_Binary_Lifting/6",
@@ -2960,7 +2960,7 @@
   "samples": 5
  },
  "2512": {
-  "title": "มหากาพย์เลขทะเบียนแห่งตุ๊กตุ๊กบุรี",
+  "title": "มหากาพย์เลขทะเบียนแห่งบางหลุม",
   "en": "Mex After Flips",
   "tier": 3,
   "dir": "25_Trie/12",
@@ -3639,15 +3639,15 @@
   "samples": 5
  },
  "4101": {
-  "title": "ขอลงจากดอยที",
-  "en": "Get Me Off This Hill",
+  "title": "ซองค่าสมาชิก",
+  "en": "The Membership Envelopes",
   "tier": 0,
   "dir": "M01/1",
   "samples": 5
  },
  "4102": {
-  "title": "บึงพิษรอบที่ 9,999",
-  "en": "Poison Swamp Attempt 9999",
+  "title": "รอบนี้รอดแน่",
+  "en": "Surely This Time",
   "tier": 0,
   "dir": "M01/2",
   "samples": 5
@@ -3660,78 +3660,78 @@
   "samples": 5
  },
  "4104": {
-  "title": "โชว์แมตช์ 3 ต่อ 3 งบหมด",
-  "en": "The Budget 3v3 Showmatch",
+  "title": "พิธีกรจำเป็น",
+  "en": "The Stand-In Hosts",
   "tier": 0,
   "dir": "M01/4",
   "samples": 5
  },
  "4105": {
-  "title": "ผู้กล้าที่เกลียดการเดิน",
-  "en": "The Hero Who Hates Walking",
+  "title": "ลิฟต์สำหรับครูเท่านั้น",
+  "en": "Teachers Only Elevator",
   "tier": 0,
   "dir": "M01/5",
   "samples": 5
  },
  "4106": {
-  "title": "ขุดอีกแล้ว ท่วมอีกแล้ว",
-  "en": "Dug Again, Flooded Again",
+  "title": "น้ำท่วมหน้าโรงเรียน",
+  "en": "Flooded Outside School",
   "tier": 0,
   "dir": "M01/6",
   "samples": 5
  },
  "4201": {
-  "title": "ไม่ได้ Sus แค่ AFK",
-  "en": "Not Sus, Just AFK",
+  "title": "เวรทำความสะอาด",
+  "en": "Cleaning Duty",
   "tier": 0,
   "dir": "M02/1",
   "samples": 5
  },
  "4202": {
-  "title": "ตะโกนเชียร์คั่นเพลง",
-  "en": "Chant Between the Songs",
+  "title": "พิธีกรคั่นเพลง",
+  "en": "Emcees Between Songs",
   "tier": 0,
   "dir": "M02/2",
   "samples": 5
  },
  "4203": {
-  "title": "ขุดเหรียญก่อนโดนตัดไฟ",
-  "en": "Mine Before the Power Cut",
+  "title": "อ่านให้ทันก่อนไฟดับ",
+  "en": "Before the Lights Go Out",
   "tier": 0,
   "dir": "M02/3",
   "samples": 5
  },
  "4204": {
-  "title": "สกิลเดียวที่ได้คือตัดผนึก",
-  "en": "My Only Skill Is Seal Breaking",
+  "title": "ตะโกนชื่อท่า",
+  "en": "Shouting the Skill Name",
   "tier": 0,
   "dir": "M02/4",
   "samples": 5
  },
  "4205": {
-  "title": "เงินไม่พอซื้อปืนอีกแล้ว",
-  "en": "Broke Again Before the Round",
+  "title": "เหรัญญิกคนใหม่",
+  "en": "The New Class Treasurer",
   "tier": 0,
   "dir": "M02/5",
   "samples": 5
  },
  "4206": {
-  "title": "จงแตกเถิด กระจกแห่งล็อบบี้!",
-  "en": "While the Final Is Paused",
+  "title": "คู่แล็บจับฉลาก",
+  "en": "Lab Partners by Lottery",
   "tier": 0,
   "dir": "M02/6",
   "samples": 5
  },
  "4301": {
-  "title": "ศึกสุดท้ายของกองทัพสกินเริ่มต้น",
-  "en": "Last Stand of the Default Skin Army",
+  "title": "ประตูปิดเจ็ดโมงครึ่ง",
+  "en": "The Gate Closes at 7:30",
   "tier": 0,
   "dir": "M03/1",
   "samples": 5
  },
  "4302": {
-  "title": "เหรียญปั่นตามกัน",
-  "en": "Coins That Pump Together",
+  "title": "ซื้อตามคลิป",
+  "en": "Buying What the Clips Say",
   "tier": 0,
   "dir": "M03/2",
   "samples": 5
@@ -3765,29 +3765,29 @@
   "samples": 5
  },
  "4401": {
-  "title": "ไล่ทองนำให้ถึงเป้า",
-  "en": "Chasing the Gold Lead",
+  "title": "คะแนนนำถึงเป้าเมื่อไร",
+  "en": "When Will the Lead Get There?",
   "tier": 0,
   "dir": "M04/1",
   "samples": 5
  },
  "4402": {
-  "title": "rank ช็อกหลังจบคัพ",
-  "en": "Rating Shock After the Cup",
+  "title": "จัดอันดับแบบเทียบคู่",
+  "en": "Ranked Pair by Pair",
   "tier": 0,
   "dir": "M04/2",
   "samples": 5
  },
  "4403": {
-  "title": "สเปกคอมที่ไม่เคยครบ",
-  "en": "The Parts List Keeps Growing",
+  "title": "รายการของที่ไม่เคยครบ",
+  "en": "The Wishlist Keeps Growing",
   "tier": 0,
   "dir": "M04/3",
   "samples": 5
  },
  "4404": {
-  "title": "เกิดใหม่เป็นถาดหมุนในโรงเตี๊ยม",
-  "en": "Reincarnated as a Lazy Susan",
+  "title": "ถาดหมุนโต๊ะจีน",
+  "en": "The Lazy Susan",
   "tier": 0,
   "dir": "M04/4",
   "samples": 6
@@ -3800,22 +3800,22 @@
   "samples": 5
  },
  "4406": {
-  "title": "แถวแฟนคลับเลขนำโชค",
-  "en": "Lucky Palindrome Fan Line",
+  "title": "แถวถ่ายรูปเลขนำโชค",
+  "en": "The Lucky Number Photo Line",
   "tier": 0,
   "dir": "M04/6",
   "samples": 6
  },
  "4501": {
-  "title": "คัมภีร์ไฟล์ของ AI ผู้ไม่เคยลังเล",
-  "en": "Grimoire of the AI Who Never Hesitates",
+  "title": "ไฟล์เซฟหายไปไหน",
+  "en": "Where Did My Save Go?",
   "tier": 0,
   "dir": "M05/1",
   "samples": 5
  },
  "4502": {
-  "title": "ชุดลงทุน Stonks and Pray",
-  "en": "The Stonks and Pray Bundle",
+  "title": "ชุดเสบียงติวสอบ",
+  "en": "The Exam Snack Bundle",
   "tier": 0,
   "dir": "M05/2",
   "samples": 6
@@ -3828,22 +3828,22 @@
   "samples": 6
  },
  "4504": {
-  "title": "ตารางไลฟ์ของสตรีมเมอร์ขี้ lag",
-  "en": "The Laggy Streamer's Schedule",
+  "title": "ตารางอ่านสอบฉบับเพชร",
+  "en": "Pet's Study Plan",
   "tier": 0,
   "dir": "M05/4",
   "samples": 5
  },
  "4505": {
-  "title": "ศิษย์ถือเป้าทั้งสำนัก",
-  "en": "The Whole Dojo Holds Targets",
+  "title": "น้องรหัสปลายสาย",
+  "en": "Last in the Line",
   "tier": 0,
   "dir": "M05/5",
   "samples": 6
  },
  "4506": {
-  "title": "ส่งของให้ทันงานมีตแฟน",
-  "en": "Deliveries Before the Fan Meet",
+  "title": "ปั่นส่งของขวัญปิดเทอม",
+  "en": "The Gift Run Before the Break",
   "tier": 0,
   "dir": "M05/6",
   "samples": 5
@@ -3863,22 +3863,22 @@
   "samples": 5
  },
  "4603": {
-  "title": "ตัดเข้าโฆษณาตอนเข้าเส้นชัย",
-  "en": "Ad Break at the Finish Line",
+  "title": "ตัดภาพตอนเข้าเส้นชัย",
+  "en": "Cut Away at the Finish Line",
   "tier": 0,
   "dir": "M06/3",
   "samples": 5
  },
  "4604": {
-  "title": "สามเหรียญกับการ์ดจอใบเดียว",
-  "en": "Three Coins, One Tired GPU",
+  "title": "พาร์ตไทม์สามร้าน",
+  "en": "Three Part-Time Jobs",
   "tier": 0,
   "dir": "M06/4",
   "samples": 5
  },
  "4605": {
-  "title": "ไม่รู้ ไม่สลับ",
-  "en": "Don't Know, Won't Swap",
+  "title": "เพดานสลับวาระ",
+  "en": "The Swap Ceiling",
   "tier": 0,
   "dir": "M06/5",
   "samples": 5
@@ -3891,8 +3891,8 @@
   "samples": 5
  },
  "4701": {
-  "title": "เมื่อ router งีบกลางระเบียง",
-  "en": "Routers Napping in the Hallway",
+  "title": "ลำโพงงีบกลางอัฒจันทร์",
+  "en": "Speakers Napping on the Stands",
   "tier": 0,
   "dir": "M07/1",
   "samples": 5
@@ -3905,29 +3905,29 @@
   "samples": 5
  },
  "4703": {
-  "title": "พรสองกองของผู้กล้าต่างโลก",
-  "en": "Two Piles of Isekai Blessings",
+  "title": "พรสองกองของตัวเอก",
+  "en": "Two Piles of Blessings",
   "tier": 0,
   "dir": "M07/3",
   "samples": 5
  },
  "4704": {
-  "title": "ตอนใหม่มาแล้ว บอกต่อด่วน",
-  "en": "Word of the New Chapter Spreads",
+  "title": "ข่าวเลื่อนสอบ บอกต่อด่วน",
+  "en": "Exam Delay: Pass It On",
   "tier": 0,
   "dir": "M07/4",
   "samples": 5
  },
  "4705": {
-  "title": "ยื้อประชุมทีละเก้าอี้",
-  "en": "Stalling the Meeting Seat by Seat",
+  "title": "เลื่อนหนีในคาบลีลาศ",
+  "en": "Dodging in Dance Class",
   "tier": 0,
   "dir": "M07/5",
   "samples": 5
  },
  "4706": {
-  "title": "รอในล็อบบี้จนไฟมอด",
-  "en": "Lobby Wait Kills the Hype",
+  "title": "รอคนครบจนงานกร่อย",
+  "en": "Waiting Kills the Party",
   "tier": 0,
   "dir": "M07/6",
   "samples": 5
@@ -3940,50 +3940,50 @@
   "samples": 5
  },
  "4802": {
-  "title": "ลูกโซ่น้ำอุ่นในกลุ่มผู้ปกครอง",
-  "en": "The Warm Water Chain Message",
+  "title": "แชร์ลูกโซ่ในกลุ่มผู้ปกครอง",
+  "en": "The Ponzi Chain in the Parents' Chat",
   "tier": 0,
   "dir": "M08/2",
   "samples": 5
  },
  "4803": {
   "title": "727 เลขประจำคู่",
-  "en": "The Ship Number 727",
+  "en": "727, the Duo's Number",
   "tier": 0,
   "dir": "M08/3",
   "samples": 5
  },
  "4804": {
-  "title": "ธงบนยอดเขาบล็อก",
-  "en": "Flags on the Block Peaks",
+  "title": "ธงรูปภูเขาในขบวนพาเหรด",
+  "en": "Mountain-Shaped Flags in the Parade",
   "tier": 0,
   "dir": "M08/4",
   "samples": 5
  },
  "4805": {
-  "title": "สูตรเข้ารอบของแฟนกะเพรา",
-  "en": "Copium Math for the Playoffs",
+  "title": "สูตรเข้ารอบของห้องเพชร",
+  "en": "Our Room's Playoff Math",
   "tier": 0,
   "dir": "M08/5",
   "samples": 5
  },
  "4806": {
-  "title": "นักดาบระดับ F กับอนิเมะงบหมด",
-  "en": "The F-Rank Swordsman's Zero-Budget Anime",
+  "title": "ตัดคลิปฉากดวลส่งประกวด",
+  "en": "Cutting the Duel Clips",
   "tier": 0,
   "dir": "M08/6",
   "samples": 5
  },
  "4901": {
-  "title": "ป้ายไฟชมรมต้องสมมาตร",
+  "title": "ป้ายไฟชุมนุมต้องสมมาตร",
   "en": "The Club's Symmetric LED Sign",
   "tier": 0,
   "dir": "M09/1",
   "samples": 5
  },
  "4902": {
-  "title": "ม็อดต้องสาป แบ่งร่างไม่รู้จบ",
-  "en": "The Cursed Mod of Endless Splitting",
+  "title": "สไลม์ต้องสาป แบ่งร่างไม่รู้จบ",
+  "en": "The Cursed Slime of Endless Splitting",
   "tier": 0,
   "dir": "M09/2",
   "samples": 5
@@ -3996,22 +3996,22 @@
   "samples": 6
  },
  "4904": {
-  "title": "ซ้อม แข่ง หรือพัก",
-  "en": "Train, Play or Rest",
+  "title": "ซ้อม ส่ง หรือพัก",
+  "en": "Practice, Submit or Rest",
   "tier": 0,
   "dir": "M09/4",
   "samples": 4
  },
  "4905": {
-  "title": "จัดการ์ดจอมือสองเป็นชุด",
-  "en": "Bundling the Ex-Mining Cards",
+  "title": "จัดหนังสือบริจาคเป็นชุด",
+  "en": "Bundling the Donated Books",
   "tier": 0,
   "dir": "M09/5",
   "samples": 5
  },
  "4906": {
-  "title": "ย้ายพรรคพร้อมคะแนนนิยม",
-  "en": "Party Hopping with Popularity",
+  "title": "คะแนนนิยมพรรคนักเรียน",
+  "en": "Student Party Popularity",
   "tier": 0,
   "dir": "M09/6",
   "samples": 5
@@ -4031,8 +4031,8 @@
   "samples": 5
  },
  "5003": {
-  "title": "ดูด้วยกันห้ามมีใครงอน",
-  "en": "A Watch Party Without Sulking",
+  "title": "เที่ยวด้วยกันห้ามมีใครงอน",
+  "en": "A Trip Plan Without Sulking",
   "tier": 0,
   "dir": "M10/3",
   "samples": 5
@@ -4052,22 +4052,22 @@
   "samples": 5
  },
  "5006": {
-  "title": "อันดับสดของทีมกะเพรา",
-  "en": "Team Kaprao's Live Rank",
+  "title": "อันดับสดในแรลลี่ปิดภาค",
+  "en": "Live Ranks in the Term-End Rally",
   "tier": 0,
   "dir": "M10/6",
   "samples": 5
  },
  "5101": {
   "title": "บัตรห้องซ้อมจากสปอนเซอร์",
-  "en": "Sponsor Scrim Passes",
+  "en": "Practice-Room Passes from the Sponsor",
   "tier": 0,
   "dir": "M11/1",
   "samples": 5
  },
  "5102": {
-  "title": "เกาะลอยฟ้าเก็บน้ำฝน",
-  "en": "Rain on the Sky Island",
+  "title": "ดาดฟ้าเก็บน้ำฝน",
+  "en": "Catching Rain on the Rooftop",
   "tier": 0,
   "dir": "M11/2",
   "samples": 5
@@ -4087,15 +4087,15 @@
   "samples": 5
  },
  "5105": {
-  "title": "ดูโฆษณาก่อนย้ายเหรียญ",
-  "en": "Watch the Ad, Then Move the Coin",
+  "title": "ดูคลิปซ้อมก่อนย้ายคิว",
+  "en": "Watch the Rehearsal, Then Move the Act",
   "tier": 0,
   "dir": "M11/5",
   "samples": 5
  },
  "5106": {
-  "title": "จัดป้ายหาเสียงให้เป็นระเบียบ",
-  "en": "Tidying the Campaign Signs",
+  "title": "จัดป้ายแสดงความยินดีให้เป็นระเบียบ",
+  "en": "Tidying the Congratulation Signs",
   "tier": 0,
   "dir": "M11/6",
   "samples": 5

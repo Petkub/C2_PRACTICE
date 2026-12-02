@@ -2,8 +2,8 @@
 import os, random
 
 random.seed(450004)
-MAXN = 6000
-MAXK = 2500
+MAXN = 10000
+MAXK = 4000
 MAXA = 10 ** 6
 MAXB = 10 ** 4
 tests = []

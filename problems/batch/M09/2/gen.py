@@ -5,7 +5,7 @@ random.seed(490003)
 MAXN = 100000
 MAXK = 10 ** 9
 MAXA = 10 ** 9
-MAXQ = 50000
+MAXQ = 80000
 CAP = 400000
 tests = []
 

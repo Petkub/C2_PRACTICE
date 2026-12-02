@@ -67,6 +67,24 @@ def rnd_ops(init, q, p_ins, p_del, new_val, k_kind="any"):
     return ops
 
 
+def front_ops(q, size, p_ins, p_del, new_small):
+    mine = []
+    ops = []
+    for _ in range(q):
+        r = random.random()
+        if r < p_ins:
+            v = new_small()
+            ops.append((1, v))
+            mine.append(v)
+            size += 1
+        elif r < p_ins + p_del and mine:
+            ops.append((2, mine.pop()))
+            size -= 1
+        else:
+            ops.append((3, ri(1, size)))
+    return ops
+
+
 add([5, 1, 4, 1, 3], [(3, 2), (1, 2), (3, 3), (2, 1), (3, 1)])
 add([7, 7, 7], [(2, 7), (3, 2), (1, 9), (3, 3)])
 add([MAXV], [(2, MAXV), (1, 1), (3, 1)])
@@ -89,17 +107,27 @@ init = [ri(1, MAXV) for _ in range(N)]
 add(init, rnd_ops(init, Q, 0.7, 0.25, lambda: ri(1, 99), "high"))
 init = [ri(MAXV - 999, MAXV) for _ in range(N)]
 add(init, rnd_ops(init, Q, 0.5, 0.4, lambda: ri(1, 999), "high"))
-init = [ri(1, MAXV) for _ in range(N)]
-add(init, rnd_ops(init, Q, 0.3, 0.3, lambda: ri(1, MAXV)))
+init = [ri(300_000, MAXV) for _ in range(N)]
+low = [250_000]
+
+
+def smaller():
+    low[0] -= 1
+    return low[0]
+
+
+add(init, front_ops(Q, N, 0.5, 0.42, smaller))
 init = [MAXV] * N
 add(init, rnd_ops(init, Q, 0.45, 0.45, lambda: random.choice((1, 1, 1, MAXV)), "mid"))
 init = list(range(MAXV - N + 1, MAXV + 1))
 random.shuffle(init)
-add(init, [(1, 1) if k % 2 == 0 else (3, N + k // 2 + 1) for k in range(Q)])
-init = [ri(1, 3) for _ in range(N)]
-add(init, rnd_ops(init, Q, 0.4, 0.4, lambda: ri(1, 3)))
+add(init, [(3, N + k - k // 5) if k % 5 == 4 else (1, 1) for k in range(Q)])
+init = [ri(2, 3) for _ in range(N)]
+add(init, front_ops(Q, N, 0.46, 0.44, lambda: 1))
+init = [ri(1000, MAXV) for _ in range(N)]
+add(init, front_ops(Q, N, 0.47, 0.43, lambda: ri(1, 5)))
 init = [1]
-add(init, rnd_ops(init, Q, 0.6, 0.1, lambda: ri(1, MAXV)))
+add(init, rnd_ops(init, 20_000, 0.6, 0.1, lambda: ri(1, MAXV)))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

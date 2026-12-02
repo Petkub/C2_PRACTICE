@@ -204,7 +204,64 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Christmas Tree Lamps': 'Christmas Fair Lamps',              # 22_Euler_Tour/11 (4.1.0 story pass)
     'Matching the Keys': 'Keys to the Sealed Scroll',            # 25_Trie/4 (4.1.0 story pass)
     'Reinforcing the Bridges': 'Will the Trucks Make It Across', # 28_Heavy_Light_Decomposition/2 (4.1.0 story pass)
-    'Hold On, Reorder the Agenda': "Don't Know, Won't Swap",     # M06/5 (teacher review 2026-11-25)
+    'Hold On, Reorder the Agenda': 'The Swap Ceiling',     # M06/5 (teacher review 2026-11-25) (round 2: was "Don't Know, Won't Swap")
+    # C2 review round 2 (2026-11-30, REVIEW_ROUND2_APPLY.md): new stories and titles
+    'Geometric Card Triples': 'Auspicious Card Triples',    # 01_Brute_Force_and_Implementation/15
+    'Orchard Path': 'Rupee Meadow',    # 09_DP_I_Foundations/1
+    'Terraced Rice Fields': 'Gyrosphere Downhill',    # 09_DP_I_Foundations/16
+    'Two Pickers': 'Shortcut to Mushrooms',    # 09_DP_I_Foundations/17
+    'Captains and Scorekeepers': 'Guides and Headcounters',    # 11_DP_III_Faster_Transitions/15
+    'Leaping to a Standstill': 'Landing the Highwind',    # 12_Graph_Traversal/14
+    'Leaper on a Flooded Board': 'Leaping the Dead Marshes',    # 12_Graph_Traversal/4
+    'Cheap Tunnels Between Stars': 'Cheap Tunnels in Moria',    # 14_DSU_and_MST/17
+    'Mining Crews': 'Treasure Crews',    # 15_Trees/12
+    'Parcels on the Hillside': 'Parcels on Death Mountain',    # 15_Trees/3
+    'Get Me Off This Hill': 'The Membership Envelopes',    # 41_Mixed_M01/1
+    'Poison Swamp Attempt 9999': 'Surely This Time',    # 41_Mixed_M01/2
+    'The Budget 3v3 Showmatch': 'The Stand-In Hosts',    # 41_Mixed_M01/4
+    'The Hero Who Hates Walking': 'Teachers Only Elevator',    # 41_Mixed_M01/5
+    'Dug Again, Flooded Again': 'Flooded Outside School',    # 41_Mixed_M01/6
+    'Not Sus, Just AFK': 'Cleaning Duty',    # 42_Mixed_M02/1
+    'Chant Between the Songs': 'Emcees Between Songs',    # 42_Mixed_M02/2
+    'Mine Before the Power Cut': 'Before the Lights Go Out',    # 42_Mixed_M02/3
+    'My Only Skill Is Seal Breaking': 'Shouting the Skill Name',    # 42_Mixed_M02/4
+    'Broke Again Before the Round': 'The New Class Treasurer',    # 42_Mixed_M02/5
+    'While the Final Is Paused': 'Lab Partners by Lottery',    # 42_Mixed_M02/6
+    'Last Stand of the Default Skin Army': 'The Gate Closes at 7:30',    # 43_Mixed_M03/1
+    'Coins That Pump Together': 'Buying What the Clips Say',    # 43_Mixed_M03/2
+    'Chasing the Gold Lead': 'When Will the Lead Get There?',    # 44_Mixed_M04/1
+    'Rating Shock After the Cup': 'Ranked Pair by Pair',    # 44_Mixed_M04/2
+    'The Parts List Keeps Growing': 'The Wishlist Keeps Growing',    # 44_Mixed_M04/3
+    'Reincarnated as a Lazy Susan': 'The Lazy Susan',    # 44_Mixed_M04/4
+    'Lucky Palindrome Fan Line': 'The Lucky Number Photo Line',    # 44_Mixed_M04/6
+    'Grimoire of the AI Who Never Hesitates': 'Where Did My Save Go?',    # 45_Mixed_M05/1
+    'The Stonks and Pray Bundle': 'The Exam Snack Bundle',    # 45_Mixed_M05/2
+    "The Laggy Streamer's Schedule": "Pet's Study Plan",    # 45_Mixed_M05/4
+    'The Whole Dojo Holds Targets': 'Last in the Line',    # 45_Mixed_M05/5
+    'Deliveries Before the Fan Meet': 'The Gift Run Before the Break',    # 45_Mixed_M05/6
+    'Ad Break at the Finish Line': 'Cut Away at the Finish Line',    # 46_Mixed_M06/3
+    'Three Coins, One Tired GPU': 'Three Part-Time Jobs',    # 46_Mixed_M06/4
+    "Don't Know, Won't Swap": 'The Swap Ceiling',    # 46_Mixed_M06/5
+    'Routers Napping in the Hallway': 'Speakers Napping on the Stands',    # 47_Mixed_M07/1
+    'Two Piles of Isekai Blessings': 'Two Piles of Blessings',    # 47_Mixed_M07/3
+    'Word of the New Chapter Spreads': 'Exam Delay: Pass It On',    # 47_Mixed_M07/4
+    'Stalling the Meeting Seat by Seat': 'Dodging in Dance Class',    # 47_Mixed_M07/5
+    'Lobby Wait Kills the Hype': 'Waiting Kills the Party',    # 47_Mixed_M07/6
+    'The Warm Water Chain Message': "The Ponzi Chain in the Parents' Chat",    # 48_Mixed_M08/2
+    'The Ship Number 727': "727, the Duo's Number",    # 48_Mixed_M08/3
+    'Flags on the Block Peaks': 'Mountain-Shaped Flags in the Parade',    # 48_Mixed_M08/4
+    'Copium Math for the Playoffs': "Our Room's Playoff Math",    # 48_Mixed_M08/5
+    "The F-Rank Swordsman's Zero-Budget Anime": 'Cutting the Duel Clips',    # 48_Mixed_M08/6
+    'The Cursed Mod of Endless Splitting': 'The Cursed Slime of Endless Splitting',    # 49_Mixed_M09/2
+    'Train, Play or Rest': 'Practice, Submit or Rest',    # 49_Mixed_M09/4
+    'Bundling the Ex-Mining Cards': 'Bundling the Donated Books',    # 49_Mixed_M09/5
+    'Party Hopping with Popularity': 'Student Party Popularity',    # 49_Mixed_M09/6
+    'A Watch Party Without Sulking': 'A Trip Plan Without Sulking',    # 50_Mixed_M10/3
+    "Team Kaprao's Live Rank": 'Live Ranks in the Term-End Rally',    # 50_Mixed_M10/6
+    'Sponsor Scrim Passes': 'Practice-Room Passes from the Sponsor',    # 51_Mixed_M11/1
+    'Rain on the Sky Island': 'Catching Rain on the Rooftop',    # 51_Mixed_M11/2
+    'Watch the Ad, Then Move the Coin': 'Watch the Rehearsal, Then Move the Act',    # 51_Mixed_M11/5
+    'Tidying the Campaign Signs': 'Tidying the Congratulation Signs',    # 51_Mixed_M11/6
 }
 REPLACED_FILE = os.path.join(REPO, "tools", "replaced.json")   # old English title -> "NN_Name/n" (C2_PRACTICE_SRC bank/)
 

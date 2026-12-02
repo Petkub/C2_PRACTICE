@@ -3,7 +3,7 @@ import os, random
 from itertools import accumulate
 
 random.seed(44001)
-MAXN, MAXQ, MAXR, MAXC = 100_000, 100_000, 10**9, 10**14
+MAXN, MAXQ, MAXR, MAXC = 150_000, 150_000, 10**9, 10**14
 tests = []
 
 

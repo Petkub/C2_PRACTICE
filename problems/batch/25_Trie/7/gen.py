@@ -39,7 +39,7 @@ add(50, a)
 N = MAXN
 add(N, rnd(N, 0, MAXV))
 add(N // 2, rnd(N, 0, MAXV))
-add(N // 3, rnd(N, 0, 1023))
+add(N // 2, rnd(N, 0, 1023))
 a = [0] * N
 for _ in range(60):
     a[random.randrange(N)] = random.randint(1, MAXV)
@@ -49,13 +49,13 @@ a = rnd(N, 0, (1 << 12) - 1)
 a[1000] = (1 << 19)
 a[N - 1000] = (1 << 19) | ((1 << 12) - 1)
 add(N - 3000, a)
-add(N // 4, [random.choice([1 << 19, 1 << 18, 3]) for _ in range(N)])
+add(N // 2, [random.choice([1 << 19, 1 << 18, 3]) for _ in range(N)])
 add(150_000, rnd(N, 0, MAXV))
 
 add(N, [random.randint(0, MAXV) & ~1 for _ in range(N)])
 add(N - 1, [random.choice([1 << 19, 1 << 18, 3]) for _ in range(N)])
 
-for L, hi in [(N, (1 << 19) - 1), (N // 3, (1 << 19) - 1), (200_000, 1023), (N - 1, (1 << 19) - 1)]:
+for L, hi in [(N, (1 << 19) - 1), (N // 2, (1 << 19) - 1), (200_000, 1023), (N - 1, (1 << 19) - 1)]:
     a = rnd(N, 0, hi)
     a[0] = (1 << 19) | random.randint(0, (1 << 19) - 1)
     add(L, a)

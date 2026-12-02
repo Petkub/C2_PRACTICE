@@ -1,14 +1,26 @@
 POSN Practice Judge - changes
 
-4.2.1  ปรับถ้อยคำโจทย์ตามที่ครูตรวจ: ชื่อ คำศัพท์ และการจัดบรรทัด (โจทย์ ตัวอย่าง และ test ไม่เปลี่ยน)
-       - Statements updated after the teacher's review: character and party names, terms (คอลัมน์, แชท,
-         string, CEO, rank, set, bit, ...), clearer wording in some definitions and input sections
-         ("บรรทัดที่ i"), -1 written as code in output sections, a short story opening on some problems, and
-         better Thai line breaking in the PDFs.
-       - Problems, limits, sample data and tests are unchanged; only the wording of statements and sample
-         explanations changed.
-       - One problem has a new English title, so its PDF has a new name: 00_Mixed/M06/5 Don't Know, Won't Swap.
-         Your code file stays where it is.
+4.3.0  เนื้อเรื่องใหม่และถ้อยคำชัดขึ้นในโจทย์จำนวนมาก · โจทย์ 56 ข้อมีชื่อใหม่ · ขอบเขตและชุดทดสอบของ 9 ข้อเปลี่ยน
+       - โจทย์จำนวนมากมีเนื้อเรื่องใหม่และถ้อยคำที่ชัดขึ้น ตัวโจทย์ ขอบเขต และตัวอย่างไม่เปลี่ยน ยกเว้นข้อที่ระบุไว้ด้านล่าง
+         New stories and clearer wording in many statements: character and party names, terms (คอลัมน์, แชท,
+         string, CEO, rank, set, bit, ...), definitions and input sections ("บรรทัดที่ i"), -1 written as code
+         in output sections, and better Thai line breaking in the PDFs. Problems, limits and samples are
+         unchanged, except the limit changes listed below.
+       - โจทย์ 56 ข้อมีชื่อใหม่ (หัวข้อ 01-15 จำนวน 10 ข้อ และชุด Mixed 46 ข้อ) ไฟล์ PDF ของข้อนั้นจึงมีชื่อใหม่
+         ไฟล์โค้ดของคุณอยู่ที่เดิม ไม่ต้องทำอะไร
+         56 problems have a new title (10 in topics 01-15 and 46 in the Mixed sets), so their PDF has a new
+         name. Your code file stays where it is.
+       - ขอบเขตใหม่ (อ่านข้อจำกัดในโจทย์อีกครั้ง): / New limits (read the constraints again):
+           18_Sparse_Table/06   N <= 500 000 (เดิม 200 000)
+           00_Mixed/M04/1       N, Q <= 150 000 (เดิม 100 000)
+           00_Mixed/M05/4       N <= 10 000, K <= 4 000 (เดิม 6 000 และ 2 500)
+           00_Mixed/M09/2       Q <= 80 000 (เดิม 50 000)
+       - ชุดทดสอบแข็งขึ้น (ขอบเขตเท่าเดิม): / Harder tests (same limits):
+           16_Monotonic_Stack_and_Queue/03, 17_Fenwick_and_Segment_Tree/05, 22_Euler_Tour/02, 25_Trie/07,
+           00_Mixed/M10/1
+       - ใน 9 ข้อนี้ คำตอบที่เคยผ่านอาจช้าเกินไปแล้ว ลองส่งตรวจอีกครั้ง คะแนนสูงสุดที่เคยได้ยังอยู่
+         In these 9 problems a solution that passed before may now be too slow: judge it again. Your best
+         score so far is kept.
 
 4.2.0  ส่งผลตรวจให้ครูและห้อง Discord ของตัวเอง (ล็อกอินครั้งเดียวด้วยรหัสจากครู)
        - Reports to your teacher: the first time you judge, the judge asks for your student code (<name>-XXXX)
