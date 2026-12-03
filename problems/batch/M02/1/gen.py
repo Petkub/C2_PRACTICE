@@ -69,6 +69,12 @@ add(N // 4, 10**9 - 10**6, 149943174660181, a)
 a = rnd(N, 1, MAXA)
 add(N // 2, MAXP // 2, MAXD, a)
 
+
+a = rnd(N, 1, MAXA)
+add(N, MAXP // 3, MAXD, a)
+a = rnd(N, 1, MAXA)
+add(N - 1, 1, MAXD, a)
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

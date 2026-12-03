@@ -138,7 +138,7 @@
 },
 "bundles/M02.zip": {
 "prefix": "problems/batch/M02/",
-"sha256": "d73725c543d931b4c08e062c20b0ac80ab60f7fbccee440cea7b88a4706f9848"
+"sha256": "e9f39e60c89bd42ac498781304b26a8888fa039efade5e1f9d0530cea3868544"
 },
 "bundles/M03.zip": {
 "prefix": "problems/batch/M03/",
@@ -22602,8 +22602,10 @@
 "problems/batch/M02/1/25.out": "d6e7628be366b6a7988a0e56514c0cca83e12582191e1b4087998f63212001c4",
 "problems/batch/M02/1/26.out": "66290eee2061aeb036281906ae3c9e2e66ab58d3790ad0238b7f9629b53bcdba",
 "problems/batch/M02/1/27.out": "d43574be921c54215a1e05bb2fc0c1a4b63dd2aea4bbfd5b9ebc11a2685943e2",
-"problems/batch/M02/1/gen.py": "910f7717ca157e63cf0cbceef355f763381e3ac282db7ce65da16e8e513bc99f",
-"problems/batch/M02/1/manifest.json": "ec9210edd614e244ab82783390c59abafa3a487e7cd163f667f6bd8d3b99bf7c",
+"problems/batch/M02/1/28.out": "d43574be921c54215a1e05bb2fc0c1a4b63dd2aea4bbfd5b9ebc11a2685943e2",
+"problems/batch/M02/1/29.out": "d43574be921c54215a1e05bb2fc0c1a4b63dd2aea4bbfd5b9ebc11a2685943e2",
+"problems/batch/M02/1/gen.py": "2510db6084ef48165902c76088242868579bc28eb7b9e385fa5b10ecf6e7f09b",
+"problems/batch/M02/1/manifest.json": "770c0f8acbce60c8798360dd2597a762c1b0dafe4c36de6489090c89488a5aa4",
 "problems/batch/M02/2/01.in": "a22401b300e26bb5abb3a342b7fd01c37f19738c2da8f67f4235047d4c554f5d",
 "problems/batch/M02/2/01.out": "40b43cf8b537d785be61a7e349e62444fdab28c06c5cadf4682b0ff39af75c58",
 "problems/batch/M02/2/02.in": "227e4302540fd449b2a2b0eb0dfd4d978c59862a2101b2c5777a48bf9cf326a1",
