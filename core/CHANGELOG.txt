@@ -1,5 +1,14 @@
 POSN Practice Judge - changes
 
+4.5.1  โจทย์ 1 ข้อมีชื่อใหม่ · ชื่อตัวละครเปลี่ยนใน 2 ข้อ
+       - 17_Fenwick_and_Segment_Tree/12 มีชื่อใหม่ "รุ่นน้องปิดวงเล็บไม่เคยครบ" (The Junior Never Closes Brackets)
+         เนื้อเรื่องไม่มี AI แล้ว ไฟล์ PDF จึงมีชื่อใหม่ ไฟล์โค้ดของคุณอยู่ที่เดิม
+         17/12 has a new title, The Junior Never Closes Brackets (no AI in the story any more), so its PDF has a
+         new name; your code file stays where it is.
+       - ตัวละครในเรื่องของ 04/09 และ 10/06 มีชื่อใหม่ ตัวโจทย์ ขอบเขต ตัวอย่าง และชุดทดสอบไม่เปลี่ยน
+         A character has a new name in the stories of 04/09 and 10/06. Problems, limits, samples and tests are
+         unchanged.
+
 4.5.0  ชุดทดสอบแข็งขึ้นใน 12 ข้อของชุด Mixed · เรื่องต่อเข้าโจทย์ชัดขึ้นใน 38 ข้อ · ไม่มีเรื่อง AI ทำการบ้านแล้ว · รูปตัวอย่างใหม่ 2 ข้อ
        - ชุดทดสอบแข็งขึ้น (ขอบเขตและตัวอย่างเท่าเดิม): ในชุด Mixed วิธีช้าต้องตกอย่างน้อย 40% ของชุดทดสอบ
          จึงเพิ่มชุดทดสอบขนาดใหญ่สุดท้ายชุด (ชุดทดสอบเดิมไม่เปลี่ยน):

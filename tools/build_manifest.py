@@ -200,7 +200,7 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Merging Two Queues': 'Two Lines Become One',                # 11_DP_III_Faster_Transitions/5 (4.1.0 story pass)
     'One Cycle Allowed': "The Council's Strange Rule",           # 14_DSU_and_MST/20 (4.1.0 story pass)
     'Dividing Ancestors': 'Lucky Numbers Run in the Family',     # 15_Trees/10 (4.1.0 story pass)
-    'Bracket Queries': 'The AI Never Closes Brackets',           # 17_Fenwick_and_Segment_Tree/12 (4.1.0 story pass)
+    'Bracket Queries': 'The Junior Never Closes Brackets',       # 17_Fenwick_and_Segment_Tree/12 (4.1.0 story pass; title again in 4.5.1)
     'Christmas Tree Lamps': 'Christmas Fair Lamps',              # 22_Euler_Tour/11 (4.1.0 story pass)
     'Matching the Keys': 'Keys to the Sealed Scroll',            # 25_Trie/4 (4.1.0 story pass)
     'Reinforcing the Bridges': 'Will the Trucks Make It Across', # 28_Heavy_Light_Decomposition/2 (4.1.0 story pass)
@@ -263,6 +263,7 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Watch the Ad, Then Move the Coin': 'Watch the Rehearsal, Then Move the Act',    # 51_Mixed_M11/5
     'Tidying the Campaign Signs': 'Tidying the Congratulation Signs',    # 51_Mixed_M11/6
     'Fixing the Confident AI': 'Fixing the Confident Answer',   # 10_DP_II_Classic_Patterns/12 (round 3, 2026-12-03: no AI homework)
+    'The AI Never Closes Brackets': 'The Junior Never Closes Brackets',   # 17_Fenwick_and_Segment_Tree/12 (4.5.1, 2026-12-03: no AI)
 }
 REPLACED_FILE = os.path.join(REPO, "tools", "replaced.json")   # old English title -> "NN_Name/n" (C2_PRACTICE_SRC bank/)
 

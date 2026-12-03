@@ -2267,8 +2267,8 @@
   "samples": 5
  },
  "1712": {
-  "title": "AI ปิดวงเล็บไม่เคยครบ",
-  "en": "The AI Never Closes Brackets",
+  "title": "รุ่นน้องปิดวงเล็บไม่เคยครบ",
+  "en": "The Junior Never Closes Brackets",
   "tier": 2,
   "dir": "17_Fenwick_and_Segment_Tree/12",
   "samples": 5
