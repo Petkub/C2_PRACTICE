@@ -1,5 +1,31 @@
 POSN Practice Judge - changes
 
+4.5.0  ชุดทดสอบแข็งขึ้นใน 12 ข้อของชุด Mixed · เรื่องต่อเข้าโจทย์ชัดขึ้นใน 38 ข้อ · ไม่มีเรื่อง AI ทำการบ้านแล้ว · รูปตัวอย่างใหม่ 2 ข้อ
+       - ชุดทดสอบแข็งขึ้น (ขอบเขตและตัวอย่างเท่าเดิม): ในชุด Mixed วิธีช้าต้องตกอย่างน้อย 40% ของชุดทดสอบ
+         จึงเพิ่มชุดทดสอบขนาดใหญ่สุดท้ายชุด (ชุดทดสอบเดิมไม่เปลี่ยน):
+           00_Mixed/M02/1, M02/2, M02/3, M03/1, M03/3, M05/1, M05/2, M06/1, M06/2, M11/1, M11/2, M11/3
+       - ใน 12 ข้อนี้ คำตอบที่เคยผ่านอาจช้าเกินไปแล้ว ลองส่งตรวจอีกครั้ง คะแนนสูงสุดที่เคยได้ยังอยู่
+         Harder tests in 12 Mixed problems (same limits and samples): in the Mixed sets a slow method must fail
+         at least 40% of the tests, so new maximum-size tests are added after the old ones (listed above). A
+         solution that passed before may now be too slow: judge it again. Your best score so far is kept.
+       - เรื่องต่อเข้าตัวโจทย์ชัดขึ้นใน 38 ข้อ (31 ข้อในหัวข้อ 01-31 และ 7 ข้อในชุด Mixed: M04/5, M06/3, M08/4,
+         M08/5, M09/6, M10/4, M11/6) โดยเพิ่มหรือแก้ประโยคเชื่อมหนึ่งประโยค ตัวโจทย์ไม่เปลี่ยน
+         The story now leads into the problem in 38 statements (31 in topics 01-31 and 7 Mixed problems, listed
+         above), with one bridging sentence each. Problems are unchanged.
+       - ไม่มีเรื่อง AI ทำการบ้านหรือ AI ตอบให้แล้ว: เนื้อเรื่องของ 07/12, 10/03, 10/12 และ 11/10 เปลี่ยนเฉพาะส่วนนั้น
+         10_DP_II_Classic_Patterns/12 มีชื่อใหม่ "แก้คำตอบมั่วแต่มั่นใจ" (Fixing the Confident Answer) ไฟล์ PDF
+         จึงมีชื่อใหม่ ไฟล์โค้ดของคุณอยู่ที่เดิม
+         No more stories where an AI does the homework or gives the answers: 07/12, 10/03, 10/12 and 11/10
+         change only that part of the story. 10/12 has a new title, Fixing the Confident Answer, so its PDF has
+         a new name; your code file stays where it is.
+       - รูปตัวอย่าง: 01/08 รูปใหญ่ขึ้นและเน้นเหรียญก้อยที่เหลือ, 09/01 หลุมลาวาวาดเป็นลาวาแล้ว (เดิมเป็นน้ำ)
+         Sample figures: 01/08 is larger and marks the remaining tail; 09/01 draws the lava pits as lava (they
+         were water).
+       - ฝั่งครู: หนังสือเฉลยสร้างเป็นส่วนๆ แล้วรวมเล่ม (ใช้หน่วยความจำน้อยลงมาก) และเฉลยกับคำอธิบายในโค้ดเฉลย
+         ใช้คำตามเนื้อเรื่องปัจจุบัน
+         Teacher side: the solution book is built in parts and merged (much less memory), and the editorials
+         and solution comments use the current stories' nouns.
+
 4.4.0  ชุดฝึกรวมใหม่ M12 · โจทย์ใหม่ 6 ข้อ · M06/6 เดิมย้ายไปเป็น M12/6 · ถ้อยคำชัดขึ้นใน 4 ข้อ
        - ชุดฝึกรวมใหม่ 00_Mixed/M12 (ชุดฝึกรวมมี 12 ชุดแล้ว) และโจทย์ใหม่ 6 ข้อ ไฟล์โค้ดของข้อใหม่เริ่มเป็นไฟล์ว่าง
          A new Mixed set, 00_Mixed/M12 (12 Mixed sets now), and 6 new problems; their code files start empty:

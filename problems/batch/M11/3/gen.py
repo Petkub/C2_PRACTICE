@@ -112,6 +112,11 @@ add(MAXN - 1, chain(MAXN - 1, 0.3, False))
 add(MAXN, mixed(MAXN, 0.2))
 add(MAXN, chain(MAXN, 0.8, False))
 
+
+add(MAXN, chain(MAXN, 0.6, True))
+add(MAXN, mixed(MAXN, 0.7))
+add(MAXN, chain(MAXN, 0.2, False))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

@@ -1337,8 +1337,8 @@
   "samples": 6
  },
  "1012": {
-  "title": "แก้คำตอบของ AI ขี้มั่ว",
-  "en": "Fixing the Confident AI",
+  "title": "แก้คำตอบมั่วแต่มั่นใจ",
+  "en": "Fixing the Confident Answer",
   "tier": 2,
   "dir": "10_DP_II_Classic_Patterns/12",
   "samples": 6

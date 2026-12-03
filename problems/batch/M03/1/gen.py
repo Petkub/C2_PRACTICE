@@ -79,6 +79,10 @@ add(MAXF, a, b)
 a, b = rnd(N, MAXF, 0, MAXF // 3, MAXF // 2, MAXF * 2 // 3)
 add(MAXF, a, b)
 
+
+a, b = rnd(N, MAXF, 0, MAXF * 2 // 3, MAXF // 3, MAXF - 1)
+add(MAXF, a, b)
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

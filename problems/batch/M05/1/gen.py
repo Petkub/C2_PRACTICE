@@ -107,6 +107,12 @@ a = [ri(MAXA - 2000, MAXA) for _ in range(N // 2)] + [pick(top) for _ in range(N
 add(shuffled(a))
 add(shuffled(range(MAXA - N + 1, MAXA + 1)))
 
+
+upper = primes_in(750000, MAXA)
+add([pick(upper) for _ in range(N)])
+a = [pick(top) if ri(0, 1) else 2 * pick(half) for _ in range(N)]
+add(a)
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

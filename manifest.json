@@ -138,11 +138,11 @@
 },
 "bundles/M02.zip": {
 "prefix": "problems/batch/M02/",
-"sha256": "9a1727923d258f26b32563e7c44b7cc88a06cebdab20db3bc3b8fe98a022dfd3"
+"sha256": "d73725c543d931b4c08e062c20b0ac80ab60f7fbccee440cea7b88a4706f9848"
 },
 "bundles/M03.zip": {
 "prefix": "problems/batch/M03/",
-"sha256": "f992b09b49937476e9eaeb75b617863611611cf615cc4ffa4cbcd9bbabccc722"
+"sha256": "cd16d4614e89e3fd9478da2a1f88ee2a38552fa966dde47ae71b29db9ab0add4"
 },
 "bundles/M04.zip": {
 "prefix": "problems/batch/M04/",
@@ -150,11 +150,11 @@
 },
 "bundles/M05.zip": {
 "prefix": "problems/batch/M05/",
-"sha256": "7f7891c5850a9f75657c7a4902dd77671974040735692af9a1ddb10e2b7caaa7"
+"sha256": "485a5aa15adf9da9956a9793f6e841e7214503e149f08d85e70ca94d48d354f9"
 },
 "bundles/M06.zip": {
 "prefix": "problems/batch/M06/",
-"sha256": "011024c06cc5f91c90914bf5edec56f4ff16ae9cd0cf4ac62a22efe8fd55114e"
+"sha256": "e399f7b3386b87e8c273e8d1f710fb70fbe1ba3edf8e55b703bb2a1b602674e2"
 },
 "bundles/M07.zip": {
 "prefix": "problems/batch/M07/",
@@ -174,7 +174,7 @@
 },
 "bundles/M11.zip": {
 "prefix": "problems/batch/M11/",
-"sha256": "45a825ae8145d35746109bda9fca3470cac5f009adaca9a6ad031d24e71d3a06"
+"sha256": "7a0e835c9e38183604f78b89dc17cfd3c4e3e26f92efffcc1166867ea185932d"
 },
 "bundles/M12.zip": {
 "prefix": "problems/batch/M12/",
@@ -2548,7 +2548,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "8dc9623951777c4f62461e1cc80aa8b7457cf28561f63612f69b4ec8a6f7452e",
+"CHANGELOG.txt": "80f8fc23c3655b078282d5bc7d10d9836df53d188906e030c264dc373fd2b6a0",
 "README.txt": "57528d28238c80ee226c0b7e4f0049c8d6ccd72cbaf7d7619a7f8387ce193a46",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -22601,8 +22601,9 @@
 "problems/batch/M02/1/24.out": "00d9cd208c4bb685541067ed529222ed418e5cc75d71304d8ef159f3ea3aa50e",
 "problems/batch/M02/1/25.out": "d6e7628be366b6a7988a0e56514c0cca83e12582191e1b4087998f63212001c4",
 "problems/batch/M02/1/26.out": "66290eee2061aeb036281906ae3c9e2e66ab58d3790ad0238b7f9629b53bcdba",
-"problems/batch/M02/1/gen.py": "ffed6e6d33f20fc9f013a093b73cdaf9c0c89f84c8ec0ad5066c0cde421d138b",
-"problems/batch/M02/1/manifest.json": "02bb3cdb189e224bcd08d8dff296ff812edb211c1e89f7ddabc8ece2396c7b2e",
+"problems/batch/M02/1/27.out": "d43574be921c54215a1e05bb2fc0c1a4b63dd2aea4bbfd5b9ebc11a2685943e2",
+"problems/batch/M02/1/gen.py": "910f7717ca157e63cf0cbceef355f763381e3ac282db7ce65da16e8e513bc99f",
+"problems/batch/M02/1/manifest.json": "ec9210edd614e244ab82783390c59abafa3a487e7cd163f667f6bd8d3b99bf7c",
 "problems/batch/M02/2/01.in": "a22401b300e26bb5abb3a342b7fd01c37f19738c2da8f67f4235047d4c554f5d",
 "problems/batch/M02/2/01.out": "40b43cf8b537d785be61a7e349e62444fdab28c06c5cadf4682b0ff39af75c58",
 "problems/batch/M02/2/02.in": "227e4302540fd449b2a2b0eb0dfd4d978c59862a2101b2c5777a48bf9cf326a1",
@@ -22630,8 +22631,8 @@
 "problems/batch/M02/2/13.in": "e67e8711d542339e0c6d4068b5b90c98343a36c520def84562f2559e8b12e48a",
 "problems/batch/M02/2/13.out": "1393b6c3d668fd44f6057101c87914836073903749a5981cadc00e917d241aac",
 "problems/batch/M02/2/14.out": "87e528a9049be2efc3878d856038f6afb214a314f4309cf1b6fe0b7c4ad51a0f",
-"problems/batch/M02/2/gen.py": "ebba67c0c02f93d4f13a82d45975daef94d7ed6ecc03e9098bb10b79b09381d3",
-"problems/batch/M02/2/manifest.json": "0461a438210e2388e955f38b772716af9a7d745fb27ebe7096572da53e9259ab",
+"problems/batch/M02/2/gen.py": "ec3013896175358066bafd7113fe47035f7f44510803560d88c0970d6901ff2b",
+"problems/batch/M02/2/manifest.json": "a1fd86ab44e3a7417fc0f73c5ae0bd1da48f22b65f1aad255966f9cce3973494",
 "problems/batch/M02/3/01.in": "bf99a7113c51a44ae486124fe53f435346a0c84b859156d208ea11a0c6d73614",
 "problems/batch/M02/3/01.out": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
 "problems/batch/M02/3/02.in": "d3fc5ea6ddf210b043617e7116b846a0fce0cd0759fe0e39a257e494e09d838e",
@@ -22673,8 +22674,10 @@
 "problems/batch/M02/3/23.out": "00a5b9234d88d8bef1e15b85b593e2f99a886d7143488392465ff9c621b0f13b",
 "problems/batch/M02/3/24.out": "9073bac58e7d85223ef188db26f0ee089908c9045a61f085fcfd36f5ac4a4063",
 "problems/batch/M02/3/25.out": "635f2139ee50fcfb735d921f438b72c17d50add96a024c7f80dc8c7c4c5b8ce3",
-"problems/batch/M02/3/gen.py": "8e68fbae6f467ac0239e5e23dd5fbab60a1dd265f41f43f7770ae9e8cdd274e0",
-"problems/batch/M02/3/manifest.json": "9b3b91c9ff3c31d378ebe0554f193892f0f70750d1c5750c3e9d17975dc48c05",
+"problems/batch/M02/3/26.out": "9f1e1522f9bbe489d3acb980573d4d31ada73ecb5f81f5b1df0e6e3ff97b18cb",
+"problems/batch/M02/3/27.out": "d6b522a45385667b11fd20eea4b607846639b841e4a173ea508394544fd5c9a9",
+"problems/batch/M02/3/gen.py": "e047780e488bb4d97b3fdfac886158bb3aaaee5ccf254d809792cf655dd26b2f",
+"problems/batch/M02/3/manifest.json": "b55f5346d38888b99f09ad2af7503aa7cf320762408cdc358b9919a7b806f920",
 "problems/batch/M02/4/01.in": "b3aa3a07e93b44223292d8310576f45b33089aada673db67d6a6d8b258e82ce9",
 "problems/batch/M02/4/01.out": "ad0fadf63cc7cd779ce475e345bf4063565b63a3c2efef1eebc89790aaa6acba",
 "problems/batch/M02/4/02.in": "a9d8a70111efbb4ea66736b2cb653e272615fdb7abfb1e9c5f9dd4f44ce5bfdb",
@@ -22861,8 +22864,9 @@
 "problems/batch/M03/1/24.out": "a0c117273f49dc764f3781800a69be0c1fa8a39fc60cffeaebec544fdd3b4bfa",
 "problems/batch/M03/1/25.out": "dbe31f5df1bc8eac35708c585e715e0efcb890d419d68f2032f0fe4949bf4c4e",
 "problems/batch/M03/1/26.out": "668d130c900f96328f393adb719359e97aaf9900f676a1d87a76353e3733a87a",
-"problems/batch/M03/1/gen.py": "0d041e2074b6c5d0641da78cc2c9faa4cb1ab50e72ce18820149f52bec3195d7",
-"problems/batch/M03/1/manifest.json": "527ece8aaeb1e6725f7e10f66bc041047fdfd7987647732168a18bd6305d90a1",
+"problems/batch/M03/1/27.out": "192168226ac09d1a546300f4cc9795bd2da883265270b42d0262733c7010498f",
+"problems/batch/M03/1/gen.py": "9ff31600c860e8d4ee0955e69e08cc050c9660be977dca0510882c647f1f23e9",
+"problems/batch/M03/1/manifest.json": "b821d568971fbfac441c62e900567fbaba24d5d925c513b874a6b5fb21393a7b",
 "problems/batch/M03/2/01.in": "21ac93b34346ea78302f30a00369304d355949892b01d0b0181e7230b7eb5b75",
 "problems/batch/M03/2/01.out": "9d4fb3f4ef260b1ef9f8ab1dd88412a06275c0ad1689d6142450fa35fc2b7f41",
 "problems/batch/M03/2/02.in": "447545994b46d9fb85488f224eb485724abadeed1261711ca9c282df400be648",
@@ -22923,8 +22927,8 @@
 "problems/batch/M03/3/15.out": "3c59166fb3f18d60d5314fa8d3d08d29606a4f72ee7df25d4e29cb316cf4a66d",
 "problems/batch/M03/3/16.out": "91a73d3df21de51cd4ee15142e2d62a44c40e09930367cf29f8f8ba3fe0f328f",
 "problems/batch/M03/3/23.out": "1103cc16978dc6547c4f478679255185a158779067f93aff2814f6ac32c22f3c",
-"problems/batch/M03/3/gen.py": "21da322b3e9d8a8c514194bdc00a3594412aaa5c89a064ace7ad8a948244f07a",
-"problems/batch/M03/3/manifest.json": "33d97981b1e8d444bd044659741394fedb7ec06ecbead9a382977f685e3fa177",
+"problems/batch/M03/3/gen.py": "9706c0eaa2cfc4824fa6fd9a6ba2f18cb55392cd3005ada2926febd3f9f2a228",
+"problems/batch/M03/3/manifest.json": "0d71012b4b3a19acadb58368537cf3180d649ce3484e1cb4a7074cfd81d44066",
 "problems/batch/M03/4/01.in": "cffa345c8fcf2d9c6e35a1cadd838b8ef67806f5d4d7f125c71db4d3e61978f3",
 "problems/batch/M03/4/01.out": "e632e3296172f52983822f47a31d597f25f6a452a3c483b61ac5dcf771faf84f",
 "problems/batch/M03/4/02.in": "a03049384a99d8153be494614a7b5ce81e97398e46801896d5801af068ebc644",
@@ -23300,8 +23304,8 @@
 "problems/batch/M05/1/13.out": "3c59400f56d37b64e8b6722b31efebae753df390a4c70d5b73976c5a128a619f",
 "problems/batch/M05/1/14.in": "2fdc32c13c7b9d761f6f403a242f0c95e0f14f2411cfefade23011615a957d60",
 "problems/batch/M05/1/14.out": "bb27e4e2b16829a474fec200be32f3fc201e3690da0adb2344c601e05bf3b105",
-"problems/batch/M05/1/gen.py": "6f38848fb48444a997f34091cd257bc9cf626cc10fdc986e184415b1ed88dd61",
-"problems/batch/M05/1/manifest.json": "7058d70a4720231be2951d169ab566f0db850d2ac44b2af17922049e5e69e04e",
+"problems/batch/M05/1/gen.py": "d2223879913fd221d730fcc88dffd56904c991614474c332774ef4fd8feac109",
+"problems/batch/M05/1/manifest.json": "004cc519ce21ec92d0c0f7113639758743487c2defb17d1f3a92b9645aa071f0",
 "problems/batch/M05/2/01.in": "06329f275c7d017959f30fc9b20d04450159d15d22482ca84afa9075370a8d68",
 "problems/batch/M05/2/01.out": "7ea9844ae84eccbf55e8330640865e36c43521e45a1baec24233327aab7e6595",
 "problems/batch/M05/2/02.in": "0c071b498a5e41620c29e84a2d4c290f90856a2f39d87e039e8d538ba52d47ca",
@@ -23360,7 +23364,13 @@
 "problems/batch/M05/2/28.out": "9bcac31542259b6265305145330c7cc1ba2bd4a4786b8c8c4bb31b372671d4a8",
 "problems/batch/M05/2/29.in": "0d4ef068bbeaa6fafff5c86581ed9e0b8fadd5c8fa127eb40b8228a01d2d5193",
 "problems/batch/M05/2/29.out": "3192e43ffe7744b7426400e672dce61e5f55632e30ac5247eb566ee00327cb22",
-"problems/batch/M05/2/manifest.json": "38804c24d8a31acbee95f31d8e40f6f484c17991f1b6a44abc5459de7b7c0e70",
+"problems/batch/M05/2/30.in": "caf3d04d06827dcb3b123f126a988d73b92cd051458a03d1167cebde435896f8",
+"problems/batch/M05/2/30.out": "7371c65838cdd99688cdc5eda21559d109e3c2f562e3c0974f436d313e982eff",
+"problems/batch/M05/2/31.in": "8b83986dcc2e804ae69cf918437a0c5afd6164e2e2539653540716ef9e696d4c",
+"problems/batch/M05/2/31.out": "62e8afb45f20470ab5db4893b6eb11300df32674027d8df9e374ca8b418ad384",
+"problems/batch/M05/2/32.in": "ee3290e79ad3d473ec8047bb2c505a1a8b32c1be149c24ba1a27de1f13caff02",
+"problems/batch/M05/2/32.out": "e1686120ab9a7d211e87d21aa06be39e7313baeeb38e11b76e575c2d726dc5a8",
+"problems/batch/M05/2/manifest.json": "05882a5f410b6235b3168b9186bccbad77c8817e6d4b89f807b70d55cd3603eb",
 "problems/batch/M05/3/01.in": "5745f8542fd0280017d2e47823d5ce6e1499ef5fb61495d6bddfd51a71de1819",
 "problems/batch/M05/3/01.out": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
 "problems/batch/M05/3/02.in": "6e6388d700075f7837fb8a67e306359f0feb943ea3db9aebc84e8d9ead8dc26b",
@@ -23567,8 +23577,8 @@
 "problems/batch/M06/1/12.out": "18f7afc1ff1dd01c1fce5a4ea8de33f87d90a718ec1744b0177670b1e8fbba7e",
 "problems/batch/M06/1/13.out": "108a40a0dd0b18f94a546c25fdf9c63737108b6fe22277c1696ab46d427cb2ed",
 "problems/batch/M06/1/14.out": "a1896672d162419f5c3c079148b01e7feeaabbb8bcec9fadff860ee6e2f30dca",
-"problems/batch/M06/1/gen.py": "3512ff8124d5f3cb580ec23273fe90223699f82cdda316c48c74fe436cd45718",
-"problems/batch/M06/1/manifest.json": "52d6cebe6a7fd822b20f06af3e4e4f66b2c16321451552ac90429e8cbde2e6fd",
+"problems/batch/M06/1/gen.py": "8234cecf06c7c95947d2297df79bd69c4f273dd3bd19f12f58237bef990ab85b",
+"problems/batch/M06/1/manifest.json": "3220af5997c0243ffc94f71bd8802156aabd2bbf3eb0c7b1fca6807569195549",
 "problems/batch/M06/2/01.in": "2a24a77d56ce56f8fb369294919ce08a9718097a962d7795f8f0909568f89ff4",
 "problems/batch/M06/2/01.out": "96e442de3d37823b918586fdea5d1c8aad24d03466b9603df90000879678fbc0",
 "problems/batch/M06/2/02.in": "8bc0038d6ab0639c22e58e4432fa87cad139551cd4b48fea3c3516f243195e4c",
@@ -23598,8 +23608,8 @@
 "problems/batch/M06/2/14.out": "f0c7987fc51da15b54a75c3cbf10ccbe645cff57df3a1042beca70e30fb7837a",
 "problems/batch/M06/2/15.in": "bb56fa0a4454d332731439cdc103be92c677426e462a057a0f0652334fe3925e",
 "problems/batch/M06/2/15.out": "bfd1e925797aef2b1b1623eb9c7091df6498101d818ef125112a7f0ea748ca41",
-"problems/batch/M06/2/gen.py": "08ebc24580bfe87766041e47e31bde17c276faf1ffcfe9e84cc40e07a6cd8968",
-"problems/batch/M06/2/manifest.json": "44dccc3f04b2aacbbf73070ae728d6f45e75089572f5aaf907298f12883a2d6b",
+"problems/batch/M06/2/gen.py": "271f548eda10db137aa1f7e6fb5346e1100fdcbeb0001b21483c79af5250df08",
+"problems/batch/M06/2/manifest.json": "06f75dae7eb73e68e8b1a8ec52fbdcd9a00b428e1c2db4c02c51ff031f4a29f7",
 "problems/batch/M06/3/01.in": "240ab9f5b7a904a73fe10f4763bd36fce4925408cac2cc3cdb9b232cb834d8d3",
 "problems/batch/M06/3/01.out": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81",
 "problems/batch/M06/3/02.in": "3eaa4d4ca34667a1aa80e6179ce2499de77fbe905eedf13edf7219d47b5f1406",
@@ -24726,8 +24736,8 @@
 "problems/batch/M11/1/15.out": "8ae61b16d56ea143b721dfc7947f2b0a30daf64291719143c948d5b560c4025e",
 "problems/batch/M11/1/16.in": "cef836ae086b5bf7323ec72767e136d28fe50c50981c7e9618382b69a7d778ba",
 "problems/batch/M11/1/16.out": "89d19dd16051bcccafce0824767795e243248f834747f222b83fc2c41c41d7fa",
-"problems/batch/M11/1/gen.py": "0b9e3e0cc72c7f945343365fe87289ae88d73b55bbff7f6f86745c5d7f2da81f",
-"problems/batch/M11/1/manifest.json": "b2f2e057c4b39178179eaa282775c126bf630b99e8fe7ec4380433a3774b3316",
+"problems/batch/M11/1/gen.py": "dad07f90d601cc39fa916edab6135dd13ffeaa0399749dda85cec1fede81e242",
+"problems/batch/M11/1/manifest.json": "4795eba3a9485b765515524e343a88f3ccbb9f65226d4da3b5c1f3c065eb15b9",
 "problems/batch/M11/2/01.in": "8d640fa9e337ff83cb1aeb0cf0e5e9d3340ce7c521068234a7df72b3b7813f09",
 "problems/batch/M11/2/01.out": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
 "problems/batch/M11/2/02.in": "cde4ca63749fd6f0126cacc3d2f08622877a9c72c483178ea43df5c8a410a734",
@@ -24769,8 +24779,10 @@
 "problems/batch/M11/2/23.out": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
 "problems/batch/M11/2/24.out": "f8cc390eb834404103ff809b69833bdfb9fc69db551edb11415c472718d69462",
 "problems/batch/M11/2/25.out": "f0547959c327e4e2482c40e4682ea71b7aabaa3421ffba752b59ee4b0f5b3901",
-"problems/batch/M11/2/gen.py": "efdbe296c110ee1da7e7ab20435a3db9b747bc85409a0bc38c0487b404b15ed8",
-"problems/batch/M11/2/manifest.json": "4ae4a35e1a539773827930d66f97c2278403b986fd4c5e3abc7bd1e1d2345307",
+"problems/batch/M11/2/26.out": "d8eee659f0127f7dee4ae0c40fa0a93f3e724e7e027d16ca482d3d94086d87d6",
+"problems/batch/M11/2/27.out": "0d020a4ef84513efb07cab8fcf6d60b56abc3fdcff310eb9afa07c155cbe1bf7",
+"problems/batch/M11/2/gen.py": "1224344bd1cc8a5fc30ec0e6402d84110689653399bc425c1f5d96be7b56c426",
+"problems/batch/M11/2/manifest.json": "bf43a831112d9bba39d8fa6ede1d6a348f30f2e91c872cb5f2e56c5a28382263",
 "problems/batch/M11/3/01.in": "acb0686449d112744e373fb90b5db2904393a40c115f9d578fc5198d903905ca",
 "problems/batch/M11/3/01.out": "efad82f96893b92269af7350ed063af707bb77cb6569e1d2daf125dd5e48298b",
 "problems/batch/M11/3/02.in": "d6e35d6b9a6155febcc8de4679f8b782561b0d48fcb346ed10e5180513beadf0",
@@ -24801,8 +24813,8 @@
 "problems/batch/M11/3/14.out": "0558d0d2e7f4ecc6467180b1f81472e399741840b1cc42d2fb0f23b4a445574f",
 "problems/batch/M11/3/15.in": "18adae39e9099eb4e1ab78fb11e8ecfef8b4dc17a17327fbfc0ec557dade9931",
 "problems/batch/M11/3/15.out": "684d3811b6b46303fb9ab34cff1552c927821cdb52a7e2114d7d286e1ac47353",
-"problems/batch/M11/3/gen.py": "22f1ef8bbb50252e8590dd57a37d0b7655a68adfccc3a6c174f7f5ff3cb27137",
-"problems/batch/M11/3/manifest.json": "f338ad7a687e0eadf6b18ea4cad7cdd1867cf3341f3ae11f8d8f6c34ebde57a2",
+"problems/batch/M11/3/gen.py": "ea29ceb55f161199e81814b109760816faace5857dfa4b5df4db7fc94d522a64",
+"problems/batch/M11/3/manifest.json": "3c2319705104182bf52ddda26a5ac105f07d005abaaf5474e716fb85ccafee10",
 "problems/batch/M11/4/01.in": "b89e03c952d2fb69111ee883ab13bf8404d4c18a20b06149f3c758f4744af4c1",
 "problems/batch/M11/4/01.out": "edfd5a1037b1db33b593568ded69489ef1985775c2f9aeeaa3563a794f396351",
 "problems/batch/M11/4/02.in": "fc383a7296bfadb9a5a7015e71f177f790631db7ee5117fb90d291258b25897f",
@@ -25165,7 +25177,7 @@
 "problems/batch/M12/6/14.out": "611c17e9f62d64c4007738262ddd47f34505eed786eedb2ac8904078e9decaf3",
 "problems/batch/M12/6/gen.py": "c933d82acc70fdce8aeb61c69a3ed73ca6f205cb5739abbd247b69bcb3bca348",
 "problems/batch/M12/6/manifest.json": "4035b5588494b140bf2d81aad0619351adaf1859883c3efccd232eed72be7d72",
-"problems/batch/problems.json": "e300a538d4f6a5b3ee0627adcc2cfc21a5fba0a8cbcb5bbe8aa7f5112caeac08",
+"problems/batch/problems.json": "ddfe8c496345abbc3adead91e4ff69830411c06d79a8aaba11081c8b972ac6ca",
 "problems/batch/sets.json": "4457a4ad7a2d6a239ac4a4e733191e48ab0924813132d068fd3b5b965e379fee",
 "report.py": "31a0b6ab4c4400ffaa944ef373eb1f1bce776a86dbe9c71b254854f7521f0c93",
 "updater.py": "d201721e13c693431bb3fbf79aaa62f072e10f4fa5ccee86a17c2978355ce18e"
@@ -25304,7 +25316,7 @@
 "student/00_Mixed/M04/4/4_The_Lazy_Susan.pdf"
 ],
 "00_Mixed/M04/5/5_Passed_to_Another_Committee.pdf": [
-"04f8eda562fc6e674099b6bf215d6f3e605de5f638725afdffa241f600858f11",
+"50baf7ccaa3c495b5f9d4ba7e8e448245e4249b44c631027ca9e2e93cac6ba84",
 "student/00_Mixed/M04/5/5_Passed_to_Another_Committee.pdf"
 ],
 "00_Mixed/M04/6/6_The_Lucky_Number_Photo_Line.pdf": [
@@ -25316,7 +25328,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M04/Problems_M04.pdf": [
-"7752c281c8bf570a7a331482edf84f28566bd67c55ed54d688942c2c142a4371",
+"8f80261f634f88bf254188aed3c47a48384f30d6ba9620fe8883b310bfcb0d76",
 "student/00_Mixed/M04/Problems_M04.pdf"
 ],
 "00_Mixed/M04/judge.bat": [
@@ -25368,7 +25380,7 @@
 "student/00_Mixed/M06/2/2_Dies_Often_Farms_Fast.pdf"
 ],
 "00_Mixed/M06/3/3_Cut_Away_at_the_Finish_Line.pdf": [
-"bcf3a0ef5161f6e2ab2d66f676f3fb4ddb7b1dd1cad3b1799920d23ac59bd8bb",
+"06e7c81de085e52f02137fbb5e0259fde8a110dd48070ee42aa146cd76af99c8",
 "student/00_Mixed/M06/3/3_Cut_Away_at_the_Finish_Line.pdf"
 ],
 "00_Mixed/M06/4/4_Three_PartTime_Jobs.pdf": [
@@ -25388,7 +25400,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M06/Problems_M06.pdf": [
-"946c52f8ab9208b66f29082b2355eeb2dcebc1f461748237ec071bbd3d375ebf",
+"519aa2b1017a22fb9427e4d1a0e6097d903c46115ddcd10e830fcf17c3ee5105",
 "student/00_Mixed/M06/Problems_M06.pdf"
 ],
 "00_Mixed/M06/judge.bat": [
@@ -25444,11 +25456,11 @@
 "student/00_Mixed/M08/3/3_727_the_Duos_Number.pdf"
 ],
 "00_Mixed/M08/4/4_MountainShaped_Flags_in_the_Parade.pdf": [
-"746d331448293a41eefc2e559b67fa464bc3383b64b1ed61927ffa86db355c62",
+"b2541d0667fff15f0392bbb335edde91c5f3f2c6dcc246bb1775cc2e8dcf6005",
 "student/00_Mixed/M08/4/4_MountainShaped_Flags_in_the_Parade.pdf"
 ],
 "00_Mixed/M08/5/5_Our_Rooms_Playoff_Math.pdf": [
-"1148b5d689ab027928e051b5f53f6c552971e8428bda0b0071e61e4855b35983",
+"5bd40e22ceb053c74e0dacdbea8b2b84ab1423230ce696b1545e0865d4a677fe",
 "student/00_Mixed/M08/5/5_Our_Rooms_Playoff_Math.pdf"
 ],
 "00_Mixed/M08/6/6_Cutting_the_Duel_Clips.pdf": [
@@ -25460,7 +25472,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M08/Problems_M08.pdf": [
-"e7821571d5d0bbd686f39e2eb7a5ac202022519c6ac00a1e92a556654a46590f",
+"0fa95d1be8edbd98f50adb386b936f8f47a65ce7aef30a30c52969c2b71742cf",
 "student/00_Mixed/M08/Problems_M08.pdf"
 ],
 "00_Mixed/M08/judge.bat": [
@@ -25488,7 +25500,7 @@
 "student/00_Mixed/M09/5/5_Bundling_the_Donated_Books.pdf"
 ],
 "00_Mixed/M09/6/6_Student_Party_Popularity.pdf": [
-"a3e06438c2924136ae3647c63885f3472541b4b10f0b0135f217b9afdba821bd",
+"d6522a75e1545b6a98241b1ec7260a41ccf613b56b39722df3a1713e5b0767c0",
 "student/00_Mixed/M09/6/6_Student_Party_Popularity.pdf"
 ],
 "00_Mixed/M09/Makefile": [
@@ -25496,7 +25508,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M09/Problems_M09.pdf": [
-"78b5c0daa1c1bd67b7c06e24f0801a28e54b54146157e88f79e567c2d85c67d8",
+"816208022efe0630b403cb6d09d3e10c8c789048e70a7e844bc7bb113051a1f3",
 "student/00_Mixed/M09/Problems_M09.pdf"
 ],
 "00_Mixed/M09/judge.bat": [
@@ -25516,7 +25528,7 @@
 "student/00_Mixed/M10/3/3_A_Trip_Plan_Without_Sulking.pdf"
 ],
 "00_Mixed/M10/4/4_Render_Everything_Before_3_AM.pdf": [
-"aa4f4c4857c4818222c79857c15cbb779d9ed24c53930093b2d81eac9c15a704",
+"6251d1e4a08337bbbad6843affd7836fe7ed91b1270525669af668c37b4b1ad5",
 "student/00_Mixed/M10/4/4_Render_Everything_Before_3_AM.pdf"
 ],
 "00_Mixed/M10/5/5_Heard_It_From_a_Friends_Friend.pdf": [
@@ -25532,7 +25544,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M10/Problems_M10.pdf": [
-"31e1ec43f9b21404302d2e485c642fc9776205fbfea4af0595c6fc25f2a39eff",
+"e256198b9ec0bce6ce2a8128b122ce3dfaa60c4f230955862e8d0d95f5d6f8c8",
 "student/00_Mixed/M10/Problems_M10.pdf"
 ],
 "00_Mixed/M10/judge.bat": [
@@ -25560,7 +25572,7 @@
 "student/00_Mixed/M11/5/5_Watch_the_Rehearsal_Then_Move_the_Act.pdf"
 ],
 "00_Mixed/M11/6/6_Tidying_the_Congratulation_Signs.pdf": [
-"63a437e0790bae5a8aabf29506e70bb7dfe1e366a9180bbd1481b2d948b7d07f",
+"1fe4fe01ec50df329e68c1c7bccb0655c31c3b80d22cc9932be4113dce05dc11",
 "student/00_Mixed/M11/6/6_Tidying_the_Congratulation_Signs.pdf"
 ],
 "00_Mixed/M11/Makefile": [
@@ -25568,7 +25580,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M11/Problems_M11.pdf": [
-"b70b1ab7307e4386a1b7f276d00c7c5b4003a29463c82b1b22d5b81c18719f1c",
+"d4c3af6f13124aa6026f674f055bd086069ac59c40f4bf73954fafc1224973df",
 "student/00_Mixed/M11/Problems_M11.pdf"
 ],
 "00_Mixed/M11/judge.bat": [
@@ -25644,7 +25656,7 @@
 "student/01_Brute_Force_and_Implementation/07/07_Sum_of_Two_Cubes.pdf"
 ],
 "01_Brute_Force_and_Implementation/08/08_Flipping_Coins_on_a_Board.pdf": [
-"4b1f5466d0e55e651955c8ccd1887698e3a2e35a1ddd0e93386b2313fccaf083",
+"27a47f05f5d648c657c4009d340dd2bba68583ce7795a153beb4b1ec09fc1980",
 "student/01_Brute_Force_and_Implementation/08/08_Flipping_Coins_on_a_Board.pdf"
 ],
 "01_Brute_Force_and_Implementation/09/09_Hitting_the_Target.pdf": [
@@ -25676,7 +25688,7 @@
 "student/01_Brute_Force_and_Implementation/15/15_Auspicious_Card_Triples.pdf"
 ],
 "01_Brute_Force_and_Implementation/16/16_Sudoku_Checker_and_Solver.pdf": [
-"1f4e1952944deafb4a366401d2689b87df1980bbbeca61f77035fccc55ff11e9",
+"194ff8e0759c4e5bf422d318b1891e3919252c0517192d61921a27285f829211",
 "student/01_Brute_Force_and_Implementation/16/16_Sudoku_Checker_and_Solver.pdf"
 ],
 "01_Brute_Force_and_Implementation/17/17_Covering_the_Board_with_Pieces.pdf": [
@@ -25700,7 +25712,7 @@
 "student/set_files/Makefile"
 ],
 "01_Brute_Force_and_Implementation/Problems_01_Brute_Force_and_Implementation.pdf": [
-"1dc6313d85137b087090ff8d7d30c112b3ae9620c7a23c5dabbf378f015aa08c",
+"1dd4807e36f45f3b45ecc16e3af709539fc408a990c616cbdb3f5acb61098844",
 "student/01_Brute_Force_and_Implementation/Problems_01_Brute_Force_and_Implementation.pdf"
 ],
 "01_Brute_Force_and_Implementation/judge.bat": [
@@ -25732,7 +25744,7 @@
 "student/02_Strings_and_Parsing/06/06_Moving_Paragraphs.pdf"
 ],
 "02_Strings_and_Parsing/07/07_Balanced_Bracket_Pieces.pdf": [
-"9d5f13655426290d0f49c592a9333097c23d5ce91057b4bbf867241c7607700b",
+"c8bb8f98f0899b174a5cf4af09ac7243cb5dc195f4f3f354d2c32cd6baf679b6",
 "student/02_Strings_and_Parsing/07/07_Balanced_Bracket_Pieces.pdf"
 ],
 "02_Strings_and_Parsing/08/08_Keyword_Counter.pdf": [
@@ -25760,7 +25772,7 @@
 "student/02_Strings_and_Parsing/13/13_Repairing_the_Strand.pdf"
 ],
 "02_Strings_and_Parsing/14/14_Counting_True_Assignments.pdf": [
-"e9fa4bedf78b90a30bf1646e6d0a4ed0a4219bfbe879f2c3c11def6e3e03c3f4",
+"5d70637c032dd73dec182acedeefc9336c911b7ef6de62d479ffbf90d574ed26",
 "student/02_Strings_and_Parsing/14/14_Counting_True_Assignments.pdf"
 ],
 "02_Strings_and_Parsing/15/15_Shared_Document.pdf": [
@@ -25792,7 +25804,7 @@
 "student/set_files/Makefile"
 ],
 "02_Strings_and_Parsing/Problems_02_Strings_and_Parsing.pdf": [
-"75f04a75c0769a3bbc55a45aa8873841c1dbadd433cd7c99c23062e43be93aa5",
+"6a24efecda2a34daf6b992c9a0a22a22be210a4b20d517045cab45f89188bf70",
 "student/02_Strings_and_Parsing/Problems_02_Strings_and_Parsing.pdf"
 ],
 "02_Strings_and_Parsing/judge.bat": [
@@ -25860,7 +25872,7 @@
 "student/03_Prefix_Sums_and_Two_Pointers/15/15_Two_Pens_in_BlockLand.pdf"
 ],
 "03_Prefix_Sums_and_Two_Pointers/16/16_Rearrangeable_Palindromes.pdf": [
-"34d289e1b2bfb0f9257ab8d6dcaf5dfa756ca1bcb9ec3c9ecbfc1892c987125a",
+"704d25c0301e69ee81baa3d50987a57654a6ee6f8639ec210efcd2c52ec8c623",
 "student/03_Prefix_Sums_and_Two_Pointers/16/16_Rearrangeable_Palindromes.pdf"
 ],
 "03_Prefix_Sums_and_Two_Pointers/17/17_Facing_Pairs.pdf": [
@@ -25884,7 +25896,7 @@
 "student/set_files/Makefile"
 ],
 "03_Prefix_Sums_and_Two_Pointers/Problems_03_Prefix_Sums_and_Two_Pointers.pdf": [
-"b9ca63c10686fb1add76214b3317b800ac5ee9ea5db34c4fc65be8e4919c8a07",
+"c53435317139e212561262d68c9fdaa17eb2164663947162ae6592988169fc03",
 "student/03_Prefix_Sums_and_Two_Pointers/Problems_03_Prefix_Sums_and_Two_Pointers.pdf"
 ],
 "03_Prefix_Sums_and_Two_Pointers/judge.bat": [
@@ -25940,7 +25952,7 @@
 "student/04_Binary_Search/12/12_I_Was_Doing_My_Task.pdf"
 ],
 "04_Binary_Search/13/13_Kayak_Through_the_Gates.pdf": [
-"c088e09c8b709ab2e8fd450a6386e739c206407c566e58dea63d7ae65abe91de",
+"709a13985f54f844f69b1507d9442a036fef8e73819c0ef917422d1e8c2dbdba",
 "student/04_Binary_Search/13/13_Kayak_Through_the_Gates.pdf"
 ],
 "04_Binary_Search/14/14_Best_Average_Stretch.pdf": [
@@ -25976,7 +25988,7 @@
 "student/set_files/Makefile"
 ],
 "04_Binary_Search/Problems_04_Binary_Search.pdf": [
-"206ea0a2375356e15698f3a39c069cdddb43a56b591f7ce6c7ca58f1ffbe0077",
+"9b0e6865d41fb772f8fb01824aa327be6350bf1ef415c84353efcd51a1a3c784",
 "student/04_Binary_Search/Problems_04_Binary_Search.pdf"
 ],
 "04_Binary_Search/judge.bat": [
@@ -26040,7 +26052,7 @@
 "student/05_Greedy/14/14_Smallest_Largest_Fine.pdf"
 ],
 "05_Greedy/15/15_No_Long_Runs.pdf": [
-"5a08546522a56b45ae90de4c41c8b990b8202c9775c97d7b7009b3e8724563df",
+"e49b2d1b03fbc8619abdebb866a185efe7251916baf427958709d4f0b6e52fb6",
 "student/05_Greedy/15/15_No_Long_Runs.pdf"
 ],
 "05_Greedy/16/16_Fastest_Jungle_Clear.pdf": [
@@ -26068,7 +26080,7 @@
 "student/set_files/Makefile"
 ],
 "05_Greedy/Problems_05_Greedy.pdf": [
-"dd635c8ceabea094d518a0fd8bea7b12018986f0aed4bd6bc758737d438ca2cd",
+"dab77c62beab56d973e6f69de1c37316d224926cc5f0160e3a521fcaec5a1094",
 "student/05_Greedy/Problems_05_Greedy.pdf"
 ],
 "05_Greedy/judge.bat": [
@@ -26084,7 +26096,7 @@
 "student/06_Sorting_and_Sweep_Line/02/02_Leaderboard_Ranks.pdf"
 ],
 "06_Sorting_and_Sweep_Line/03/03_A_Depot_for_the_Branches.pdf": [
-"3ac4e3dbf5616fadda9828414c6f4ba298558c3bcf9c693ae3830af3e8fa9f96",
+"b0cc6c9edfb158b4cea28308181e4da02bf4ec0c7d2b8eea65eead755b6b337b",
 "student/06_Sorting_and_Sweep_Line/03/03_A_Depot_for_the_Branches.pdf"
 ],
 "06_Sorting_and_Sweep_Line/04/04_Pairs_Who_Meet.pdf": [
@@ -26132,7 +26144,7 @@
 "student/06_Sorting_and_Sweep_Line/14/14_The_Slowest_Inventory_Button.pdf"
 ],
 "06_Sorting_and_Sweep_Line/15/15_No_Overtaking_on_the_Bike_Path.pdf": [
-"efcc23a0c1c00c11dfee09be995f5e1dd4fa94da62d0ced3d7c7e926bc9a4465",
+"d7f8d5d70d7ba349e3d9e899f133f457f8048b527fdafba3dc70e52f233e92ad",
 "student/06_Sorting_and_Sweep_Line/15/15_No_Overtaking_on_the_Bike_Path.pdf"
 ],
 "06_Sorting_and_Sweep_Line/16/16_The_Brightest_Point.pdf": [
@@ -26160,7 +26172,7 @@
 "student/set_files/Makefile"
 ],
 "06_Sorting_and_Sweep_Line/Problems_06_Sorting_and_Sweep_Line.pdf": [
-"a75110b26a6d7934fd85ccb14d76aecf0dffa2e7daa7695de4e5152b529a14fe",
+"444dadae4b68a22712373ea337c279b2866e056a16d98157c7697aaf7ee7541f",
 "student/06_Sorting_and_Sweep_Line/Problems_06_Sorting_and_Sweep_Line.pdf"
 ],
 "06_Sorting_and_Sweep_Line/judge.bat": [
@@ -26212,7 +26224,7 @@
 "student/07_Number_Theory_and_Counting/11/11_No_Two_Reds_Together.pdf"
 ],
 "07_Number_Theory_and_Counting/12/12_Two_Taps_One_Tank.pdf": [
-"8e224e1cb97a38dcc0432fc8e403f0b7289d7afb96dc86448a4af2c4a8b72089",
+"6615ed7c80a987f2378615159eda417c1ad36ecae7ccd7f7a2bad6477f501f35",
 "student/07_Number_Theory_and_Counting/12/12_Two_Taps_One_Tank.pdf"
 ],
 "07_Number_Theory_and_Counting/13/13_Total_of_All_Subarray_GCDs.pdf": [
@@ -26240,11 +26252,11 @@
 "student/07_Number_Theory_and_Counting/18/18_Change_at_the_Ticket_Booth.pdf"
 ],
 "07_Number_Theory_and_Counting/19/19_The_Diatomic_Sequence.pdf": [
-"3b7152e536872072ab3f665308b53324f12bba9559f0f6e1ef1872fd61b198fd",
+"2ee087257b1112b0815528f342255c352bc6e021ff0e28f08e4984028ed82d62",
 "student/07_Number_Theory_and_Counting/19/19_The_Diatomic_Sequence.pdf"
 ],
 "07_Number_Theory_and_Counting/20/20_WholeNumber_Distances.pdf": [
-"cef51da5eee15bd3d744348fb7898be7252c36377a3037a7f6cc2f9e452a8f12",
+"13808913209676c243a25624a96555f36b4428fec7a8e14ea2237363d57e58f7",
 "student/07_Number_Theory_and_Counting/20/20_WholeNumber_Distances.pdf"
 ],
 "07_Number_Theory_and_Counting/Makefile": [
@@ -26252,7 +26264,7 @@
 "student/set_files/Makefile"
 ],
 "07_Number_Theory_and_Counting/Problems_07_Number_Theory_and_Counting.pdf": [
-"d4281c958e8bac038c9a93aaa69330b24bd3904e3492db555b07eeccfa494513",
+"8010612e662d281e36b8069874586b118599fbfe467990ce39a49afd42cf5ca0",
 "student/07_Number_Theory_and_Counting/Problems_07_Number_Theory_and_Counting.pdf"
 ],
 "07_Number_Theory_and_Counting/judge.bat": [
@@ -26332,7 +26344,7 @@
 "student/08_Divide_and_Conquer/18/18_Two_Paper_Boats.pdf"
 ],
 "08_Divide_and_Conquer/19/19_Mirror_Levels.pdf": [
-"05a2e8debe6a134a0c0e1283671cdcd421440e91207d9ac1da569dbd0a44d7d1",
+"2d2d8e140a521cbd08c2fc38a718fb2fc033d0df8f5d7a6205dda87389038281",
 "student/08_Divide_and_Conquer/19/19_Mirror_Levels.pdf"
 ],
 "08_Divide_and_Conquer/20/20_Consecutive_Ranks.pdf": [
@@ -26344,7 +26356,7 @@
 "student/set_files/Makefile"
 ],
 "08_Divide_and_Conquer/Problems_08_Divide_and_Conquer.pdf": [
-"f13209447af2ac090febebc7a540206f10c64932a7397ba8c38bc94069f884e5",
+"c221ff534e5028a1fbac807c197036bdcde2e1194e1f29fe27ca28dae07a0821",
 "student/08_Divide_and_Conquer/Problems_08_Divide_and_Conquer.pdf"
 ],
 "08_Divide_and_Conquer/judge.bat": [
@@ -26352,7 +26364,7 @@
 "student/set_files/judge.bat"
 ],
 "09_DP_I_Foundations/01/01_Rupee_Meadow.pdf": [
-"9f9211cf8797db5c86fded476b78949405bf94249e3b605315c7111448046fb5",
+"50b8d20c1ccc223176a6dd373b7e315346005898bf96d95446d25a66621f9a18",
 "student/09_DP_I_Foundations/01/01_Rupee_Meadow.pdf"
 ],
 "09_DP_I_Foundations/02/02_Street_of_Shops.pdf": [
@@ -26436,7 +26448,7 @@
 "student/set_files/Makefile"
 ],
 "09_DP_I_Foundations/Problems_09_DP_I_Foundations.pdf": [
-"634760d3e6329293c728b47b4311d52b2ac013d70167f22a4c38a405ac8afdd4",
+"b673fea465f0547a470c23811100713cdb4fbdf89916520af99b48ffc7534489",
 "student/09_DP_I_Foundations/Problems_09_DP_I_Foundations.pdf"
 ],
 "09_DP_I_Foundations/judge.bat": [
@@ -26452,7 +26464,7 @@
 "student/10_DP_II_Classic_Patterns/02/02_Rice_Samples_for_Two_Labs.pdf"
 ],
 "10_DP_II_Classic_Patterns/03/03_Multiplying_Tables.pdf": [
-"7946e8eedde971cda25d7dca210b5fe86e94b27ab61fcd34ace8f1da746ef913",
+"ec32fc3dbb0d420e166dcc2b2d59d6c0de6c59e7688e241f6d4c5d460784ce07",
 "student/10_DP_II_Classic_Patterns/03/03_Multiplying_Tables.pdf"
 ],
 "10_DP_II_Classic_Patterns/04/04_Selling_From_Both_Ends.pdf": [
@@ -26487,9 +26499,9 @@
 "1f2e6f6af4f353357d54b02aa4f842ebfdb85e1698a3e70dad0a9cf7337b9159",
 "student/10_DP_II_Classic_Patterns/11/11_Tea_or_Coffee_Around_the_Table.pdf"
 ],
-"10_DP_II_Classic_Patterns/12/12_Fixing_the_Confident_AI.pdf": [
-"24237e6420d21e84474e125655847fe7368eb9575310424978548482679febf6",
-"student/10_DP_II_Classic_Patterns/12/12_Fixing_the_Confident_AI.pdf"
+"10_DP_II_Classic_Patterns/12/12_Fixing_the_Confident_Answer.pdf": [
+"a078f0cee05409d15edf07b994e95984720c188c35f25cf1b6c3e65ffc0ca8dc",
+"student/10_DP_II_Classic_Patterns/12/12_Fixing_the_Confident_Answer.pdf"
 ],
 "10_DP_II_Classic_Patterns/13/13_The_Toll_Pass_Bundle.pdf": [
 "9282968c986dc43cd86bef32b610c14544c71cc87f2f2dceed68a94a7b9d381b",
@@ -26504,7 +26516,7 @@
 "student/10_DP_II_Classic_Patterns/15/15_Rook_Climb.pdf"
 ],
 "10_DP_II_Classic_Patterns/16/16_Clearing_the_String.pdf": [
-"82d67160b5422e1371d507751fbe3423f62840761c3adbbf523169b5ba1149da",
+"0db697a146a8c176fd2c1eeae5ca9f409eb1136ff0863b5786a9ec1901fbd547",
 "student/10_DP_II_Classic_Patterns/16/16_Clearing_the_String.pdf"
 ],
 "10_DP_II_Classic_Patterns/17/17_Shortest_Merge.pdf": [
@@ -26528,7 +26540,7 @@
 "student/set_files/Makefile"
 ],
 "10_DP_II_Classic_Patterns/Problems_10_DP_II_Classic_Patterns.pdf": [
-"bf59d215ce4aee728a3454254866a7c3fd5a06a8e052248bf1463f9a4c93999d",
+"72e54fdd37c62b3327a7fca0c38b3d0887ffcc2ee5a262887203876090c1f2dc",
 "student/10_DP_II_Classic_Patterns/Problems_10_DP_II_Classic_Patterns.pdf"
 ],
 "10_DP_II_Classic_Patterns/judge.bat": [
@@ -26572,7 +26584,7 @@
 "student/11_DP_III_Faster_Transitions/09/09_Hopscotch_on_Elemental_Stones.pdf"
 ],
 "11_DP_III_Faster_Transitions/10/10_Close_Enough_Texts.pdf": [
-"39e00d9d6f100c1e96768f9e50200df2ffff3f9c14d15afa3c7c3f7c82333a50",
+"2c514431eb6500a238a52dbbb60a823ccb70bda03fc3a5522b8f6fe44cb8a90a",
 "student/11_DP_III_Faster_Transitions/10/10_Close_Enough_Texts.pdf"
 ],
 "11_DP_III_Faster_Transitions/11/11_Covering_the_Night_Shift.pdf": [
@@ -26620,7 +26632,7 @@
 "student/set_files/Makefile"
 ],
 "11_DP_III_Faster_Transitions/Problems_11_DP_III_Faster_Transitions.pdf": [
-"370adf202ce5b5cca18910bd94988e801c91879c9e9eeaf1cd578f080c4baa11",
+"a45152a31e528acda0a7fa9445d6197e5b1115de5a5ae7e29b33b7971a268805",
 "student/11_DP_III_Faster_Transitions/Problems_11_DP_III_Faster_Transitions.pdf"
 ],
 "11_DP_III_Faster_Transitions/judge.bat": [
@@ -26648,7 +26660,7 @@
 "student/12_Graph_Traversal/05/05_Seminars_Without_the_Boss.pdf"
 ],
 "12_Graph_Traversal/06/06_Task_Order.pdf": [
-"78d807779af4ab915ff594e0eb067f71c11bd8e6f986b080cf1441f5dcb82b24",
+"884d69f73fa47f7b69c29e644c1ab95c4394a5e6ae34cb4a3bde10e21cbbe3ac",
 "student/12_Graph_Traversal/06/06_Task_Order.pdf"
 ],
 "12_Graph_Traversal/07/07_Relaying_the_Radio_Call.pdf": [
@@ -26692,7 +26704,7 @@
 "student/12_Graph_Traversal/16/16_Swapping_Gifts_After_the_Draw.pdf"
 ],
 "12_Graph_Traversal/17/17_The_Smallest_Path_Word.pdf": [
-"994e652691137df3bb4e55c362ca439131b97d0e1815387ef6b17fce1f45baaa",
+"ba4280b7120041fb9ebfc468f54db0575bbd755584b784c623f4f43f8c611fe1",
 "student/12_Graph_Traversal/17/17_The_Smallest_Path_Word.pdf"
 ],
 "12_Graph_Traversal/18/18_Twin_Robots.pdf": [
@@ -26712,7 +26724,7 @@
 "student/set_files/Makefile"
 ],
 "12_Graph_Traversal/Problems_12_Graph_Traversal.pdf": [
-"2582dbd9913c82a4086b4da46bc4aace7ee28eda41344920bda8e92edef0439a",
+"34e3feef79d01a84c77434537d14d80f3b327be64cdcf7832da91cd972de90d8",
 "student/12_Graph_Traversal/Problems_12_Graph_Traversal.pdf"
 ],
 "12_Graph_Traversal/judge.bat": [
@@ -26728,7 +26740,7 @@
 "student/13_Shortest_Paths/02/02_No_Coupon_Left_Over.pdf"
 ],
 "13_Shortest_Paths/03/03_Nearest_Fire_Station.pdf": [
-"5924958bc440979d1a1be343c2bbdbde5f4195d2f48111f98ff120a8246787fa",
+"844073767c4ab101610deb6751bdd020bd3329482442bb31796ea7a1b30e0f65",
 "student/13_Shortest_Paths/03/03_Nearest_Fire_Station.pdf"
 ],
 "13_Shortest_Paths/04/04_Negative_Tolls.pdf": [
@@ -26748,7 +26760,7 @@
 "student/13_Shortest_Paths/07/07_Firework_Fuses.pdf"
 ],
 "13_Shortest_Paths/08/08_At_Most_K_Flights.pdf": [
-"3fdddf106885405d29aed93d5c08dbc63d53e183a1d9fffabaa449042a93902a",
+"24474d85530a9da3da2c9d0742e6c40f3309216a08a17acb7294c942d06fdeb3",
 "student/13_Shortest_Paths/08/08_At_Most_K_Flights.pdf"
 ],
 "13_Shortest_Paths/09/09_Useful_Roads.pdf": [
@@ -26772,7 +26784,7 @@
 "student/13_Shortest_Paths/13/13_Metro_with_Transfers.pdf"
 ],
 "13_Shortest_Paths/14/14_Negative_Shortcuts.pdf": [
-"8230899302e49646252c3d044e7c5a7101db167542249a8d0be4c742904bd57e",
+"f58d9422cae629dbb399934dbe92dc89c25f26cafcb4c16d31d5bd796d0cca93",
 "student/13_Shortest_Paths/14/14_Negative_Shortcuts.pdf"
 ],
 "13_Shortest_Paths/15/15_Second_Best_Route.pdf": [
@@ -26792,7 +26804,7 @@
 "student/13_Shortest_Paths/18/18_Pump_Before_the_Committee_Ends.pdf"
 ],
 "13_Shortest_Paths/19/19_Unavoidable_Crossings.pdf": [
-"e0cbc2f7026b1a961e1320588b59bad102879bceedf21256012953dc95b77b9f",
+"e64d1729d9a8b1281644dc07fe711ce85a70555369e753d23ee911abbd9d443b",
 "student/13_Shortest_Paths/19/19_Unavoidable_Crossings.pdf"
 ],
 "13_Shortest_Paths/20/20_Restricted_Transfers.pdf": [
@@ -26804,7 +26816,7 @@
 "student/set_files/Makefile"
 ],
 "13_Shortest_Paths/Problems_13_Shortest_Paths.pdf": [
-"4bb8ea417a9592c2a6a6c254b3b7abce19ab16c9cfe32107d0042d6868748b25",
+"744691cfab4273635c6d1b12e6ec22ebfecd18937c76f7154d744de4f1c0c222",
 "student/13_Shortest_Paths/Problems_13_Shortest_Paths.pdf"
 ],
 "13_Shortest_Paths/judge.bat": [
@@ -26980,7 +26992,7 @@
 "student/15_Trees/19/19_Steps_Along_the_Path.pdf"
 ],
 "15_Trees/20/20_One_City_Closed.pdf": [
-"4975089634aeffaf45608e0dbec19479a6c9f2d4fe85f285c477336af74957c6",
+"8de0ccb2f12ac3fe394f6bdaf12e1deb2c5b9e9c60885a21b3f71478a830cba1",
 "student/15_Trees/20/20_One_City_Closed.pdf"
 ],
 "15_Trees/Makefile": [
@@ -26988,7 +27000,7 @@
 "student/set_files/Makefile"
 ],
 "15_Trees/Problems_15_Trees.pdf": [
-"37dada18044c829d25bf0bb43ba2da3fb196fe5172bdaa38dd2f3ca882c17fc2",
+"ee203e3f718387d3cfce84d5d7053ea4829d3ba1b9a3d4e15d6f1ae09dacddd2",
 "student/15_Trees/Problems_15_Trees.pdf"
 ],
 "15_Trees/judge.bat": [
@@ -27016,7 +27028,7 @@
 "student/16_Monotonic_Stack_and_Queue/05/05_Fewest_Blocks_for_the_Wall.pdf"
 ],
 "16_Monotonic_Stack_and_Queue/06/06_Small_Tank_Cheap_Fuel.pdf": [
-"64780cf9aac1628d1af4d21605652c3953285b9b9bb65b56d696bac735d6635d",
+"a85e57cad9239f3ae29f96d508aa67a874473c8757e8e47d55ed1c1cde4ebeb4",
 "student/16_Monotonic_Stack_and_Queue/06/06_Small_Tank_Cheap_Fuel.pdf"
 ],
 "16_Monotonic_Stack_and_Queue/07/07_Renting_the_Hall.pdf": [
@@ -27036,7 +27048,7 @@
 "student/16_Monotonic_Stack_and_Queue/10/10_Thinning_the_Seedlings.pdf"
 ],
 "16_Monotonic_Stack_and_Queue/11/11_Rooftop_Parkour.pdf": [
-"9bd367f1102a0bf10cbcc701832dfff0f3bba715b1ee123385b5ce94b0311637",
+"5c488ccb854d1bc1ce1a06aa24847cdd00b975d020c331eb6f02cf6c3cf50a97",
 "student/16_Monotonic_Stack_and_Queue/11/11_Rooftop_Parkour.pdf"
 ],
 "16_Monotonic_Stack_and_Queue/12/12_Shortest_Stretch_to_the_Target.pdf": [
@@ -27048,7 +27060,7 @@
 "student/set_files/Makefile_12"
 ],
 "16_Monotonic_Stack_and_Queue/Problems_16_Monotonic_Stack_and_Queue.pdf": [
-"4052affad69fb26231fcf5dd1b6da51283a980f8c0d3f18441391f5030e2a563",
+"4f1b2fa621874575c8b8c53b930aa1d717e98a9c1126817ad363d4839841052f",
 "student/16_Monotonic_Stack_and_Queue/Problems_16_Monotonic_Stack_and_Queue.pdf"
 ],
 "16_Monotonic_Stack_and_Queue/judge.bat": [
@@ -27100,7 +27112,7 @@
 "student/17_Fenwick_and_Segment_Tree/11/11_Rooms_for_Tour_Groups.pdf"
 ],
 "17_Fenwick_and_Segment_Tree/12/12_The_AI_Never_Closes_Brackets.pdf": [
-"76d85641f487e61889f6301c36d3e6e1cd246547e2a133e4562b532dff8258fb",
+"31574a9a593ef7263e98ee608ec3d0bff59dcd4a2cee20c67439bacf43c8a849",
 "student/17_Fenwick_and_Segment_Tree/12/12_The_AI_Never_Closes_Brackets.pdf"
 ],
 "17_Fenwick_and_Segment_Tree/13/13_Measuring_Sticks.pdf": [
@@ -27112,7 +27124,7 @@
 "student/17_Fenwick_and_Segment_Tree/14/14_Counting_Longest_Climbs.pdf"
 ],
 "17_Fenwick_and_Segment_Tree/15/15_ThreeLane_Expressway.pdf": [
-"7e7caddaaa8cbcdb824b48289a0a382e3f5a86ce03f2642c5e33f973d8361a67",
+"fbf86f8c5bc48dc65c085604890a3084a1f396253c791ffed0c17f4e922f3ea3",
 "student/17_Fenwick_and_Segment_Tree/15/15_ThreeLane_Expressway.pdf"
 ],
 "17_Fenwick_and_Segment_Tree/Makefile": [
@@ -27120,7 +27132,7 @@
 "student/set_files/Makefile_15"
 ],
 "17_Fenwick_and_Segment_Tree/Problems_17_Fenwick_and_Segment_Tree.pdf": [
-"de0183130e471a721ada90ee81191dda5cef2d5bbae7dd0f6116585b9834783f",
+"813293b34476f9f87b4c32fb497dddedc7163bacf83468074c6f992489e8c3af",
 "student/17_Fenwick_and_Segment_Tree/Problems_17_Fenwick_and_Segment_Tree.pdf"
 ],
 "17_Fenwick_and_Segment_Tree/judge.bat": [
@@ -27140,7 +27152,7 @@
 "student/18_Sparse_Table/03/03_SecondPrice_Auction.pdf"
 ],
 "18_Sparse_Table/04/04_Up_the_Hill_Down_the_Gully.pdf": [
-"2d626a78ca3c49574d075a31672e5fba1176df55a3565f9c39329ab6f9c93e61",
+"173824a9f0c9efc94801bae5d92628673cb4028ed982eaf7e0951483d6b70849",
 "student/18_Sparse_Table/04/04_Up_the_Hill_Down_the_Gully.pdf"
 ],
 "18_Sparse_Table/05/05_Low_Bridges.pdf": [
@@ -27172,7 +27184,7 @@
 "student/18_Sparse_Table/11/11_Longest_Distinct_Run_in_a_Range.pdf"
 ],
 "18_Sparse_Table/12/12_Evenly_Spaced_Cards.pdf": [
-"28ccbc8bbfe7241dfefa78787d38d1c79b8a312b7020db58b3d0c9726a9db994",
+"9cfdbea6f83787f64d199d8bfd66d646ec8cf23f80b9791de15d70122c0c9f74",
 "student/18_Sparse_Table/12/12_Evenly_Spaced_Cards.pdf"
 ],
 "18_Sparse_Table/Makefile": [
@@ -27180,7 +27192,7 @@
 "student/set_files/Makefile_12"
 ],
 "18_Sparse_Table/Problems_18_Sparse_Table.pdf": [
-"9fdeda11af089a6f8bdc5cb13447fa8f6d34b0c9e3f3af4d36b00fdfc42cea57",
+"2740b2e52944af991e098cf35289bda7d25d8e0b01e1a33e5247e0174c8d1d41",
 "student/18_Sparse_Table/Problems_18_Sparse_Table.pdf"
 ],
 "18_Sparse_Table/judge.bat": [
@@ -27228,7 +27240,7 @@
 "student/19_Lazy_Segment_Tree/10/10_Ramps_of_Soil.pdf"
 ],
 "19_Lazy_Segment_Tree/11/11_Lane_Closures.pdf": [
-"f3c287534b5a728f512e5177a45d793b545a7fe8ac0f1b8cd9d6f7f1bf6a3639",
+"f77ac5dfe4cbe15a816249a63917b27153f391e681aab38ebafc71a113dc683e",
 "student/19_Lazy_Segment_Tree/11/11_Lane_Closures.pdf"
 ],
 "19_Lazy_Segment_Tree/12/12_Add_Multiply_Sum.pdf": [
@@ -27240,7 +27252,7 @@
 "student/set_files/Makefile_12"
 ],
 "19_Lazy_Segment_Tree/Problems_19_Lazy_Segment_Tree.pdf": [
-"1ff434a43da48dcd1df18c77b2e6a3c5c598373a018d2e8744af246d0f62bb4e",
+"08a6ab4978bfc24be4e71ad98f543002c252e09d34afb27ab5956b60c4f992aa",
 "student/19_Lazy_Segment_Tree/Problems_19_Lazy_Segment_Tree.pdf"
 ],
 "19_Lazy_Segment_Tree/judge.bat": [
@@ -27252,7 +27264,7 @@
 "student/20_Tree_DP/01/01_Best_Scenic_Trail.pdf"
 ],
 "20_Tree_DP/02/02_Rising_Routes.pdf": [
-"ebee6bc306d0d2e4ee8fdafad8d846102c2d07f98da08d7d3dadfad539529367",
+"99b9cacc79b30e90a032a3457c66447fcb5c21a68f8a19a49d15287391eb7152",
 "student/20_Tree_DP/02/02_Rising_Routes.pdf"
 ],
 "20_Tree_DP/03/03_Jump_Down_Game.pdf": [
@@ -27300,7 +27312,7 @@
 "student/set_files/Makefile_12"
 ],
 "20_Tree_DP/Problems_20_Tree_DP.pdf": [
-"c573cf3bcc5a1c502c556f208de3345c1850df69c52b7104d3355b12e1c5d2f2",
+"2a4d361f598404105df4d057e68d0d5919281c25f7eb86e458c06f6446dafc25",
 "student/20_Tree_DP/Problems_20_Tree_DP.pdf"
 ],
 "20_Tree_DP/judge.bat": [
@@ -27472,7 +27484,7 @@
 "student/23_LCA_and_Binary_Lifting/11/11_Two_Shops_One_Town.pdf"
 ],
 "23_LCA_and_Binary_Lifting/12/12_First_Cheap_Station_on_the_Way.pdf": [
-"0886b70fcb5436339e8a17f250e7b51e57a8cc0d1e0760cc30bdea05eb8438fb",
+"b93ed89f46387b1be2ff794725c34e15ac2643c3ea7711daf3303f2e4872c92d",
 "student/23_LCA_and_Binary_Lifting/12/12_First_Cheap_Station_on_the_Way.pdf"
 ],
 "23_LCA_and_Binary_Lifting/Makefile": [
@@ -27480,7 +27492,7 @@
 "student/set_files/Makefile_12"
 ],
 "23_LCA_and_Binary_Lifting/Problems_23_LCA_and_Binary_Lifting.pdf": [
-"b3e2bdf46419ea02c6b0cabb0401683687282c74c552eff5e2a0de8e4c5e1907",
+"481b5043caa19a56846e9596a8bb2000f0a492dfcc5a5a2bd89312b3bbca6d40",
 "student/23_LCA_and_Binary_Lifting/Problems_23_LCA_and_Binary_Lifting.pdf"
 ],
 "23_LCA_and_Binary_Lifting/judge.bat": [
@@ -27652,7 +27664,7 @@
 "student/26_Bitmask_and_Digit_DP/11/11_Few_Distinct_Digits.pdf"
 ],
 "26_Bitmask_and_Digit_DP/12/12_Divisible_by_Its_Own_Digit_Sum.pdf": [
-"318453ffcc237c63c473ddb95543e4975be6849a44b74d2b66410405aa4ca43d",
+"4c13c3d56e13288b5737fa0e7266b28e39c70801f45df69eb2b0ff9a86148143",
 "student/26_Bitmask_and_Digit_DP/12/12_Divisible_by_Its_Own_Digit_Sum.pdf"
 ],
 "26_Bitmask_and_Digit_DP/Makefile": [
@@ -27660,7 +27672,7 @@
 "student/set_files/Makefile_12"
 ],
 "26_Bitmask_and_Digit_DP/Problems_26_Bitmask_and_Digit_DP.pdf": [
-"39ee6939951d075e79e76da8c1a3086a6a174314eb19dbf22a7843f7646fac1b",
+"0e043063c4e69de4daef309e3c898a317c267526acf52a2942e2cbcf201cbbe1",
 "student/26_Bitmask_and_Digit_DP/Problems_26_Bitmask_and_Digit_DP.pdf"
 ],
 "26_Bitmask_and_Digit_DP/judge.bat": [
@@ -27860,7 +27872,7 @@
 "student/30_Persistent_Segment_Tree/03/03_Tide_Log.pdf"
 ],
 "30_Persistent_Segment_Tree/04/04_The_Middle_Toll_on_the_Route.pdf": [
-"29cd9267118bb99f96a3c7ef06bd76be7c50d76df3e12dc73246c83b5558f180",
+"97e1a5ec6e57e6b98c3388a25a47f58102b7f589a2d4b7103467ead077b1d728",
 "student/30_Persistent_Segment_Tree/04/04_The_Middle_Toll_on_the_Route.pdf"
 ],
 "30_Persistent_Segment_Tree/05/05_The_Unkind_Grader.pdf": [
@@ -27900,7 +27912,7 @@
 "student/set_files/Makefile_12"
 ],
 "30_Persistent_Segment_Tree/Problems_30_Persistent_Segment_Tree.pdf": [
-"4d62f25b06854e76df2bb3ff5acf7aa7cb69739caffe7a404037752e45a7ffc6",
+"1df019d5444559a0b52641a1d5d9e1bcfd5c13c6a79e1135e2b5d36bdc4172bb",
 "student/30_Persistent_Segment_Tree/Problems_30_Persistent_Segment_Tree.pdf"
 ],
 "30_Persistent_Segment_Tree/judge.bat": [
@@ -27936,7 +27948,7 @@
 "student/31_Convex_Hull/07/07_Fence_Around_a_Growing_Camp.pdf"
 ],
 "31_Convex_Hull/08/08_Onion_Layer_Depth.pdf": [
-"4c21f5e5f8560acd134011f69a71c3d888009b41b85fbcfc7566a093e5d416e6",
+"4eed39fea8999335f1cb9f61bd14f23aa7f640497a9f32f86a05ecc03e44f96c",
 "student/31_Convex_Hull/08/08_Onion_Layer_Depth.pdf"
 ],
 "31_Convex_Hull/09/09_Farthest_Reach_of_the_Motors.pdf": [
@@ -27960,7 +27972,7 @@
 "student/set_files/Makefile_12"
 ],
 "31_Convex_Hull/Problems_31_Convex_Hull.pdf": [
-"0f214bfd7bf86bc4b1a859ccd6943a889fe9241160fbf7acaac9ccd408c04158",
+"68d560cfd2f19bee28dabcd12d68eae1e7099667e1bd74f77e4fa31d90e65521",
 "student/31_Convex_Hull/Problems_31_Convex_Hull.pdf"
 ],
 "31_Convex_Hull/judge.bat": [
@@ -28110,7 +28122,8 @@
 "00_Mixed/M06/6/M06-6.cpp",
 "00_Mixed/M12/6/M12-6.cpp"
 ]
-]
+],
+"e300a538d4f6a5b3ee0627adcc2cfc21a5fba0a8cbcb5bbe8aa7f5112caeac08": []
 },
 "sources": {
 "": "core/",

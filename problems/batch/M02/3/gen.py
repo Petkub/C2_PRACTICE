@@ -97,6 +97,17 @@ K = (3 * N) // 5
 caps = [random.randint(0, 2) for _ in range(K)]
 add(N // 2, 7, xs_for(caps, 7), [(random.randint(1, MAXV), t) for t in range(1, K + 1)] + rnd_items(N - K, K, 1, MAXV))
 
+
+K = (4 * N) // 5
+caps = [random.choice([1, 1, 2, 3]) for _ in range(K)]
+items = [(random.randint(1, MAXV), t) for t in range(1, K + 1)] + rnd_items(N - K, K, 1, MAXV)
+add(MAXM, MAXV - 7, xs_for(caps, MAXV - 7), items)
+K = N // 2
+caps = [random.randint(1, 3) for _ in range(K)]
+items = [(random.randint(1, MAXV), t) for t in range(1, K + 1) for _ in range(2)]
+random.shuffle(items)
+add(MAXM, 10**8, xs_for(caps, 10**8), items)
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

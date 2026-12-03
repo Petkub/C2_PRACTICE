@@ -65,6 +65,9 @@ add([10**8] + a[1:], [random.choice([0, 1, 2, 3, 10**8, 4 * 10**8, 5 * 10**8, MA
                       for _ in range(Q)])
 add([MAXV // 3] + rnd(N - 1, 0, MAXV), [MAXV - i % 7 for i in range(Q)])
 
+
+add(rnd(N, 0, MAXV), mixed(Q, 10**6, MAXV, 0.3))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

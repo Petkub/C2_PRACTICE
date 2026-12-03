@@ -83,6 +83,11 @@ h = N // 2
 a = [M // 2 + i for i in range(1, h)] + [M // 2] + [ri(M // 2 - 5, M // 2 + 5) for _ in range(N - h)]
 add(M, M // 2, a)
 
+
+for k, left, right, ch, dup, out in [(M // 4, M, M, 2, 0.1, 0.0), (3 * M // 4, M // 3, M // 3, 10, 0.2, 0.1),
+                                     (M // 2, M, M, 100, 0.0, 0.0)]:
+    add(M, k, grow(N, M, k, left, right, ch, dup, out))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

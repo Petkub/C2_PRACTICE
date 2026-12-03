@@ -109,6 +109,10 @@ for i in range(MAXR):
             g[i][j] = 2
 add(g)
 
+
+add(frame(MAXR, MAXC, 150, 4, 1))
+add(patches(MAXR, MAXC, 4, 3, 280))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

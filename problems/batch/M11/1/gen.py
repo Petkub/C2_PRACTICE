@@ -63,6 +63,11 @@ add(spread(MAXN, 1, 10 ** 6, 1, MAXB), high_queries(MAXQ, 9 * 10 ** 5, MAXD))
 add([(d, MAXB) for d in range(1, MAXN + 1)], high_queries(MAXQ, MAXN, MAXD))
 add(dense(MAXN, 5, 40000, 1, 40000), high_queries(MAXQ, MAXD - 10 ** 8, MAXD))
 
+
+add(spread(MAXN, 1, MAXD, 1, MAXB), high_queries(MAXQ, MAXD - 10 ** 7, MAXD))
+add(dense(MAXN, 1, 2000, 1, 5000), high_queries(MAXQ, MAXD // 4, MAXD))
+add(spread(MAXN, 1, MAXD // 2, 1, 100000), high_queries(MAXQ, MAXD // 2, MAXD))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)

@@ -262,6 +262,7 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Rain on the Sky Island': 'Catching Rain on the Rooftop',    # 51_Mixed_M11/2
     'Watch the Ad, Then Move the Coin': 'Watch the Rehearsal, Then Move the Act',    # 51_Mixed_M11/5
     'Tidying the Campaign Signs': 'Tidying the Congratulation Signs',    # 51_Mixed_M11/6
+    'Fixing the Confident AI': 'Fixing the Confident Answer',   # 10_DP_II_Classic_Patterns/12 (round 3, 2026-12-03: no AI homework)
 }
 REPLACED_FILE = os.path.join(REPO, "tools", "replaced.json")   # old English title -> "NN_Name/n" (C2_PRACTICE_SRC bank/)
 

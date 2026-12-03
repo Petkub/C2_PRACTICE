@@ -1648,6 +1648,9 @@ DATA = zlib.decompress(base64.b64decode(DATA))
 FIXED = (int.from_bytes(DATA[i:i + 6], "big") for i in range(0, len(DATA), 6))
 build()
 
+
+add(20000, rnd(MAXN, 1, MAXP), targets(MAXN, 49800000000000, MAXQ, "high"))
+
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)
