@@ -14,6 +14,8 @@ Regression tests for the POSN Practice Judge.
    (hashes, backups, restart, create-only code files), and must refuse bad hashes, bad paths and no network.
 5. A later release (a fake next version, VERSION + 1 in the last place) over local HTTP: a re-titled, a replaced and a moved problem, a clash,
    files the updater did not ship, a new Mixed set 00_Mixed/M<last + 1> and a re-titled Mixed problem, and a quiet second run.
+5b. Every released version (git tags) updated to this build: replaced Mixed slots, unchanged slots, edge cases
+   (tests/release_moves.py).
 6. Reports to the teacher (tests/report_tests.py, the same file in C2_MOCK): login, outbox, pull, backup / restore,
    speed, against tools/fake_report_server.py on this computer.
 7. manifest.json is up to date.
@@ -1053,6 +1055,17 @@ def test_future_update(root=None):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_release_moves():
+    """Updates from every released version (git tags v4.*, and HEAD when its version has no tag) to this build:
+    replaced Mixed slots go to <set>/old/, unchanged slots keep their code, progress.json is untouched, edge cases
+    (tests/release_moves.py; $REGRESSION_NEW_BUILD = a scratch export to test instead of this repo)."""
+    spec = importlib.util.spec_from_file_location("release_moves", os.path.join(REPO, "tests", "release_moves.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.check = check                   # its checks count as regression checks
+    mod.main()
+
+
 def test_crlf_generator():
     """On Windows gen.py (text mode) writes CRLF; the sha256 in manifest.json is of the LF file."""
     tmp = tempfile.mkdtemp(prefix="judge_gen_test_")
@@ -1191,6 +1204,7 @@ def main():
     test_versions()
     test_fast_update()
     test_future_update()
+    test_release_moves()
     test_crlf_generator()
     test_generated_tests()
     test_stale_tests()
