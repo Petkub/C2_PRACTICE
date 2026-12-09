@@ -1,5 +1,16 @@
 POSN Practice Judge - changes
 
+4.5.2  ถ้อยคำชัดขึ้นใน 8 ข้อของชุด Mixed
+       - แก้ถ้อยคำในเนื้อเรื่องที่อาจทำให้อ่านโจทย์ผิด: M01/1, M01/5, M02/2, M02/3, M09/3
+       - M11/5 เขียนชัดว่าการย้ายการแสดงตัดการแสดงใดออกจากรายการไม่ได้
+       - คำอธิบายตัวอย่างของ M02/6 บอกครบว่าทำไมจึงเลือกคำตอบนั้นเมื่อมีหลายแบบ
+         คำอธิบายตัวอย่างที่ 2 ของ M04/6 บอกเฉพาะผลลัพธ์
+       - ตัวโจทย์ ขอบเขต ตัวอย่าง และชุดทดสอบไม่เปลี่ยน คำตอบที่เคยผ่านยังผ่านเหมือนเดิม
+         Clearer wording in 8 Mixed problems: story sentences that could be misread (M01/1, M01/5, M02/2,
+         M02/3, M09/3); M11/5 now says a move may not drop an act from the list; the sample explanations of
+         M02/6 now cover the tie-break, and the sample 2 explanation of M04/6 shows only the result. Problems,
+         limits, samples and tests are unchanged, so a solution that passed still passes.
+
 4.5.1  โจทย์ 1 ข้อมีชื่อใหม่ · ชื่อตัวละครเปลี่ยนใน 2 ข้อ
        - 17_Fenwick_and_Segment_Tree/12 มีชื่อใหม่ "รุ่นน้องปิดวงเล็บไม่เคยครบ" (The Junior Never Closes Brackets)
          เนื้อเรื่องไม่มี AI แล้ว ไฟล์ PDF จึงมีชื่อใหม่ ไฟล์โค้ดของคุณอยู่ที่เดิม

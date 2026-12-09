@@ -2548,7 +2548,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "3697098bcac800192b11bc8351adf7fd5c07943263b642d1f911dd8763a78d33",
+"CHANGELOG.txt": "76634480020fdab0d776bc3941966640d08aef165d4f437039e03c100de90544",
 "README.txt": "57528d28238c80ee226c0b7e4f0049c8d6ccd72cbaf7d7619a7f8387ce193a46",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -25194,7 +25194,7 @@
 "student/.vscode/tasks.json"
 ],
 "00_Mixed/M01/1/1_The_Membership_Envelopes.pdf": [
-"a422247cd5edaf7443f82208cd1fc1dc3d19fe99b43b0e3f56ae71b2d2b989cb",
+"51372f3576d104c8410d3b266932c7dccf6b340997afb0f893fe07661392e2fe",
 "student/00_Mixed/M01/1/1_The_Membership_Envelopes.pdf"
 ],
 "00_Mixed/M01/2/2_Surely_This_Time.pdf": [
@@ -25210,7 +25210,7 @@
 "student/00_Mixed/M01/4/4_The_StandIn_Hosts.pdf"
 ],
 "00_Mixed/M01/5/5_Teachers_Only_Elevator.pdf": [
-"89ab9073bef655327994429423929a88ce33c667c7e4a06efd2d447d4fa67a73",
+"aee1e9863ef02c31a0c1da622b48a1766fe09649912869d3e42f87843fe0da25",
 "student/00_Mixed/M01/5/5_Teachers_Only_Elevator.pdf"
 ],
 "00_Mixed/M01/6/6_Flooded_Outside_School.pdf": [
@@ -25222,7 +25222,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M01/Problems_M01.pdf": [
-"213cf86731f8a3ab802d590538701d2b9f4d666dcf05869f0b955746cc719b02",
+"d0c4bbc6cb603f586c1640bee38d475309b610fc0ec1a91db17aca3b910f667a",
 "student/00_Mixed/M01/Problems_M01.pdf"
 ],
 "00_Mixed/M01/judge.bat": [
@@ -25234,11 +25234,11 @@
 "student/00_Mixed/M02/1/1_Cleaning_Duty.pdf"
 ],
 "00_Mixed/M02/2/2_Emcees_Between_Songs.pdf": [
-"aeee64d9aa4654f284d31b09fc520805c724bb4c8fbf6aae4239ba03ada51bc2",
+"0945497b2b3ef4b4e024c39cdbfc0f6c799ca29974a73e91e078b55efa38f499",
 "student/00_Mixed/M02/2/2_Emcees_Between_Songs.pdf"
 ],
 "00_Mixed/M02/3/3_Before_the_Lights_Go_Out.pdf": [
-"82ae6580f56c98951f0695ac52bc341c62232e3a04e705a20a96e5c62c2d2c97",
+"189a666e359d50ce80bd7405b1880efb777aa4f1ef98e169e37605a595878d80",
 "student/00_Mixed/M02/3/3_Before_the_Lights_Go_Out.pdf"
 ],
 "00_Mixed/M02/4/4_Shouting_the_Skill_Name.pdf": [
@@ -25250,7 +25250,7 @@
 "student/00_Mixed/M02/5/5_The_New_Class_Treasurer.pdf"
 ],
 "00_Mixed/M02/6/6_Lab_Partners_by_Lottery.pdf": [
-"f2f35d7a425906387a986e041b52c51071b398e8aa7ad548d5339b6c18ac6b56",
+"afc60a0fda366a84f1c73eaacbea7711a5ce767c219ffc9aabd551d3fa8131e4",
 "student/00_Mixed/M02/6/6_Lab_Partners_by_Lottery.pdf"
 ],
 "00_Mixed/M02/Makefile": [
@@ -25258,7 +25258,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M02/Problems_M02.pdf": [
-"5986420c56d443ad6fbb1029505cff7a122aaa828d204f8a01ac759860cf0d76",
+"45d20940d07a454ca9beea0cb764e0105f41183480223cfc411f5c4dc3a89827",
 "student/00_Mixed/M02/Problems_M02.pdf"
 ],
 "00_Mixed/M02/judge.bat": [
@@ -25322,7 +25322,7 @@
 "student/00_Mixed/M04/5/5_Passed_to_Another_Committee.pdf"
 ],
 "00_Mixed/M04/6/6_The_Lucky_Number_Photo_Line.pdf": [
-"b79823c3e0a94d25ea272562adccbc15266a50cbe2be838fc60763ce0523cb84",
+"aa41012b8ca34fe36d137cf5d4ff6a77a8af26b3ce11aa4f8154ea1580465afd",
 "student/00_Mixed/M04/6/6_The_Lucky_Number_Photo_Line.pdf"
 ],
 "00_Mixed/M04/Makefile": [
@@ -25330,7 +25330,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M04/Problems_M04.pdf": [
-"8f80261f634f88bf254188aed3c47a48384f30d6ba9620fe8883b310bfcb0d76",
+"d602c8879395d3455c08ec27e2221d79c14e56d1efb5ab73a44ac95ab607fd72",
 "student/00_Mixed/M04/Problems_M04.pdf"
 ],
 "00_Mixed/M04/judge.bat": [
@@ -25490,7 +25490,7 @@
 "student/00_Mixed/M09/2/2_The_Cursed_Slime_of_Endless_Splitting.pdf"
 ],
 "00_Mixed/M09/3/3_Group_Photos_by_Lucky_Remainder.pdf": [
-"e609bed9070b7299c587ce99aa9629d6274a7d9101414036f5799147b90f90bc",
+"1a468290b912512aa790629a4dcb5132c4e0b408dff19e0aab807c20f93b2fa1",
 "student/00_Mixed/M09/3/3_Group_Photos_by_Lucky_Remainder.pdf"
 ],
 "00_Mixed/M09/4/4_Practice_Submit_or_Rest.pdf": [
@@ -25510,7 +25510,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M09/Problems_M09.pdf": [
-"816208022efe0630b403cb6d09d3e10c8c789048e70a7e844bc7bb113051a1f3",
+"f8a1f212bca867e81beae21c1b9cf3ca7e7afd77d8e6705bf73c4d9ec1cd50df",
 "student/00_Mixed/M09/Problems_M09.pdf"
 ],
 "00_Mixed/M09/judge.bat": [
@@ -25570,7 +25570,7 @@
 "student/00_Mixed/M11/4/4_The_Demon_King_Picks_a_Camp.pdf"
 ],
 "00_Mixed/M11/5/5_Watch_the_Rehearsal_Then_Move_the_Act.pdf": [
-"b4c7a8070bd44460699d14bc3934ae617948b800ff8a25b478b288c5a8d4b720",
+"023c2a7fa78137cf878262c97dec83ee7145c15c140102e075dc165384c26b19",
 "student/00_Mixed/M11/5/5_Watch_the_Rehearsal_Then_Move_the_Act.pdf"
 ],
 "00_Mixed/M11/6/6_Tidying_the_Congratulation_Signs.pdf": [
@@ -25582,7 +25582,7 @@
 "student/set_files/Makefile_6"
 ],
 "00_Mixed/M11/Problems_M11.pdf": [
-"d4c3af6f13124aa6026f674f055bd086069ac59c40f4bf73954fafc1224973df",
+"54258011cc5ef7ffc7049caa89e664b048b73ffa552aeca1719061fe8c87b83f",
 "student/00_Mixed/M11/Problems_M11.pdf"
 ],
 "00_Mixed/M11/judge.bat": [
@@ -28132,5 +28132,5 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "4.5.1"
+"version": "4.5.2"
 }
