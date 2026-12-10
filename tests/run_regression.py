@@ -1062,7 +1062,8 @@ def test_release_moves():
     spec = importlib.util.spec_from_file_location("release_moves", os.path.join(REPO, "tests", "release_moves.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.check = check                   # its checks count as regression checks
+    # its checks count as regression checks (its details may be lists: check() here wants a string)
+    mod.check = lambda ok, name, detail="": check(ok, name, detail if isinstance(detail, str) else str(detail)[:2000])
     mod.main()
 
 
