@@ -1,113 +1,69 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(500001)
-MAXN = 100000
-MAXC = 10 ** 9
-MAXR = 2 * 10 ** 9
+random.seed(500111)
+MAXN = 200000
 tests = []
+FACES = list(range(1, 21))
 
 
-def add(towers, spots):
-    n = len(spots)
-    assert len(towers) == 4 and 1 <= n <= MAXN
-    assert all(abs(x) <= MAXC and abs(y) <= MAXC for x, y in towers)
-    assert all(abs(x) <= MAXC and abs(y) <= MAXC and 0 <= r <= MAXR for x, y, r in spots)
-    s = "".join(f"{x} {y}\n" for x, y in towers) + f"{n}\n"
-    s += "".join(f"{x} {y} {r}\n" for x, y, r in spots)
-    tests.append(s)
+def add(k, rolls):
+    n = len(rolls)
+    assert 1 <= n <= MAXN and 0 <= k <= n
+    assert all(1 <= x <= 20 for x in rolls)
+    tests.append(f"{n} {k}\n{' '.join(map(str, rolls))}\n")
 
 
-W = [(-3, 0), (3, 0), (0, -2), (0, 2)]
-add(W, [(-2, -1, 3), (2, 1, 3), (0, 0, 2), (3, -1, 1)])
-add(W, [(0, 0, 2), (-3, 1, 1), (-1, -1, 2)])
-add([(0, 0), (4, 0), (0, 3), (4, 3)], [(5, 5, 1), (2, 1, 3), (0, 3, 0)])
-add(W, [(0, 0, 2), (-3, 0, 0), (1, 1, 2), (3, 0, 1)])
-add([(-5, 0), (5, 0), (0, -5), (0, 5)], [(0, 0, 4), (-5, 1, 1), (5, 0, 1), (1, -5, 2), (0, 4, 1)])
+def fair(n):
+    return random.choices(FACES, k=n)
 
 
-for n, c, rr in [(1, 5, 6), (6, 6, 5), (12, 8, 7), (30, 20, 15), (60, 50, 40)]:
-    tw = [(random.randint(-c, c), random.randint(-c, c)) for _ in range(4)]
-    add(tw, [(random.randint(-c, c), random.randint(-c, c), random.randint(0, rr)) for _ in range(n)])
-add([(2, 2), (2, 2), (-4, 1), (7, -3)], [(2, 2, 0), (-4, 1, 0), (7, -3, 0), (0, 0, 1)])
-add(W, [(0, 0, 2), (-2, -1, 3), (1, 0, 1), (2, 1, 3)])
-
-D, E = 9 * 10 ** 8, 3 * 10 ** 8
-T = [(-D, 0), (D, 0), (0, -E), (0, E)]
-
-
-def isqrt_up(v):
-    s = int(v ** 0.5)
-    while s * s < v:
-        s += 1
-    while s > 0 and (s - 1) * (s - 1) >= v:
-        s -= 1
-    return s
-
-
-def mid(a, b):
-    (x1, y1), (x2, y2) = T[a], T[b]
-    assert (x1 + x2) % 2 == 0 and (y1 + y2) % 2 == 0
-    mx, my = (x1 + x2) // 2, (y1 + y2) // 2
-    return (mx, my, isqrt_up((x1 - mx) ** 2 + (y1 - my) ** 2))
-
-
-def near(a, slack=0):
-    x, y = T[a]
-    dx, dy = random.randint(-1000, 1000), random.randint(-1000, 1000)
-    return (x + dx, y + dy, isqrt_up(dx * dx + dy * dy) + slack)
-
-
-def nowhere():
-    return (random.randint(-MAXC, MAXC), random.choice([-1, 1]) * random.randint(7 * 10 ** 8, MAXC),
-            random.randint(0, 10 ** 8))
-
-
-def filler(n, kinds):
+def weighted(n, p1, p20):
     out = []
     for _ in range(n):
-        k = random.choice(kinds)
-        if k == "v":
-            out.append(mid(2, 3))
-        elif k == "o":
-            out.append(nowhere())
-        else:
-            out.append(near(k, random.randint(0, 50)))
+        x = random.random()
+        out.append(1 if x < p1 else 20 if x < p1 + p20 else random.randint(2, 19))
     return out
 
 
-add(T, filler(300, ["v", "o", 0, 2]) + [mid(0, 2)] + filler(200, ["o", 3]) + [mid(1, 3)])
-add(T, [mid(2, 3)] + filler(400, ["o", 0, 1]) + [mid(0, 2), mid(1, 3)])
+add(1, [3, 1, 20, 1, 7])
+add(2, [19, 1, 18, 5])
+add(2, [1, 20, 1, 1, 20, 9, 1, 20, 1, 20])
+add(0, [20])
+add(2, [1, 1, 20, 17, 1, 20, 1, 6])
 
 
-add(T, filler(MAXN - 2, ["v", "o", 0, 1, 2, 3]) + [mid(0, 2), mid(1, 3)])
-add(T, [mid(2, 3)] + filler(MAXN - 3, ["o", 0, 2]) + [mid(0, 3), mid(1, 2)])
-add(T, [mid(0, 2)] + filler(MAXN - 3, ["v", "o", 1, 3]) + [mid(0, 3), mid(1, 2)])
-add(T, [mid(1, 3), mid(2, 3)] + filler(MAXN - 4, ["o", 0, 2, 3]) + [mid(1, 2), mid(0, 3)])
-add(T, filler(MAXN, ["v", "o", 0, 1]))
-add(T, filler(MAXN - 4, ["o", 0, 1, 2]) + [near(3)] + filler(3, ["o"]))
-add(T, filler(MAXN, ["v", "o", 0, 2, 3]))
-C = MAXC
-Q = [(-C, -C), (C, -C), (-C, C), (C, C)]
-k5 = 2 * 10 ** 8
-sp = []
-for _ in range(MAXN - 2):
-    j = random.randint(0, 3)
-    sx, sy = (1 if Q[j][0] < 0 else -1), (1 if Q[j][1] < 0 else -1)
-    sp.append((Q[j][0] + sx * 3 * k5, Q[j][1] + sy * 4 * k5, 5 * k5 - random.randint(0, 1)))
-sp.append((0, 0, 1414213562))
-sp.append((C - 3 * k5, -C + 4 * k5, 5 * k5))
-add(Q, sp)
-add(Q, [(x, y, min(r, 5 * k5 - 1)) for x, y, r in sp])
-add(Q, [(x, y, 5 * k5 - 1) for x, y, r in sp[:2000]] + [(0, 0, 1414213563)])
-add([(-C, 0), (C, 0), (0, -C), (0, C)],
-    [(random.randint(-C, C), random.randint(-C, C), random.randint(10 ** 9, 13 * 10 ** 8)) for _ in range(3000)])
-add(T, [nowhere() for _ in range(MAXN - 4)] + [near(0), near(1), near(2), near(3)])
+add(0, [1, 20, 1, 1, 20, 1, 13, 1, 20, 20, 1, 1])
+add(1, weighted(15, 0.4, 0.2))
+add(3, [1] * 7 + [20] + [1] * 7)
+add(2, weighted(30, 0.3, 0.1))
 
 
-add(T, filler(MAXN - 4, ["o", 0, 1, 2]) + [near(3)] + filler(3, ["o"]))
-add(T, filler(MAXN - 4, ["o", 1, 2, 3]) + [near(0)] + filler(3, ["o"]))
-add(T, filler(MAXN, ["v", "o", 0, 2, 3]))
+add(5, weighted(3000, 0.15, 0.02))
+add(40, fair(5000))
+add(800, weighted(20000, 0.3, 0.0005))
+
+
+N = MAXN
+add(N, fair(N))
+add(10000, fair(N))
+add(0, fair(N // 4))
+add(50, fair(N // 4))
+add(0, random.choices(FACES[1:], k=N))
+r = weighted(N, 0.0001, 0)
+for i in random.sample(range(N - 3000, N), 30):
+    r[i] = 20
+add(5, r)
+add(0, [20] * N)
+add(N, [1] * N)
+add(90000, [1] * (N // 2) + [20] + [1] * (N // 2 - 1))
+blocks = []
+while len(blocks) < N:
+    blocks += [1] * 40000 + [20] * random.randint(1, 5) + random.choices(FACES[1:19], k=random.randint(0, 3000))
+add(35000, blocks[:N])
+add(5000, fair(N))
+add(10, weighted(N, 0.0002, 0.0005))
+add(1, weighted(N, 0.00005, 0.05))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

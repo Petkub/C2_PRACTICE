@@ -3764,9 +3764,9 @@
   "dir": "M03/6",
   "samples": 5
  },
- "4401": {
-  "title": "คะแนนนำถึงเป้าเมื่อไร",
-  "en": "When Will the Lead Get There?",
+ "4411": {
+  "title": "เวทีที่สูสีเกินไป",
+  "en": "A Panel Too Even to Lose",
   "tier": 0,
   "dir": "M04/1",
   "samples": 5
@@ -3848,12 +3848,12 @@
   "dir": "M05/6",
   "samples": 5
  },
- "4601": {
-  "title": "ห้องรอนิรันดร์ของเว็บขายบัตร",
-  "en": "The Eternal Ticket Waiting Room",
+ "4611": {
+  "title": "ป้ายเชียร์ผ่าครึ่ง",
+  "en": "Split Cheer Boards",
   "tier": 0,
   "dir": "M06/1",
-  "samples": 5
+  "samples": 6
  },
  "4602": {
   "title": "ตายบ่อยแต่ฟาร์มไว",
@@ -3869,9 +3869,9 @@
   "dir": "M06/3",
   "samples": 5
  },
- "4604": {
-  "title": "พาร์ตไทม์สามร้าน",
-  "en": "Three Part-Time Jobs",
+ "4614": {
+  "title": "ขึ้นค่าแรงให้ทันของแพง",
+  "en": "A Raise That Beats Inflation",
   "tier": 0,
   "dir": "M06/4",
   "samples": 5
@@ -3890,9 +3890,9 @@
   "dir": "M06/6",
   "samples": 5
  },
- "4701": {
-  "title": "ลำโพงงีบกลางอัฒจันทร์",
-  "en": "Speakers Napping on the Stands",
+ "4711": {
+  "title": "แปรอักษรห้ามซ้ำสามรอบ",
+  "en": "No Triple Glitch on the Stands",
   "tier": 0,
   "dir": "M07/1",
   "samples": 5
@@ -4016,9 +4016,9 @@
   "dir": "M09/6",
   "samples": 5
  },
- "5001": {
-  "title": "สี่ป้อมไร้พ่าย (แตกทุกคืน)",
-  "en": "Four Unbreakable Towers, Broken Every Night",
+ "5011": {
+  "title": "ช่วงที่ลูกเต๋าใจดี",
+  "en": "When the Dice Were Kind",
   "tier": 0,
   "dir": "M10/1",
   "samples": 5
@@ -4030,9 +4030,9 @@
   "dir": "M10/2",
   "samples": 5
  },
- "5003": {
-  "title": "เที่ยวด้วยกันห้ามมีใครงอน",
-  "en": "A Trip Plan Without Sulking",
+ "5013": {
+  "title": "โหวตจุดเที่ยวบนทริปที่สนุกที่สุด",
+  "en": "Vote for a Spot on the Best Trip",
   "tier": 0,
   "dir": "M10/3",
   "samples": 5
@@ -4051,9 +4051,9 @@
   "dir": "M10/5",
   "samples": 5
  },
- "5006": {
-  "title": "อันดับสดในแรลลี่ปิดภาค",
-  "en": "Live Ranks in the Term-End Rally",
+ "5016": {
+  "title": "แบ่งโซนแรลลี่ให้เท่ากัน",
+  "en": "Equal Rally Zones",
   "tier": 0,
   "dir": "M10/6",
   "samples": 5
@@ -4114,16 +4114,16 @@
   "dir": "M12/2",
   "samples": 5
  },
- "5203": {
-  "title": "เชือกนำทางสองฝั่งลำธาร",
-  "en": "Guide Ropes Across the Stream",
+ "5213": {
+  "title": "ข้ามลำธารก่อนเสียงบ่น",
+  "en": "Crossing Before the Grumbling",
   "tier": 0,
   "dir": "M12/3",
   "samples": 5
  },
- "5204": {
-  "title": "เส้นตัดไอติมคืนควิซ",
-  "en": "Ice Cream Line on Quiz Night",
+ "5214": {
+  "title": "ติดการ์ดบนกระดานแตกกิ่ง",
+  "en": "Cards on a Branching Board",
   "tier": 0,
   "dir": "M12/4",
   "samples": 5

@@ -1,5 +1,23 @@
 POSN Practice Judge - changes
 
+4.5.3  โจทย์ใหม่ 9 ข้อในชุด Mixed · ถ้อยคำชัดขึ้นใน 8 ข้อ (ของ 4.5.2) · แก้ถ้อยคำในเรื่องของ M12/1-2
+       - 9 ข้อในชุด Mixed เปลี่ยนเป็นโจทย์ใหม่ อยู่ช่องเดิมแต่มีรหัสโจทย์ใหม่:
+           M04/1 เวทีที่สูสีเกินไป, M06/1 ป้ายเชียร์ผ่าครึ่ง, M06/4 ขึ้นค่าแรงให้ทันของแพง,
+           M07/1 แปรอักษรห้ามซ้ำสามรอบ, M10/1 ช่วงที่ลูกเต๋าใจดี, M10/3 โหวตจุดเที่ยวบนทริปที่สนุกที่สุด,
+           M10/6 แบ่งโซนแรลลี่ให้เท่ากัน, M12/3 ข้ามลำธารก่อนเสียงบ่น, M12/4 ติดการ์ดบนกระดานแตกกิ่ง
+       - ถ้าเคยเขียนโค้ดของข้อเดิมไว้ โค้ดนั้นย้ายไปอยู่ที่ <ชุด>/old/<ข้อ>_<ชื่อข้อเดิม>.cpp
+         เช่น 00_Mixed/M04/old/1_WhenWillTheLeadGetThere.cpp ไม่มีไฟล์ใดถูกลบ ในช่องเดิมมีไฟล์เริ่มต้นว่างของข้อใหม่
+         คะแนนของข้อเดิมยังเก็บไว้ แต่ไม่นับเป็นคะแนนของข้อใหม่
+         Nine Mixed problems are replaced by new problems, in the same slots but with new ids (listed above). If
+         you wrote code for an old problem, it is moved to <set>/old/<n>_<OldTitle>.cpp, for example
+         00_Mixed/M04/old/1_WhenWillTheLeadGetThere.cpp; nothing is deleted, and the slot gets an empty starter
+         for the new problem. Your scores on the old problems are kept but do not count for the new ones.
+       - การแก้ถ้อยคำใน 8 ข้อของชุด Mixed ตามรายการของ 4.5.2 ด้านล่าง มาพร้อมรุ่นนี้ (4.5.2 ไม่ได้ออกแยก)
+         The clearer wording in 8 Mixed problems listed under 4.5.2 below comes with this version (4.5.2 was
+         not released on its own).
+       - M12/1 และ M12/2 แก้ถ้อยคำในเนื้อเรื่องเล็กน้อย ตัวโจทย์ ขอบเขต ตัวอย่าง และชุดทดสอบไม่เปลี่ยน
+         Small story wording change in M12/1 and M12/2. Problems, limits, samples and tests are unchanged.
+
 4.5.2  ถ้อยคำชัดขึ้นใน 8 ข้อของชุด Mixed
        - แก้ถ้อยคำในเนื้อเรื่องที่อาจทำให้อ่านโจทย์ผิด: M01/1, M01/5, M02/2, M02/3, M09/3
        - M11/5 เขียนชัดว่าการย้ายการแสดงตัดการแสดงใดออกจากรายการไม่ได้

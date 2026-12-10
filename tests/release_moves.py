@@ -52,15 +52,27 @@ def git(*args, binary=False):
     return p.stdout if binary else p.stdout.decode("utf-8", "replace")
 
 
-def sources():
-    """[(label, git ref)] of every released version >= 4.0.0, oldest first."""
+def sources(new_problems=None):
+    """[(label, git ref)] of every version >= 4.0.0, oldest first: each tag, and each VERSION a commit gave but no
+    tag has (an unpushed release such as 4.5.2, newest commit of that version). A version whose problems.json has
+    the same bytes as the build under test (new_problems) has nothing to move (e.g. HEAD once the new build is
+    committed) and is left out."""
     if not os.path.isdir(os.path.join(REPO, ".git")):
         return []
     tags = [t for t in git("tag").split() if re.fullmatch(r"v[0-9]+(\.[0-9]+)*", t) and vkey(t) >= (4,)]
-    out = [(t[1:], t) for t in sorted(tags, key=vkey)]
-    head = git("show", "HEAD:VERSION").strip()
-    if head and all(vkey(head) != vkey(v) for v, _ in out):
-        out.append((head + " (HEAD)", "HEAD"))
+    out = [(t[1:], t) for t in tags]
+    seen = {vkey(t) for t in tags}
+    for c in git("log", "--format=%H", "--", "VERSION").split():     # newest first
+        v = git("show", f"{c}:VERSION").strip()
+        if v and vkey(v) >= (4,) and vkey(v) not in seen:
+            seen.add(vkey(v))
+            out.append((f"{v} ({c[:8]})", c))
+    out.sort(key=lambda lr: vkey(lr[0].split()[0]))
+    if new_problems is not None:
+        same = [l for l, r in out if git("show", f"{r}:problems/batch/problems.json", binary=True) == new_problems]
+        for l in same:
+            print(f"  (skipped {l}: its problems.json is the build under test, nothing to move)")
+        out = [(l, r) for l, r in out if l not in same]
     return out
 
 
@@ -246,7 +258,7 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
 
 def main(new_build=None):
     new_build = os.path.abspath(new_build or os.environ.get("REGRESSION_NEW_BUILD") or REPO)
-    srcs = sources()
+    srcs = sources(open(os.path.join(new_build, "problems", "batch", "problems.json"), "rb").read())
     if not srcs:
         print("Release moves: no git tags here: skipped")
         return 0
