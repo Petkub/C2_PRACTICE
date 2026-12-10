@@ -42,4 +42,5 @@ Judge/.outbox.jsonl. Judging always works, with reports on or off.
 Updates: the judge updates itself from GitHub when online (checked at most once every 10 minutes; your .cpp files
 are never changed or deleted). When an update moves a problem, your written file moves with it; when it replaces a
 problem, your file goes to <topic>/old/<n>_<OldTitle>.cpp; the judge prints every move.
-Force a check: python3 ../Judge/judge.py --update   (version shown in the header box)
+Force a check: make update (Windows: judge update) in a topic or Mixed set folder,
+  or the long form: python3 ../Judge/judge.py --update   (version shown in the header box)
