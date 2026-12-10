@@ -218,7 +218,7 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Parcels on the Hillside': 'Parcels on Death Mountain',    # 15_Trees/3
     'Get Me Off This Hill': 'The Membership Envelopes',    # 41_Mixed_M01/1
     'Poison Swamp Attempt 9999': 'Surely This Time',    # 41_Mixed_M01/2
-    'The Budget 3v3 Showmatch': 'The Stand-In Hosts',    # 41_Mixed_M01/4
+    'The Budget 3v3 Showmatch': 'Room Teams from Pair Sign-Ups',    # 41_Mixed_M01/4
     'The Hero Who Hates Walking': 'Teachers Only Elevator',    # 41_Mixed_M01/5
     'Dug Again, Flooded Again': 'Flooded Outside School',    # 41_Mixed_M01/6
     'Not Sus, Just AFK': 'Cleaning Duty',    # 42_Mixed_M02/1
@@ -226,14 +226,14 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Mine Before the Power Cut': 'Before the Lights Go Out',    # 42_Mixed_M02/3
     'My Only Skill Is Seal Breaking': 'Shouting the Skill Name',    # 42_Mixed_M02/4
     'Broke Again Before the Round': 'The New Class Treasurer',    # 42_Mixed_M02/5
-    'While the Final Is Paused': 'Lab Partners by Lottery',    # 42_Mixed_M02/6
+    'While the Final Is Paused': 'The Ball That Tears Through Paper',    # 42_Mixed_M02/6
     'Last Stand of the Default Skin Army': 'The Gate Closes at 7:30',    # 43_Mixed_M03/1
     'Coins That Pump Together': 'Buying What the Clips Say',    # 43_Mixed_M03/2
     'Chasing the Gold Lead': 'When Will the Lead Get There?',    # 44_Mixed_M04/1
     'Rating Shock After the Cup': 'Ranked Pair by Pair',    # 44_Mixed_M04/2
     'The Parts List Keeps Growing': 'The Wishlist Keeps Growing',    # 44_Mixed_M04/3
     'Reincarnated as a Lazy Susan': 'The Lazy Susan',    # 44_Mixed_M04/4
-    'Lucky Palindrome Fan Line': 'The Lucky Number Photo Line',    # 44_Mixed_M04/6
+    'Lucky Palindrome Fan Line': 'Adjacent Labels Must Be Lucky',    # 44_Mixed_M04/6
     'Grimoire of the AI Who Never Hesitates': 'Where Did My Save Go?',    # 45_Mixed_M05/1
     'The Stonks and Pray Bundle': 'The Exam Snack Bundle',    # 45_Mixed_M05/2
     "The Laggy Streamer's Schedule": "Pet's Study Plan",    # 45_Mixed_M05/4
@@ -264,6 +264,12 @@ RENAMED = {                         # old English title -> new title, if a probl
     'Tidying the Campaign Signs': 'Tidying the Congratulation Signs',    # 51_Mixed_M11/6
     'Fixing the Confident AI': 'Fixing the Confident Answer',   # 10_DP_II_Classic_Patterns/12 (round 3, 2026-12-03: no AI homework)
     'The AI Never Closes Brackets': 'The Junior Never Closes Brackets',   # 17_Fenwick_and_Segment_Tree/12 (4.5.1, 2026-12-03: no AI)
+    # MIXED_FIX_460 (4.6.0, 2026-12-10): five problems re-titled in place
+    'The Stand-In Hosts': 'Room Teams from Pair Sign-Ups',    # MIXED_FIX_460 (4.6.0): re-titled in place, id kept
+    'Lab Partners by Lottery': 'The Ball That Tears Through Paper',    # MIXED_FIX_460 (4.6.0): re-titled in place, id kept
+    'Dies Often, Farms Fast': 'Fewest Monsters for Enough Gold',    # MIXED_FIX_460 (4.6.0): re-titled in place, id kept
+    'Render Everything Before 3 A.M.': 'Finish the Render as Early as Possible',    # MIXED_FIX_460 (4.6.0): re-titled in place, id kept
+    'The Lucky Number Photo Line': 'Adjacent Labels Must Be Lucky',    # MIXED_FIX_460 (4.6.0): re-titled in place, id kept
 }
 REPLACED_FILE = os.path.join(REPO, "tools", "replaced.json")   # old English title -> "NN_Name/n" (C2_PRACTICE_SRC bank/)
 

@@ -1,172 +1,115 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(511055)
-MAXN = 200000
-MAXQ = 100000
+random.seed(51104)
+MAXN, MAXD = 200_000, 10**18
+D9 = 10**9
 tests = []
 
 
-def ri(a, b):
-
-    return a + int(random.random() * (b - a + 1))
-
-
-def add(n, p, ks):
-
-    assert 2 <= n <= MAXN
-    assert len(p) == n - 1
-    q = len(ks)
-    assert 1 <= q <= MAXQ
-
-    root = list(range(n + 1))
-    for u, v in zip(range(2, n + 1), p):
-        assert 1 <= v <= n and u != v
-        while root[u] != u:
-            root[u] = root[root[u]]
-            u = root[u]
-        while root[v] != v:
-            root[v] = root[root[v]]
-            v = root[v]
-        assert u != v
-        root[u] = v
-    for k in ks:
-        assert 0 <= k <= n
-    tests.append("%d %d\n" % (n, q) + " ".join(map(str, p)) + "\n" + " ".join(map(str, ks)) + "\n")
+def ri(lo, hi):
+    return lo + int(random.random() * (hi - lo + 1))
 
 
-def relabel(par):
+def add(acts, shuffle=True):
+    acts = list(acts)
+    if shuffle:
+        random.shuffle(acts)
+    n = len(acts)
+    assert 1 <= n <= MAXN
+    assert all(1 <= s <= e <= MAXD for s, e in acts)
+    tests.append(f"{n}\n" + "".join(f"{s} {e}\n" for s, e in acts))
 
 
-    n = len(par) - 1
-    rnd = random.random
-    r = 1 + int(rnd() * n)
-    prev, x = 0, r
-    while x != 0:
-        par[x], prev, x = prev, x, par[x]
-    perm = [0] + sorted(range(1, n + 1), key=lambda _: rnd())
-    j = perm.index(1)
-    perm[j], perm[r] = perm[r], perm[j]
-    up = [0] * (n + 1)
-    for i in range(1, n + 1):
-        if i != r:
-            up[perm[i]] = perm[par[i]]
-    return n, up[2:]
+def rand_acts(n, lo, hi, maxlen):
+    out = []
+    for _ in range(n):
+        s = ri(lo, hi)
+        out.append((s, min(D9, s + ri(0, maxlen))))
+    return out
 
 
-def random_tree(n, window=None):
-    rnd = random.random
-    par = [0, 0]
-    for i in range(2, n + 1):
-        lo = 1 if window is None else max(1, i - window)
-        par.append(lo + int(rnd() * (i - lo)))
-    return par
+add([(4, 5), (2, 4), (4, 4), (3, 3), (2, 3)], False)
+add([(2, 4), (2, 2), (2, 3)], False)
+add([(D9, D9)], False)
+add([(1, D9), (D9, D9), (500, 500), (500, 501)], False)
+add([(7, 8)] * 4, False)
+add([(3, 3), (6, 8), (3, 6), (4, 6), (6, 6), (3, 5), (4, 5)], False)
 
 
-def path(n):
-    return [0, 0] + list(range(1, n))
+add([(1, 1)] * 3 + [(1, 3)])
+add([(1, 10), (2, 2), (3, 3), (4, 4), (5, 5), (1, 1)])
+add([(5, 5), (1, 6), (1, 6), (1, 6)])
+add(rand_acts(12, 1, 10, 4))
+add(rand_acts(30, 1, 20, 6))
+add(rand_acts(40, 1, D9, D9))
+add([(s, s + ri(0, 2)) for s in [ri(0, 4) * 200_000_000 + 1 for _ in range(40)]])
+
+add(rand_acts(400, 1, 300, 60))
+add([(1, ri(1, 300)) for _ in range(400)] + [(x, x) for x in range(1, 200)])
+add([(D9 - ri(0, 500), D9) for _ in range(500)])
 
 
-def star(n):
-    return [0, 0] + [1] * (n - 1)
+def far(main, blocks, end_at_max=False):
+    out = list(main)
+    for k, b in enumerate(blocks):
+        base = max(e for _, e in out)
+        lo = min(s for s, _ in b)
+        off = base - lo + random.randint(10**15, 10**17)
+        if end_at_max and k == len(blocks) - 1:
+            off = MAXD - max(e for _, e in b)
+        out += [(s + off, e + off) for s, e in b]
+    return out
 
 
-def legs(par, at, sizes, shape):
-
-    for s in sizes:
-        first = len(par)
-        par.append(at)
-        for j in range(1, s):
-            if shape == "path":
-                par.append(len(par) - 1)
-            elif shape == "star":
-                par.append(first)
-            else:
-                par.append(ri(first, len(par) - 1))
-    return par
-
-
-def spider(sizes, shape="path"):
-    return legs([0, 0], 1, sizes, shape)
-
-
-def caterpillar(n, spine):
-    par = [0, 0] + list(range(1, spine))
-    while len(par) <= n:
-        par.append(ri(1, spine))
-    return par
-
-
-def shape_b(n, arm, branches):
-
-    par = [0, 0]
-    rest = n - 1 - arm
-    sizes = [rest // branches] * branches
-    for i in range(rest % branches):
-        sizes[i] += 1
-    legs(par, 1, sizes, "random")
-    legs(par, 1, [arm], "path")
-    assert len(par) == n + 1
-    return par
+def p_all(n):              return [(1, D9)] * n
+def p_firstday(n):         return [(1, ri(1, n)) for _ in range(n)]
+def p_long_short(n):
+    h = n // 2
+    return [(1, D9)] * h + [(x, x) for x in range(1, n - h + 1)]
+def p_groups(n):
+    acts, b = [], 1
+    while len(acts) < n:
+        K = min(40_000, n - len(acts) - 1)
+        if K <= 0:
+            acts.append((b, b)); break
+        acts += [(b + K, b + K)] + [(b, b + K + 1)] * K
+        b += K + 2 + ri(0, 1000)
+    return acts
+def p_mixed_long(n):       return rand_acts(n // 2, 1, n // 2, 3000) + [(ri(1, 1000), D9) for _ in range(n - n // 2)]
+def p_overloaded(n):       return rand_acts(n - n // 5, 1, n, 1000) + [(ri(1, 10), ri(n, 2 * n)) for _ in range(n // 5)]
+def p_one_start(n):        return rand_acts(n - 3 * n // 10, 1, 10**8, 100) + [(777, 777 + ri(0, 10**6)) for _ in range(3 * n // 10)]
+def p_stairs(n):           return [(x, x + ri(0, 50_000)) for x in range(1, n // 2 + 1)] + [(1, 1 + ri(0, n)) for _ in range(n - n // 2)]
+def p_wide(n):             return rand_acts(n - n // 4, 1, 100_000, 100_000) + [(1, D9)] * (n // 4)
+def p_two_kinds(n):        return [(ri(1, 50), ri(60_000, 200_000)) for _ in range(n // 2)] + rand_acts(n - n // 2, 1, 200_000, 20)
+def p_nested(n):
+    acts = []
+    for g in range(2):
+        base = g * 2_000_000 + 1
+        acts += [(base, base + 40_000)] * (3 * n // 10) + [(base + 10_000 + i, base + 10_000 + i) for i in range(n // 5)]
+    return acts
+def p_end(n):              return [(D9 - 300_000 + ri(0, 1000), D9) for _ in range(n)]
+def p_enough(n):           return [(1, ri(n, 3 * n)) for _ in range(n)]
 
 
-def queries(q, n, top):
+N, F = MAXN, 3_000
+add(far(p_all(N - F), [p_all(F)], True))
+add(far(p_firstday(N - F), [p_firstday(F)]))
+add(far(p_long_short(N - F), [p_long_short(F // 2), p_long_short(F // 2)]))
+add(far(p_groups(N - F), [p_groups(F)]))
+add(far(p_mixed_long(N - F), [p_mixed_long(F)], True))
+add(far(p_overloaded(N - F), [p_overloaded(F)]))
+add(far(p_one_start(N - F), [p_one_start(F // 2), p_one_start(F // 2)]))
+add(far(p_stairs(N - F), [p_stairs(F)]))
+add(far(p_wide(N - F), [p_wide(F)], True))
+add(far(p_two_kinds(N - F), [p_two_kinds(F)]))
+add(far(p_nested(N - F), [p_nested(F)]))
+add(far(p_end(140_000 - F), [p_end(F)], True))
+add(far(p_enough(N - F), [p_enough(F // 3) for _ in range(3)]))
 
-    ks = []
-    for _ in range(q):
-        r = random.random()
-        if r < 0.15:
-            ks.append(0)
-        elif r < 0.55:
-            ks.append(ri(1, min(n, 12)))
-        elif r < 0.9:
-            ks.append(ri(0, min(n, top)))
-        else:
-            ks.append(ri(0, n))
-    return ks
-
-
-def big(par, top, q=MAXQ):
-    n, p = relabel(par)
-    add(n, p, queries(q, n, top))
-
-
-add(8, [1, 2, 3, 3, 5, 5, 5], [0, 1, 2])
-add(7, [1, 4, 1, 4, 5, 3], [2, 0, 1, 5])
-add(2, [1], [0, 2])
-add(6, [4, 4, 1, 4, 4], [1, 3, 0, 4])
-add(6, [5, 1, 6, 1, 3], [0, 1])
-
-add(3, [3, 1], [0, 1, 3])
-n, e = relabel(spider([2, 2, 1, 4], "path"))
-add(n, e, [0, 1, 2, 3, 4])
-n, e = relabel(shape_b(16, 11, 2))
-add(n, e, list(range(0, 6)))
-n, e = relabel(shape_b(40, 27, 3))
-add(n, e, queries(30, n, 8))
-n, e = relabel(random_tree(60))
-add(n, e, queries(40, n, 10))
-n, e = relabel(caterpillar(120, 15))
-add(n, e, queries(80, n, 15))
-n, e = relabel(spider([3] * 30 + [40], "random"))
-add(n, e, queries(100, n, 35))
-
-big(random_tree(3000), 20, 3000)
-big(shape_b(5000, 3500, 4), 45, 5000)
-
-big(random_tree(MAXN), 15)
-big(random_tree(MAXN, 3), 5)
-big(path(MAXN), 3)
-big(star(MAXN), MAXN)
-big(caterpillar(MAXN, 400), 600)
-big(spider([700] * 285 + [MAXN - 1 - 700 * 285], "random"), 300)
-big(shape_b(MAXN, 98000, 60), 70)
-big(shape_b(MAXN, 101000, 9), 12)
-big(shape_b(MAXN, 140000, 3), 6)
-big(shape_b(MAXN, 125000, 8), 12)
-big(spider([1] * 1000 + [2] * 1000 + [99999, 97000], "path"), 2100)
-
+for t in tests:
+    assert t.endswith("\n") and "  " not in t and " \n" not in t
 os.makedirs("tests", exist_ok=True)
 for i, t in enumerate(tests, 1):
-    with open("tests/%02d.in" % i, "w") as f:
+    with open(f"tests/{i:02d}.in", "w") as f:
         f.write(t)

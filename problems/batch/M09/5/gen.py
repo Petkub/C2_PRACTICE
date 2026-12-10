@@ -1,117 +1,121 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(490005)
-MAXT = 200000
-MAXP = 10 ** 9
+random.seed(4915)
+MAXN, MAXM, MAXV = 100000, 200000, 10 ** 9
 tests = []
 
 
-def add(k, shelves):
-    t = sum(len(s) for s in shelves)
-    assert 2 <= k and 1 <= len(shelves) and 1 <= t <= MAXT
-    assert all(len(s) >= 1 for s in shelves)
-    count = {}
-    for s in shelves:
-        for p in s:
-            assert 1 <= p <= MAXP
-            count[p] = count.get(p, 0) + 1
-    assert all(c == k for c in count.values())
-    tests.append(f"{len(shelves)} {k}\n" + "".join(f"{len(s)} {' '.join(map(str, s))}\n" for s in shelves))
-
-
-def distinct_prices(n, lo=1, hi=MAXP):
-    return sorted(random.sample(range(lo, hi + 1), n))
-
-
-def cut(seq, r):
-    pos = sorted(random.sample(range(1, len(seq)), r - 1)) if r > 1 else []
-    return [seq[a:b] for a, b in zip([0] + pos, pos + [len(seq)])]
-
-
-def layout(k, upper, inner):
-    rows, fi = [], 0
-    for e in upper:
-        seg = [e]
-        for _ in range(k - 1):
-            for _ in range(random.randint(0, 2)):
-                if fi < len(inner):
-                    seg += [inner[fi]] * k
-                    fi += 1
-            seg.append(e)
-        rows.append(seg)
-    while fi < len(inner):
-        rows.append([inner[fi]] * k)
-        fi += 1
-    random.shuffle(rows)
-    return rows
-
-
-def build(k, models, r, rank, scramble=0, same=False):
-    nf = len(models) * 2 // 5
-    inner, upper = models[:nf], models[nf:]
-    random.shuffle(inner)
-    special = upper[len(upper) - 1 - rank] if rank is not None else None
-    rest = [e for e in upper if e != special]
-    spread = [e for e in rest if special is not None and e < special][:scramble]
-    spread_set = set(spread)
-    rest = [e for e in rest if e not in spread_set]
-    random.shuffle(rest)
-    segs = layout(k, rest, inner)
-    assert len(segs) >= r >= 1
-    tail = 5 if len(segs) >= r + 10 else 1
-    pos = sorted(random.sample(range(1, len(segs) - tail), r - 2)) + [len(segs) - tail] if r > 1 else []
-    shelves = [segs[a:b] for a, b in zip([0] + pos, pos + [len(segs)])]
-    def put_late(x, g):
-        shelves[x].insert(len(shelves[x]) - random.randint(0, min(3, len(shelves[x]))), g)
-    if special is not None:
-        if r == 1 or same:
-            x = r - 1
-            other = next(g for g in shelves[x] if g[0] > special) if any(g[0] > special for g in shelves[x]) else None
-            if other is None:
-                x = next(i for i in range(r) if any(g[0] > special for g in shelves[i]))
-                other = next(g for g in shelves[x] if g[0] > special)
-            shelves[x].remove(other)
-            shelves[r - 1] += [[special], other, [special] * (k - 1)]
+def add(n, ev):
+    m = len(ev)
+    assert 1 <= n <= MAXN and 1 <= m <= MAXM
+    assert any(e[0] == 3 for e in ev)
+    for e in ev:
+        assert e[0] in (1, 2, 3) and 1 <= e[1] <= n
+        if e[0] == 1:
+            assert len(e) == 3 and 1 <= e[2] <= n
+        elif e[0] == 2:
+            assert len(e) == 3 and -MAXV <= e[2] <= MAXV
         else:
-            put_late(r - 2, [special])
-            put_late(r - 1, [special] * (k - 1))
-    for e in spread:
-        for _ in range(k):
-            put_late(random.choice([r - 1, max(0, r - 2)]), [e])
-    return [[p for g in sh for p in g] for sh in shelves]
+            assert len(e) == 2
+    tests.append(f"{n} {m}\n" + "".join(" ".join(map(str, e)) + "\n" for e in ev))
 
 
-add(2, [[5, 8, 8, 5, 2, 2], [7, 7, 1, 3, 1, 3]])
-add(3, [[4, 4, 4, 9, 9, 9], [1, 1, 1]])
-add(3, [[3, 10, 10, 10, 3, 3], [1, 1, 1], [7, 7, 7]])
-add(2, [[1, 1000000000, 1000000000, 1]])
-add(2, [[2, 2, 5, 9, 9, 5], [3, 3]])
+def sample(text):
+    lines = text.strip().split("\n")
+    n, m = map(int, lines[0].split())
+    ev = [tuple(map(int, l.split())) for l in lines[1:]]
+    assert len(ev) == m
+    add(n, ev)
 
-add(2, [[9, 1, 1, 9]])
-add(2, [[4, 6, 4, 6], [8, 8]])
-add(2, build(2, distinct_prices(10, 1, 50), 2, 2))
-add(3, build(3, distinct_prices(8, 1, 40), 3, 1))
-add(2, build(2, distinct_prices(12, 1, 100), 1, None))
-add(4, build(4, distinct_prices(6, 1, 30), 2, 0))
-add(2, [random.sample([p for p in range(1, 9) for _ in range(2)], 16)])
 
-add(1000, build(1000, distinct_prices(150), 4, 10))
-add(2, build(2, distinct_prices(20000), 3, None))
-add(2, cut(random.sample([p for p in distinct_prices(10000) for _ in range(2)], 20000), 2))
+def rr(lo, hi):
+    return lo + int(random.random() * (hi - lo + 1))
 
-add(2, build(2, distinct_prices(100000), 2, 50, same=True))
-add(2, build(2, distinct_prices(100000), 3, 200, scramble=500))
-add(3, build(3, distinct_prices(66666), 10, 30))
-add(2, build(2, distinct_prices(100000), 1000, 100, scramble=50))
-add(4, build(4, distinct_prices(50000), 2, 20, same=True))
-add(2, build(2, distinct_prices(100000, MAXP - 200000, MAXP), 2, 5))
-add(2, build(2, distinct_prices(100000), 50000, 300))
-add(3, build(3, distinct_prices(66666), 2, 1000, scramble=2000))
-add(2, build(2, distinct_prices(100000), 2, 0))
-add(5, build(5, distinct_prices(40000), 3, 40, same=True))
-add(2, build(2, distinct_prices(100000), 7, 2, scramble=100))
-add(3, build(3, distinct_prices(66666), 1, 3))
+
+def rv(vr):
+    return rr(*vr)
+
+
+def events(n, m, k, add_prob=0.0, w=(0, 7, 3), vr=(-MAXV, MAXV), self_merge=0.01, frac=0.8):
+    rnd, ev = random.random, []
+    pick = lambda: rr(1, n)
+    perm = list(range(1, n + 1))
+    random.shuffle(perm)
+    groups = [[x] for x in perm]
+
+    def merge(a, b):
+        ga, gb = groups[a], groups[b]
+        ev.append((1, ga[rr(0, len(ga) - 1)], gb[rr(0, len(gb) - 1)]))
+        return ga + gb
+
+    while len(groups) > k and len(ev) < m - 1:
+        r = rr(0, len(groups) - 1)
+        groups = groups[r:] + groups[:r]
+        new, i, left = [], 0, len(groups)
+        while i < len(groups):
+            if i + 1 < len(groups) and left > k and len(ev) < m - 1 and rnd() < frac:
+                new.append(merge(i, i + 1))
+                left -= 1
+                i += 2
+                if rnd() < add_prob and len(ev) < m - 1:
+                    ev.append((2, pick(), rv(vr)))
+            else:
+                new.append(groups[i])
+                i += 1
+        groups = new
+    sw = sum(w)
+    while len(ev) < m - 1:
+        x = rnd() * sw
+        if x < w[0]:
+            if len(groups) > 1 and rnd() >= self_merge:
+                i = rr(0, len(groups) - 1)
+                j = rr(0, len(groups) - 2)
+                j += j >= i
+                g = merge(i, j)
+                groups = [h for t, h in enumerate(groups) if t != i and t != j] + [g]
+            else:
+                g = groups[rr(0, len(groups) - 1)]
+                ev.append((1, g[rr(0, len(g) - 1)], g[rr(0, len(g) - 1)]))
+        elif x < w[0] + w[1]:
+            ev.append((2, pick(), rv(vr)))
+        else:
+            ev.append((3, pick()))
+    ev.append((3, pick()))
+    return ev
+
+
+sample("4 6\n1 1 2\n2 3 5\n1 3 1\n2 1 2\n3 3\n3 2")
+sample("4 7\n2 1 3\n2 2 -2\n1 1 3\n1 2 4\n1 3 4\n2 4 1\n3 2")
+sample("2 3\n1 1 1\n2 1 1000000000\n3 2")
+sample("3 5\n1 1 2\n1 2 1\n2 2 7\n2 3 -7\n3 3")
+sample("3 5\n2 3 1000000000\n1 1 2\n1 3 1\n2 2 999999999\n3 3")
+
+add(1, events(1, 20, 1, w=(1, 3, 3), vr=(-9, 9)))
+add(2, events(2, 30, 2, w=(1, 3, 3), vr=(-9, 9)))
+add(6, events(6, 60, 6, w=(3, 3, 2), vr=(-20, 20), self_merge=0.2))
+add(8, events(8, 100, 8, w=(2, 4, 3)))
+add(30, events(30, 300, 30, w=(2, 3, 3), vr=(MAXV - 10, MAXV)))
+add(50, events(50, 400, 1, add_prob=1.0, w=(1, 3, 3), vr=(-MAXV, -MAXV + 10)))
+
+add(2000, events(2000, 10000, 2000, w=(3, 4, 3)))
+add(1500, events(1500, 12000, 1, add_prob=0.5, w=(1, 5, 3), vr=(-1000, 1000)))
+
+
+N, M = MAXN, MAXM
+add(N, events(N, M, 1))
+add(N, events(N, M, 1, add_prob=0.3))
+add(N, events(N, M, 1, add_prob=0.2, w=(0, 3, 1)))
+add(N, events(N, M, 1, add_prob=0.15, vr=(MAXV - 1000, MAXV), frac=1.0))
+add(N, events(N, M, 2, add_prob=0.2, w=(1, 8, 3)))
+add(N, events(N, M, 1, add_prob=0.15, w=(0, 2, 1), vr=(-MAXV, -MAXV + 1000)))
+add(N, events(N, M, 1, add_prob=0.1, w=(0, 12, 2), self_merge=1.0))
+add(N, events(N, M, 1, add_prob=0.1, vr=(0, MAXV), frac=0.3))
+add(N, events(N, M, 1, add_prob=0.2, w=(0, 6, 4), vr=(-1000, 1000)))
+add(N, events(N, M, 1, add_prob=0.05, w=(0, 9, 1), vr=(MAXV - 5, MAXV)))
+add(N, events(N, M, 1, add_prob=0.25, w=(0, 5, 3), frac=1.0))
+
+add(N, events(N, M, 1, w=(0, 1, 0), vr=(MAXV, MAXV)))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

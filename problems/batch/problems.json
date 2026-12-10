@@ -3660,8 +3660,8 @@
   "samples": 5
  },
  "4104": {
-  "title": "พิธีกรจำเป็น",
-  "en": "The Stand-In Hosts",
+  "title": "จัดทีมห้องจากใบสมัครคู่",
+  "en": "Room Teams from Pair Sign-Ups",
   "tier": 0,
   "dir": "M01/4",
   "samples": 5
@@ -3687,9 +3687,9 @@
   "dir": "M02/1",
   "samples": 5
  },
- "4202": {
-  "title": "พิธีกรคั่นเพลง",
-  "en": "Emcees Between Songs",
+ "4212": {
+  "title": "ตู้อุปกรณ์หลังเวที",
+  "en": "The Backstage Gear Cupboard",
   "tier": 0,
   "dir": "M02/2",
   "samples": 5
@@ -3708,37 +3708,37 @@
   "dir": "M02/4",
   "samples": 5
  },
- "4205": {
-  "title": "เหรัญญิกคนใหม่",
-  "en": "The New Class Treasurer",
+ "4215": {
+  "title": "เงินห้องลงสนาม",
+  "en": "The Class Fund Takes the Field",
   "tier": 0,
   "dir": "M02/5",
   "samples": 5
  },
  "4206": {
-  "title": "คู่แล็บจับฉลาก",
-  "en": "Lab Partners by Lottery",
+  "title": "ลูกบอลเด้งฉีกกระดาษ",
+  "en": "The Ball That Tears Through Paper",
   "tier": 0,
   "dir": "M02/6",
-  "samples": 5
- },
- "4301": {
-  "title": "ประตูปิดเจ็ดโมงครึ่ง",
-  "en": "The Gate Closes at 7:30",
-  "tier": 0,
-  "dir": "M03/1",
   "samples": 5
  },
  "4302": {
   "title": "ซื้อตามคลิป",
   "en": "Buying What the Clips Say",
   "tier": 0,
-  "dir": "M03/2",
+  "dir": "M03/1",
   "samples": 5
  },
  "4303": {
   "title": "ข้ามตอน filler ไปเลย",
   "en": "Skip the Filler Episodes",
+  "tier": 0,
+  "dir": "M03/2",
+  "samples": 5
+ },
+ "4301": {
+  "title": "ประตูปิดเจ็ดโมงครึ่ง",
+  "en": "The Gate Closes at 7:30",
   "tier": 0,
   "dir": "M03/3",
   "samples": 5
@@ -3771,9 +3771,9 @@
   "dir": "M04/1",
   "samples": 5
  },
- "4402": {
-  "title": "จัดอันดับแบบเทียบคู่",
-  "en": "Ranked Pair by Pair",
+ "4412": {
+  "title": "คะแนนห่างจากทั้งห้อง",
+  "en": "Gap From the Whole Class",
   "tier": 0,
   "dir": "M04/2",
   "samples": 5
@@ -3800,8 +3800,8 @@
   "samples": 5
  },
  "4406": {
-  "title": "แถวถ่ายรูปเลขนำโชค",
-  "en": "The Lucky Number Photo Line",
+  "title": "ต่อป้ายคู่ติดกันให้นำโชค",
+  "en": "Adjacent Labels Must Be Lucky",
   "tier": 0,
   "dir": "M04/6",
   "samples": 6
@@ -3820,26 +3820,26 @@
   "dir": "M05/2",
   "samples": 6
  },
- "4503": {
-  "title": "ประตูกินกุญแจ",
-  "en": "The Key-Eating Doors",
-  "tier": 0,
-  "dir": "M05/3",
-  "samples": 6
- },
  "4504": {
   "title": "ตารางอ่านสอบฉบับเพชร",
   "en": "Pet's Study Plan",
   "tier": 0,
-  "dir": "M05/4",
+  "dir": "M05/3",
   "samples": 5
  },
- "4505": {
-  "title": "น้องรหัสปลายสาย",
-  "en": "Last in the Line",
+ "4503": {
+  "title": "ประตูกินกุญแจ",
+  "en": "The Key-Eating Doors",
+  "tier": 0,
+  "dir": "M05/4",
+  "samples": 6
+ },
+ "4515": {
+  "title": "รถเข็นหนักสุด ทางสั้นสุด",
+  "en": "Heaviest Cart, Shortest Way",
   "tier": 0,
   "dir": "M05/5",
-  "samples": 6
+  "samples": 5
  },
  "4506": {
   "title": "ปั่นส่งของขวัญปิดเทอม",
@@ -3856,36 +3856,36 @@
   "samples": 6
  },
  "4602": {
-  "title": "ตายบ่อยแต่ฟาร์มไว",
-  "en": "Dies Often, Farms Fast",
+  "title": "ล้มให้น้อยตัว ทองให้พอ",
+  "en": "Fewest Monsters for Enough Gold",
   "tier": 0,
   "dir": "M06/2",
   "samples": 5
  },
- "4603": {
-  "title": "ตัดภาพตอนเข้าเส้นชัย",
-  "en": "Cut Away at the Finish Line",
+ "4613": {
+  "title": "วิ่งคัดตัวรองเท้าแห้ง",
+  "en": "The Dry-Shoe Trial",
   "tier": 0,
   "dir": "M06/3",
-  "samples": 5
- },
- "4614": {
-  "title": "ขึ้นค่าแรงให้ทันของแพง",
-  "en": "A Raise That Beats Inflation",
-  "tier": 0,
-  "dir": "M06/4",
   "samples": 5
  },
  "4605": {
   "title": "เพดานสลับวาระ",
   "en": "The Swap Ceiling",
   "tier": 0,
+  "dir": "M06/4",
+  "samples": 5
+ },
+ "4614": {
+  "title": "ขึ้นค่าแรงให้ทันของแพง",
+  "en": "A Raise That Beats Inflation",
+  "tier": 0,
   "dir": "M06/5",
   "samples": 5
  },
- "5206": {
-  "title": "ถ้าสายเส้นนี้ราคาเท่านี้ล่ะ",
-  "en": "What If This Cable Cost That?",
+ "4616": {
+  "title": "ล้างสต็อกสายเครื่องเสียง",
+  "en": "Cable Clearance Sale",
   "tier": 0,
   "dir": "M06/6",
   "samples": 5
@@ -3946,16 +3946,16 @@
   "dir": "M08/2",
   "samples": 5
  },
- "4803": {
-  "title": "727 เลขประจำคู่",
-  "en": "727, the Duo's Number",
+ "4813": {
+  "title": "เพลงวนก่อนข่าวเช้า",
+  "en": "Songs Before the Morning News",
   "tier": 0,
   "dir": "M08/3",
   "samples": 5
  },
- "4804": {
-  "title": "ธงรูปภูเขาในขบวนพาเหรด",
-  "en": "Mountain-Shaped Flags in the Parade",
+ "4814": {
+  "title": "แบ่งอัฒจันทร์ให้ทุกสี",
+  "en": "Stand Sections for Every Colour",
   "tier": 0,
   "dir": "M08/4",
   "samples": 5
@@ -3974,58 +3974,58 @@
   "dir": "M08/6",
   "samples": 5
  },
- "4901": {
-  "title": "ป้ายไฟชุมนุมต้องสมมาตร",
-  "en": "The Club's Symmetric LED Sign",
-  "tier": 0,
-  "dir": "M09/1",
-  "samples": 5
- },
  "4902": {
   "title": "สไลม์ต้องสาป แบ่งร่างไม่รู้จบ",
   "en": "The Cursed Slime of Endless Splitting",
   "tier": 0,
+  "dir": "M09/1",
+  "samples": 5
+ },
+ "4901": {
+  "title": "ป้ายไฟชุมนุมต้องสมมาตร",
+  "en": "The Club's Symmetric LED Sign",
+  "tier": 0,
   "dir": "M09/2",
   "samples": 5
  },
- "4903": {
-  "title": "ถ่ายรูปกลุ่มตามเศษนำโชค",
-  "en": "Group Photos by Lucky Remainder",
+ "4913": {
+  "title": "รูปกลุ่มคนสูงไล่เลี่ยกัน",
+  "en": "Group Photos of Similar Height",
   "tier": 0,
   "dir": "M09/3",
   "samples": 6
- },
- "4904": {
-  "title": "ซ้อม ส่ง หรือพัก",
-  "en": "Practice, Submit or Rest",
-  "tier": 0,
-  "dir": "M09/4",
-  "samples": 4
  },
  "4905": {
   "title": "จัดหนังสือบริจาคเป็นชุด",
   "en": "Bundling the Donated Books",
   "tier": 0,
+  "dir": "M09/4",
+  "samples": 5
+ },
+ "4915": {
+  "title": "รวมพรรคแต่ไม่รวมคะแนน",
+  "en": "Merged Parties, Separate Scores",
+  "tier": 0,
   "dir": "M09/5",
   "samples": 5
  },
- "4906": {
-  "title": "คะแนนนิยมพรรคนักเรียน",
-  "en": "Student Party Popularity",
+ "4904": {
+  "title": "ซ้อม ส่ง หรือพัก",
+  "en": "Practice, Submit or Rest",
   "tier": 0,
   "dir": "M09/6",
+  "samples": 4
+ },
+ "5002": {
+  "title": "แชมป์เก่าไม่เคยไปไหน",
+  "en": "The Champion Always Comes Back",
+  "tier": 0,
+  "dir": "M10/1",
   "samples": 5
  },
  "5011": {
   "title": "ช่วงที่ลูกเต๋าใจดี",
   "en": "When the Dice Were Kind",
-  "tier": 0,
-  "dir": "M10/1",
-  "samples": 5
- },
- "5002": {
-  "title": "แชมป์เก่าไม่เคยไปไหน",
-  "en": "The Champion Always Comes Back",
   "tier": 0,
   "dir": "M10/2",
   "samples": 5
@@ -4038,64 +4038,64 @@
   "samples": 5
  },
  "5004": {
-  "title": "เรนเดอร์ให้ทันก่อนตีสาม",
-  "en": "Render Everything Before 3 A.M.",
+  "title": "เรนเดอร์ให้เสร็จเร็วที่สุด",
+  "en": "Finish the Render as Early as Possible",
   "tier": 0,
   "dir": "M10/4",
-  "samples": 5
- },
- "5005": {
-  "title": "ได้ยินมาจากเพื่อนของเพื่อน",
-  "en": "Heard It From a Friend's Friend",
-  "tier": 0,
-  "dir": "M10/5",
   "samples": 5
  },
  "5016": {
   "title": "แบ่งโซนแรลลี่ให้เท่ากัน",
   "en": "Equal Rally Zones",
   "tier": 0,
-  "dir": "M10/6",
+  "dir": "M10/5",
   "samples": 5
  },
- "5101": {
-  "title": "บัตรห้องซ้อมจากสปอนเซอร์",
-  "en": "Practice-Room Passes from the Sponsor",
+ "5005": {
+  "title": "ได้ยินมาจากเพื่อนของเพื่อน",
+  "en": "Heard It From a Friend's Friend",
   "tier": 0,
-  "dir": "M11/1",
+  "dir": "M10/6",
   "samples": 5
  },
  "5102": {
   "title": "ดาดฟ้าเก็บน้ำฝน",
   "en": "Catching Rain on the Rooftop",
   "tier": 0,
+  "dir": "M11/1",
+  "samples": 5
+ },
+ "5101": {
+  "title": "บัตรห้องซ้อมจากสปอนเซอร์",
+  "en": "Practice-Room Passes from the Sponsor",
+  "tier": 0,
   "dir": "M11/2",
   "samples": 5
  },
- "5103": {
-  "title": "กองรายงานกลับหัว",
-  "en": "The Upside-Down Report Pile",
+ "5113": {
+  "title": "บันไดน้อยไว้ก่อน",
+  "en": "Fewer Stairs First",
   "tier": 0,
   "dir": "M11/3",
+  "samples": 5
+ },
+ "5114": {
+  "title": "ดูซ้อมวันละชุด",
+  "en": "One Rehearsal per Afternoon",
+  "tier": 0,
+  "dir": "M11/4",
+  "samples": 6
+ },
+ "5106": {
+  "title": "จัดป้ายแสดงความยินดีให้เป็นระเบียบ",
+  "en": "Tidying the Congratulation Signs",
+  "tier": 0,
+  "dir": "M11/5",
   "samples": 5
  },
  "5104": {
   "title": "ราชาปีศาจเลือกป้อมที่จะทุบ",
   "en": "The Demon King Picks a Camp",
-  "tier": 0,
-  "dir": "M11/4",
-  "samples": 5
- },
- "5105": {
-  "title": "ดูคลิปซ้อมก่อนย้ายคิว",
-  "en": "Watch the Rehearsal, Then Move the Act",
-  "tier": 0,
-  "dir": "M11/5",
-  "samples": 5
- },
- "5106": {
-  "title": "จัดป้ายแสดงความยินดีให้เป็นระเบียบ",
-  "en": "Tidying the Congratulation Signs",
   "tier": 0,
   "dir": "M11/6",
   "samples": 5

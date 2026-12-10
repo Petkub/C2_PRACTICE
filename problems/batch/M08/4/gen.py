@@ -1,88 +1,60 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
-from itertools import accumulate
 
-random.seed(4204)
-MAXN, MAXH = 200000, 10**9
+random.seed(48144)
+MAXS, MAXV = 200000, 10**9
 tests = []
 
 
-def add(h):
-    n = len(h)
-    assert 1 <= n <= MAXN and len(set(h)) == n and 1 <= min(h) and max(h) <= MAXH
-    tests.append(f"{n}\n" + " ".join(map(str, h)) + "\n")
+def rand_list(n, lo, hi):
+    rnd, span = random.random, hi - lo + 1
+    return [lo + int(rnd() * span) for _ in range(n)]
 
 
-def heights(order):
-    n = len(order)
-    gap, rnd = MAXH // n, random.random
-    vals = list(accumulate(1 + int(rnd() * gap) for _ in range(n)))
-    return [vals[r] for r in order]
+def add(S, v):
+    k = len(v)
+    assert 1 <= k <= S <= MAXS
+    assert all(1 <= x <= MAXV for x in v)
+    tests.append(f"{k} {S}\n{' '.join(map(str, v))}\n")
 
 
-def perm(n):
-    keys = [random.random() for _ in range(n)]
-    return sorted(range(n), key=keys.__getitem__)
+add(9, [105, 125, 45, 130])
+add(4, [7, 3])
+add(3, [7])
+add(3, [5, 8, 6])
+add(14, [9, 35, 99, 81, 49])
 
 
-def mountain(n, noise):
-    share = random.random()
-    left, right = [], []
-    for v in range(n - 1):
-        (left if random.random() < share else right).append(v)
-    p = left + [n - 1] + right[::-1]
-    for _ in range(noise):
-        i = random.randrange(n - 1)
-        p[i], p[i + 1] = p[i + 1], p[i]
-    return p
+add(10, [12, 12, 12])
+add(14, [1, 1, 1, 1, 100])
+add(7, [10**9, 10**9 - 1, 999999998])
+add(12, [6, 10, 15, 21])
+add(13, [MAXV, 1, 1])
+add(11, [30, 45, 60, 75, 90])
 
 
-def spikes(n, step):
-    p, low, high = [], 0, n - (n + step - 1) // step
-    for i in range(n):
-        if i % step == 0:
-            p.append(high)
-            high += 1
-        else:
-            p.append(low)
-            low += 1
-    return p
+add(1000, rand_list(100, 1, MAXV))
+add(5000, rand_list(4000, 1, 1000))
 
 
-add([3, 1, 4, 2])
-add([2, 1, 3])
-add([7])
-add([10, 40, 20, 60, 50, 30])
-add([5, 8, 2, 1, 9, 3, 7, 4])
-
-add([1, 2])
-add([2, 1])
-for n in (5, 9, 12, 15, 18, 20):
-    add(heights(perm(n)))
-add(heights(mountain(16, 3)))
-add(heights(list(range(20))))
-add(heights(list(range(19, -1, -1))))
-
-N = MAXN
-add(list(range(1, N + 1)))
-add([MAXH - i for i in range(N)])
-add(heights(perm(N)))
-add(heights(mountain(N, 0)))
-add(heights(mountain(N, N // 10)))
-add(heights(spikes(N, 1000)))
-add(heights(spikes(N, 3)[::-1]))
-p = list(range(N))
-p = p[0::2] + p[1::2][::-1]
-add(heights(p))
-add(heights([N - 1] + perm(N - 1)))
-add(heights(perm(N - 1) + [N - 1]))
-
-half = []
-for b in range(N // 2000):
-    blk = list(range(1000 * b, 1000 * (b + 1)))
-    random.shuffle(blk)
-    half += blk
-add(heights([2 * x for x in half] + [2 * x + 1 for x in half[::-1]]))
+S = MAXS
+add(S, rand_list(100000, 1, MAXV))
+add(S, [MAXV] * 100000)
+add(S, [MAXV - 1] * 66667)
+add(S, rand_list(50000, MAXV - 1000, MAXV))
+add(S, rand_list(150000, 1, 10))
+add(S, [MAXV] + rand_list(99999, 1, 1000))
+add(S, [int(random.random() ** 3 * (MAXV - 1)) + 1 for _ in range(100000)])
+add(S, [1000 * x for x in rand_list(80000, 1, 10**6)])
+add(S, rand_list(120000, 1, MAXV))
+add(S, rand_list(100000, 1, MAXV))
+add(S, [MAXV - (i & 1) for i in range(100000)])
+add(S, rand_list(70000, 10**8, MAXV))
+add(S, rand_list(130000, 1, 10**6))
+add(S, rand_list(S, 1, MAXV))
+add(S, [MAXV])
+add(S, rand_list(10, 1, MAXV))
+add(S, rand_list(500, 1, MAXV))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

@@ -1,72 +1,117 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(511011)
-MAXN = MAXQ = 100000
-MAXD = 10 ** 9
-MAXB = 10 ** 6
+random.seed(511003)
+MAXR = MAXC = 600
+MAXH = 10 ** 6
 tests = []
 
 
-def add(deliveries, qs, shuffle=True):
-    n, q = len(deliveries), len(qs)
-    assert 1 <= n <= MAXN and 1 <= q <= MAXQ
-    assert all(1 <= d <= MAXD and 1 <= b <= MAXB for d, b in deliveries) and all(1 <= t <= MAXD for t in qs)
-    deliveries = list(deliveries)
-    if shuffle:
-        random.shuffle(deliveries)
-    tests.append(f"{n} {q}\n" + "".join(f"{d} {b}\n" for d, b in deliveries) + " ".join(map(str, qs)) + "\n")
+def add(g):
+    r, c = len(g), len(g[0])
+    assert 1 <= r <= MAXR and 1 <= c <= MAXC and all(len(row) == c for row in g)
+    assert all(1 <= x <= MAXH for row in g for x in row)
+    tests.append(f"{r} {c}\n" + "".join(" ".join(map(str, row)) + "\n" for row in g))
 
 
-def spread(n, lo, hi, blo, bhi):
-    return [(random.randint(lo, hi), random.randint(blo, bhi)) for _ in range(n)]
+def parse(s):
+    return [list(map(int, line.split())) for line in s.strip().split("\n")]
 
 
-def dense(n, start, gap, blo, bhi):
-
-    out, d = [], start
-    for _ in range(n):
-        out.append((d, random.randint(blo, bhi)))
-        d = min(MAXD, d + random.randint(0, gap))
-    return out
+def rnd(r, c, lo, hi):
+    return [[random.randint(lo, hi) for _ in range(c)] for _ in range(r)]
 
 
-def high_queries(q, lo, hi):
-    return [random.randint(lo, hi) for _ in range(q)]
+def frame(r, c, inner, step, base, rise=1):
+
+    g = [[0] * c for _ in range(r)]
+    for i in range(r):
+        for j in range(c):
+            d = min(i, j, r - 1 - i, c - 1 - j)
+            depth = max(0, inner - d)
+            g[i][j] = base + ((depth + step - 1) // step) * rise
+    return g
 
 
-add([(2, 3), (4, 1), (9, 2)], [1, 3, 5, 10], False)
-add([(1, 1), (5, 2), (5, 1), (6, 10)], [4, 7, 100], False)
-add([(MAXD, MAXB)], [MAXD], False)
-add([(3, 5), (4, 5)], [2, 3, 12], False)
-add([(1, 2), (4, 4), (6, 1), (15, 3), (16, 2)], [5, 9, 16, 17, 30, 3], False)
+def snake(r, c, low, wall, leak):
 
-add([(1, 1)], [1, 2, 3])
-add([(5, 2), (5, 2), (5, 2)], [4, 5, 9, 10, 11])
-add(spread(6, 1, 30, 1, 5), high_queries(8, 1, 60))
-add(spread(10, 1, 100, 1, 30), high_queries(10, 1, 200))
-add(dense(20, 7, 3, 1, 9), high_queries(15, 1, 400))
-add(spread(50, 1, 2000, 1, 100), high_queries(40, 1, 6000))
-add(spread(300, 1, 10 ** 5, 1, 1000), high_queries(300, 1, 3 * 10 ** 5))
-add(dense(1000, 1, 5, 1, 10), high_queries(500, 1, 10 ** 5))
-
-add(spread(5000, 1, 10 ** 6, 1, 500), high_queries(5000, 1, 2 * 10 ** 6))
-add(dense(4000, 100, 2, MAXB // 2, MAXB), high_queries(3000, 1, MAXD))
-add(dense(3000, 1, 1, MAXB - 10, MAXB), high_queries(3000, 2000, 10 ** 7))
-
-add(spread(MAXN, 1, MAXD, 1, MAXB), high_queries(MAXQ, MAXD // 2, MAXD))
-add(dense(MAXN, 1, 3, MAXB - 1000, MAXB), high_queries(MAXQ, 2 * 10 ** 5, MAXD))
-add(dense(MAXN, 1000, 20000, 1, 30000), high_queries(MAXQ, 10 ** 9 // 2, MAXD))
-add(spread(MAXN, 1, MAXD, 1, 20000), [MAXD] * MAXQ)
-add(dense(MAXN, 1, 1, 1, 3), high_queries(MAXQ, 10 ** 5, 3 * 10 ** 5))
-add(spread(MAXN, 1, 10 ** 6, 1, MAXB), high_queries(MAXQ, 9 * 10 ** 5, MAXD))
-add([(d, MAXB) for d in range(1, MAXN + 1)], high_queries(MAXQ, MAXN, MAXD))
-add(dense(MAXN, 5, 40000, 1, 40000), high_queries(MAXQ, MAXD - 10 ** 8, MAXD))
+    g = [[wall] * c for _ in range(r)]
+    path = []
+    rows = list(range(2, r - 2, 2))
+    for k, i in enumerate(rows):
+        cols = range(2, c - 2) if k % 2 == 0 else range(c - 3, 1, -1)
+        for j in cols:
+            path.append((i, j))
+        if k + 1 < len(rows):
+            j = c - 3 if k % 2 == 0 else 2
+            path.append((i + 1, j))
+    for i, j in path:
+        g[i][j] = low
+    if leak:
+        i, j = path[-1]
+        g[i][j] = low - 1
+    return g
 
 
-add(spread(MAXN, 1, MAXD, 1, MAXB), high_queries(MAXQ, MAXD - 10 ** 7, MAXD))
-add(dense(MAXN, 1, 2000, 1, 5000), high_queries(MAXQ, MAXD // 4, MAXD))
-add(spread(MAXN, 1, MAXD // 2, 1, 100000), high_queries(MAXQ, MAXD // 2, MAXD))
+def patches(r, c, count, high, big=40):
+
+    g = [[2] * c for _ in range(r)]
+    for _ in range(count):
+        h, w = random.randint(3, big), random.randint(3, big)
+        i, j = random.randint(1, r - h - 2), random.randint(1, c - w - 2)
+        for a in range(i, i + h):
+            for b in range(j, j + w):
+                g[a][b] = high if a in (i, i + h - 1) or b in (j, j + w - 1) else 1
+    return g
+
+
+def rings(r, c, width, top):
+
+    g = [[0] * c for _ in range(r)]
+    for i in range(r):
+        for j in range(c):
+            d = min(i, j, r - 1 - i, c - 1 - j)
+            g[i][j] = top - d // width
+    return g
+
+
+add(parse("5 5 5 5 5\n5 2 2 4 5\n5 5 5 1 5\n5 5 5 5 5"))
+add(parse("2 2 2 2\n2 1 1 2\n2 1 2 2\n2 2 2 2"))
+add(parse("5 5 5\n5 4 5\n5 5 5"))
+add(parse("3 3 2 2 4 4\n4 4 1 1 4 4\n3 3 3 3 1 3\n4 1 1 1 1 4\n4 3 4 4 2 2"))
+add(parse("3 4 3 4 2 2 4\n2 1 1 1 2 1 2\n2 2 5 1 4 3 3\n4 3 5 2 1 4 3\n4 5 2 2 2 5 5"))
+
+add([[7]])
+add([[3, 3, 3]])
+add([[2] * 4 for _ in range(4)])
+add(rnd(6, 8, 1, 3))
+add(rnd(8, 6, 1, 2))
+add(frame(9, 9, 2, 1, 1))
+add(snake(9, 12, 2, 3, True))
+add(rnd(12, 12, 1, 4))
+
+add(rnd(60, 80, 1, 3))
+add(patches(80, 80, 6, 3))
+add(rings(70, 90, 5, 30))
+
+add(frame(MAXR, MAXC, 220, 7, 1))
+add(snake(MAXR, MAXC, 5, 9, False))
+add(snake(MAXR, MAXC, 5, 9, True))
+add(patches(MAXR, MAXC, 60, 3))
+add(rings(MAXR, MAXC, 60, 50))
+add(frame(MAXR, MAXC, 40, 3, MAXH - 200))
+add([[2] * MAXC for _ in range(MAXR)])
+add(patches(MAXR, MAXC, 5, 3, 250))
+g = frame(MAXR, MAXC, 200, 5, 1)
+for i in range(MAXR):
+    for j in range(MAXC):
+        if g[i][j] == 1 and random.random() < 0.0005:
+            g[i][j] = 2
+add(g)
+
+
+add(frame(MAXR, MAXC, 150, 4, 1))
+add(patches(MAXR, MAXC, 4, 3, 280))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

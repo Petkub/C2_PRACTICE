@@ -1,147 +1,201 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(500006)
-MAXN = 200000
+random.seed(500056)
+MAXN = 100000
+MAXM = 200000
 tests = []
-rnd = random.random
 
 
-def below(k):
-    return int(rnd() * k)
-
-
-def shuffle(a):
-    for i in range(len(a) - 1, 0, -1):
-        j = int(rnd() * (i + 1))
-        a[i], a[j] = a[j], a[i]
-
-
-def is_tree(n, edges):
-    if len(edges) != n - 1:
-        return False
-    p = list(range(n + 1))
+def add(n, edges, shuffle=True):
+    m = len(edges)
+    assert 3 <= n <= MAXN and 1 <= m <= MAXM
+    assert all(1 <= u <= n and 1 <= v <= n and u != v for u, v in edges)
+    assert len({u * (n + 1) + v if u < v else v * (n + 1) + u for u, v in edges}) == m
+    deg = [0] * (n + 1)
     for u, v in edges:
-        while p[u] != u:
-            p[u] = p[p[u]]
-            u = p[u]
-        while p[v] != v:
-            p[v] = p[p[v]]
-            v = p[v]
-        if u == v:
-            return False
-        p[u] = v
-    return True
+        deg[u] += 1
+        deg[v] += 1
+    assert min(deg[1:]) >= 2
+    if shuffle:
+        perm = list(range(1, n + 1))
+        random.shuffle(perm)
+        perm = [0] + perm
+        flip = format(random.getrandbits(m), "0%db" % m)
+        edges = [(perm[u], perm[v]) if f == "1" else (perm[v], perm[u]) for f, (u, v) in zip(flip, edges)]
+    tests.append(f"{n} {m}\n" + "".join("%d %d\n" % e for e in edges))
 
 
-def add(n, edges, keep=False):
-    assert 1 <= n <= MAXN and len(edges) == n - 1
-    assert n == 1 or (min(map(min, edges)) >= 1 and max(map(max, edges)) <= n)
-    if not keep:
-        lab = list(range(1, n + 1))
-        shuffle(lab)
-        lab = [0] + lab
-        edges = [(lab[u], lab[v]) if rnd() < 0.5 else (lab[v], lab[u]) for u, v in edges]
-    assert is_tree(n, edges)
-    tests.append(f"{n}\n" + "".join(f"{u} {v}\n" for u, v in edges))
+class Town:
+
+    def __init__(self):
+        self.n = 0
+        self.edges = []
+
+    def fresh(self, cnt):
+        vs = list(range(self.n + 1, self.n + cnt + 1))
+        self.n += cnt
+        return vs
+
+    def cycle(self, cnt):
+        vs = self.fresh(cnt)
+        self.edges += [(vs[i], vs[(i + 1) % cnt]) for i in range(cnt)]
+
+    def grid(self, rows, cols, wrap=False):
+        vs = self.fresh(rows * cols)
+        for r in range(rows):
+            for c in range(cols):
+                v = vs[r * cols + c]
+                if c + 1 < cols or wrap:
+                    self.edges.append((v, vs[r * cols + (c + 1) % cols]))
+                if r + 1 < rows or wrap:
+                    self.edges.append((v, vs[(r + 1) % rows * cols + c]))
+
+    def hub(self, cnt, hubs=2):
+        vs = self.fresh(cnt)
+        self.edges += [(h, v) for h in vs[:hubs] for v in vs[hubs:]]
+
+    def web(self, cnt, extra):
+        vs = self.fresh(cnt)
+        have, deg, new = set(), [0] * cnt, []
+
+        def link(i, j):
+            if i == j or (min(i, j), max(i, j)) in have:
+                return False
+            have.add((min(i, j), max(i, j)))
+            deg[i] += 1
+            deg[j] += 1
+            new.append((vs[i], vs[j]))
+            return True
+
+        for i in range(1, cnt):
+            link(i, random.randrange(i))
+        for _ in range(extra):
+            link(random.randrange(cnt), random.randrange(cnt))
+        for i in range(cnt):
+            while deg[i] < 2:
+                link(i, random.randrange(cnt))
+        self.edges += new
+
+    def mix(self, pieces, small, big):
+        for _ in range(pieces):
+            r, k = random.random(), random.randint(small, big)
+            if r < 0.25:
+                hubs = random.randint(2, 3)
+                self.hub(max(k, hubs + 2), hubs)
+            elif r < 0.5:
+                self.cycle(k)
+            elif r < 0.75:
+                rows = random.randint(2, 5)
+                self.grid(rows, max(2, k // rows))
+            else:
+                self.web(max(k, 4), random.randint(0, k))
+
+    def emit(self):
+        add(self.n, self.edges)
 
 
-def from_parents(par):
-    return [(par[i], i) for i in range(2, len(par))]
+add(7, [(1, 2), (2, 3), (3, 1), (4, 5), (5, 6), (6, 7), (7, 4)], False)
+add(8, [(1, 2), (2, 3), (3, 4), (4, 1), (5, 6), (6, 7), (7, 8), (8, 5)], False)
+add(5, [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (1, 3)], False)
+add(3, [(1, 2), (2, 3), (3, 1)], False)
+add(8, [(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (6, 7), (7, 8), (8, 6)], False)
 
 
-def path(n):
-    return [(i - 1, i) for i in range(2, n + 1)]
+add(3, [(1, 2), (2, 3), (3, 1)])
+add(4, [(1, 2), (2, 3), (3, 4), (4, 1)])
+add(5, [(1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)])
+add(11, [(1, 2), (2, 3), (3, 4), (4, 1), (5, 6), (6, 7), (7, 8), (8, 5), (9, 10), (10, 11), (11, 9)])
+add(9, [(1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6), (7, 8), (8, 9), (9, 7)])
+add(9, [(1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5), (6, 7), (7, 8), (8, 9), (9, 6)])
+t = Town()
+t.hub(7)
+t.cycle(8)
+t.grid(3, 3)
+t.emit()
 
 
-def star(n):
-    return [(1, i) for i in range(2, n + 1)]
+t = Town()
+t.mix(60, 4, 16)
+t.emit()
+t = Town()
+for _ in range(40):
+    t.hub(random.randint(4, 30)) if random.random() < 0.5 else t.grid(random.randint(2, 4), random.randint(2, 6))
+t.emit()
+t = Town()
+t.grid(20, 20)
+t.grid(19, 20)
+t.hub(300)
+t.cycle(101)
+t.emit()
+t = Town()
+t.grid(40, 50)
+t.mix(60, 4, 20)
+t.emit()
+t = Town()
+t.hub(900)
+t.hub(700)
+t.grid(20, 25, True)
+t.cycle(999)
+t.emit()
 
 
-def random_tree(n, reach=None):
-    par = [0, 0] + [i - 1 - below(i - 1 if reach is None else min(reach, i - 1)) for i in range(2, n + 1)]
-    return from_parents(par)
-
-
-def layered(n, chain, how="random"):
-    assert chain[-1] == n and all(chain[i + 1] % chain[i] == 0 for i in range(len(chain) - 1))
-    edges = []
-    size = 1
-
-    def pick(start):
-        if how == "first":
-            return start
-        if how == "last" or (how == "mix" and rnd() < 0.7):
-            return start + size - 1
-        return start + below(size)
-
-    for d in chain:
-        if d == 1:
-            continue
-        r = d // size
-        for g in range(1, n + 1, d):
-            for j in range(1, r):
-                p = below(j) if how == "random" else j - 1
-                edges.append((pick(g + p * size), pick(g + j * size)))
-        size = d
-    return edges
-
-
-def spider(legs, length):
-    edges, v = [], 1
-    for _ in range(legs):
-        prev = 1
-        for _ in range(length):
-            v += 1
-            edges.append((prev, v))
-            prev = v
-    return 1 + legs * length, edges
-
-
-def caterpillar(spine, leaf_every):
-    edges = path(spine)
-    v = spine
-    for i in range(1, spine + 1):
-        if i % leaf_every == 0:
-            v += 1
-            edges.append((i, v))
-    return v, edges
-
-
-add(6, [(1, 2), (1, 3), (1, 4), (4, 5), (4, 6)], True)
-add(8, [(1, 2), (1, 3), (3, 4), (1, 5), (5, 6), (1, 7), (7, 8)], True)
-add(8, [(1, 2), (2, 3), (2, 4), (4, 5), (1, 6), (6, 7), (7, 8)], True)
-add(4, [(1, 2), (1, 3), (1, 4)], True)
-add(1, [], True)
-
-
-add(2, [(1, 2)])
-add(12, layered(12, [2, 6, 12]))
-add(16, layered(16, [4, 16], "first"))
-add(15, random_tree(15))
-add(18, layered(18, [3, 9, 18]))
-n, e = spider(3, 5)
-add(n, e)
-add(12, random_tree(12, 2))
-add(14, layered(14, [7, 14], "last"))
-add(18, caterpillar(12, 2)[1])
-
-
-add(166320, path(166320))
-add(196560, layered(196560, [2, 4, 12, 60, 420, 5460, 196560], "mix"))
-add(166320, layered(166320, [3, 6, 30, 210, 2310, 166320], "random"))
-add(180180, random_tree(180180))
-add(196560, star(196560))
-add(151200, layered(151200, [2, 8, 32, 96, 480, 3360, 151200], "first"))
-add(110880, layered(110880, [5, 10, 20, 40, 80, 160, 480, 1440, 110880], "last"))
-n, e = spider(12, 13860)
-add(n, e)
-add(163800, layered(163800, [6, 12, 60, 300, 1800, 12600, 163800], "random"))
-add(196560, random_tree(196560, 3))
-n, e = caterpillar(110880, 2)
-add(n, e)
-add(166320, layered(166320, [2, 4, 8, 16, 48, 240, 1680, 166320], "mix"))
-add(200000, layered(200000, [2, 10, 50, 250, 1250, 200000], "random"))
+t = Town()
+t.hub(48000)
+t.hub(46000)
+while t.n + 3 <= MAXN:
+    t.cycle(3)
+t.emit()
+t = Town()
+t.grid(300, 333)
+t.emit()
+t = Town()
+t.grid(316, 316, True)
+t.emit()
+t = Town()
+t.grid(250, 300)
+t.grid(100, 240)
+t.emit()
+t = Town()
+t.grid(200, 200)
+t.grid(190, 190)
+t.hub(20000)
+while t.n + 5 <= MAXN:
+    t.cycle(5)
+t.emit()
+t = Town()
+t.web(MAXN, 85000)
+t.emit()
+t = Town()
+t.grid(200, 200)
+t.grid(180, 200)
+t.web(20000, 15000)
+t.emit()
+t = Town()
+t.grid(200, 200)
+t.grid(170, 200)
+t.hub(25000)
+t.emit()
+t = Town()
+t.grid(250, 250)
+while t.n + 30 <= MAXN:
+    t.hub(random.randint(4, 30))
+t.emit()
+t = Town()
+t.cycle(MAXN)
+t.emit()
+t = Town()
+t.hub(60000)
+t.hub(39998)
+t.emit()
+t = Town()
+t.grid(300, 333, True)
+t.emit()
+t = Town()
+t.grid(170, 200)
+t.grid(160, 200)
+t.mix(1000, 20, 40)
+t.emit()
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

@@ -1,8 +1,8 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(43002)
-MAXN, MAXQ, MAXX = 200_000, 70_000, 10**15
+random.seed(43003)
+MAXN, MAXM = 200_000, 200_000
 tests = []
 
 
@@ -10,117 +10,83 @@ def ri(lo, hi):
     return lo + int(random.random() * (hi - lo + 1))
 
 
-def add(a, qs):
-    n, q = len(a), len(qs)
-    assert 1 <= n <= MAXN and 1 <= q <= MAXQ
-    assert all(1 <= x <= n for x in a)
-    assert all(1 <= l <= r <= n and 1 <= x <= MAXX for l, r, x in qs)
-    tests.append(f"{n}\n" + " ".join(map(str, a)) + f"\n{q}\n" + "".join(f"{l} {r} {x}\n" for l, r, x in qs))
-
-
-def scores(a):
+def add(m, k, a):
     n = len(a)
-    s = []
-    for k in range(1, n + 1):
-        lo, hi = min(k, a[k - 1]), max(k, a[k - 1])
-        s.append(sum(1 for i in range(1, n + 1) for j in range(i, n + 1) if i <= lo and hi <= j))
-    return s
+    assert 1 <= n <= MAXN and 1 <= m <= MAXM and 1 <= k <= m
+    assert all(1 <= x <= m for x in a)
+    tests.append(f"{n} {m} {k}\n" + " ".join(map(str, a)) + "\n")
 
 
-def query(s, kind):
-    n = len(s)
-    l = ri(1, n)
-    r = ri(l, n)
-    tot = sum(s[l - 1:r])
-    if kind == "in":
-        k = ri(l, r)
-        x = sum(s[l - 1:k]) - (ri(0, s[k - 1] - 1) if s[k - 1] > 0 else 0)
-        return l, r, min(max(1, x), MAXX)
-    if kind == "edge":
-        return l, r, min(max(1, tot + ri(0, 1)), MAXX)
-    if kind == "over":
-        rest = sum(s[l - 1:])
-        if r < n and rest > tot:
-            return l, r, min(MAXX, tot + ri(1, rest - tot))
-        return l, r, min(MAXX, tot + 1)
-    return l, r, ri(1, MAXX)
+def grow(n, m, k, left, right, chunk, dup, tail_out):
+    lo, hi = max(1, k - left), min(m, k + right)
+    order = [k]
+    l, r = k - 1, k + 1
+    while l >= lo or r <= hi:
+        part = []
+        for _ in range(chunk):
+            if l >= lo:
+                part.append(l)
+                l -= 1
+            if r <= hi:
+                part.append(r)
+                r += 1
+        random.shuffle(part)
+        order += part
+    a = []
+    for x in order:
+        if len(a) >= n:
+            break
+        a.append(x)
+        if random.random() < dup:
+            a.append(ri(max(1, x - chunk), min(m, x + chunk)))
+
+    if len(a) > 3 and random.random() < 0.7:
+        j = a.index(k)
+        p = ri(1, min(50, len(a) - 1))
+        a[j], a[p] = a[p], a[j]
+    while len(a) < n:
+        a.append(ri(1, m) if random.random() < tail_out else ri(lo, hi))
+    return a[:n]
 
 
-def mix(s, q, kinds):
-    return [query(s, random.choice(kinds)) for _ in range(q)]
+add(7, 3, [4, 3, 6, 3, 2, 1])
+add(5, 1, [2, 3, 2])
+add(6, 2, [5, 2, 1, 2, 5, 5, 2, 4, 5])
+add(8, 7, [6, 7, 2, 2, 6, 8, 2, 5])
+add(1, 1, [1, 1, 1])
 
 
-def big_query(n, cal, kind):
-    total, head, tail, top = cal
-    if kind == "long":
-        return ri(1, 20), n, min(MAXX, total - head - ri(0, n))
-    if kind == "all":
-        return ri(1, 20), n, min(MAXX, total + ri(1, n))
-    if kind == "in":
-        return ri(1, n // 2), n, min(MAXX, ri(1, tail))
-    if kind == "over":
-        l = ri(1, n // 2 - 30)
-        return l, l + ri(0, 20), min(MAXX, ri(21 * top + 1, tail))
-    l = ri(1, n)
-    return l, ri(l, n), ri(1, MAXX)
+add(5, 3, [3])
+add(4, 2, [1, 3, 4, 2, 2])
+add(6, 1, [3, 3, 2, 4, 1, 6, 5])
+for n, m in [(10, 5), (30, 10), (60, 40), (200, 50), (300, 300)]:
+    add(m, ri(1, m), [ri(1, m) for _ in range(n)])
+for n, m, ch in [(250, 120, 3), (300, 200, 6)]:
+    k = ri(1, m)
+    add(m, k, grow(n, m, k, m, m, ch, 0.3, 0.2))
 
 
-def big_mix(n, cal, q, kinds):
-    return [big_query(n, cal, random.choice(kinds)) for _ in range(q)]
+add(MAXM, 1, [ri(1, MAXM) for _ in range(MAXN)])
+add(1000, 500, [ri(1, 1000) for _ in range(MAXN)])
 
 
-add([3, 5, 1, 2, 4], [(1, 5, 7), (2, 4, 6), (3, 5, 12), (4, 4, 4)])
-add([2, 2, 2], [(1, 3, 8), (3, 3, 3), (1, 1, 1)])
-add([1, 2, 3, 4, 5, 6], [(1, 6, 56), (1, 6, 57), (3, 4, 1)])
-add([6, 5, 4, 3, 2, 1], [(2, 5, 13), (5, 6, 6), (1, 3, 14)])
-add([5, 8, 2, 2, 7, 1, 6, 3], [(1, 8, 10**15), (2, 7, 40), (6, 8, 20)])
+N, M = MAXN, MAXM
+for k, left, right, ch, dup, out in [(M // 2, M, M, 1, 0.0, 0.0), (M // 2, M // 4, M // 4, 5, 0.3, 0.2),
+                                     (1, 0, M, 20, 0.2, 0.3), (M, M, 0, 3, 0.5, 0.1),
+                                     (ri(1, M), M // 3, M // 6, 50, 0.1, 0.5), (M // 3, M, M, 1000, 0.05, 0.0),
+                                     (2 * M // 3, M // 5, M // 5, 2, 0.4, 0.4)]:
+    add(M, k, grow(N, M, k, left, right, ch, dup, out))
+a = grow(N // 2, M, M // 2, M // 4, M // 4, 10, 0.2, 0.0)
+a += [ri(1, M) for _ in range(N - len(a) - 2)] + [1, M]
+add(M, M // 2, a)
+h = N // 2
+a = [M // 2 + i for i in range(1, h)] + [M // 2] + [ri(M // 2 - 5, M // 2 + 5) for _ in range(N - h)]
+add(M, M // 2, a)
 
 
-add([1], [(1, 1, 1), (1, 1, 2)])
-for n, q in [(2, 6), (5, 20), (10, 40), (30, 60), (80, 200), (150, 300)]:
-    a = [ri(1, n) for _ in range(n)]
-    add(a, mix(scores(a), q, ["in", "edge", "over", "rand"]))
-a = list(range(1, 151))
-add(a, mix(scores(a), 300, ["in", "edge", "over"]))
-
-
-N, Q = MAXN, MAXQ
-C = 3 * N // 5
-WALK = ["long"] * 5 + ["all"] * 2
-shapes = []
-a = [k if k <= C else N for k in range(1, N + 1)]
-shapes.append((a, WALK + ["in", "over"]))
-a = [min(N, max(1, k + ri(-30, 30))) if k <= C else 1 for k in range(1, N + 1)]
-shapes.append((a, WALK + ["in"]))
-a = list(range(1, N + 1))
-random.shuffle(a)
-shapes.append((a, WALK + ["over", "rand"]))
-a = [N + 1 - k for k in range(1, N + 1)]
-shapes.append((a, WALK + ["over"]))
-a = [ri(1, N) for _ in range(N)]
-shapes.append((a, WALK + ["in", "over", "rand"]))
-a = [1 if ri(0, 1) else N for _ in range(N)]
-shapes.append((a, WALK + ["over"]))
-a = [1] * N
-shapes.append((a, WALK + ["in"]))
-a = [N if k <= 3 * N // 10 else k for k in range(1, N + 1)]
-shapes.append((a, ["long"] * 8 + ["over"]))
-a = [N] * N
-shapes.append((a, ["long"]))
-CAL = [
-    (864024800080000, 41997340, 197348133380000, 10000100000),
-    (863832382061729, 25797112, 197308055638232, 10000091444),
-    (667845720940243, 21713235, 334309265848314, 9998145039),
-    (666676666700000, 2870, 333338333350000, 10000000000),
-    (666562217606244, 23325406, 333153102181098, 9998377888),
-    (20015743269, 2000016, 10022858065, 200000),
-    (20000100000, 3999810, 5000050000, 200000),
-    (1045349133410000, 210, 666676666700000, 10000100000),
-    (20000100000, 210, 15000050000, 200000),
-]
-assert len(CAL) == len(shapes)
-for (a, kinds), cal in zip(shapes, CAL):
-    add(a, big_mix(N, cal, Q, kinds))
+for k, left, right, ch, dup, out in [(M // 4, M, M, 2, 0.1, 0.0), (3 * M // 4, M // 3, M // 3, 10, 0.2, 0.1),
+                                     (M // 2, M, M, 100, 0.0, 0.0)]:
+    add(M, k, grow(N, M, k, left, right, ch, dup, out))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

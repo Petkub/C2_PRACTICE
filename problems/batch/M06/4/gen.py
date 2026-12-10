@@ -1,90 +1,88 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(4614)
-MAXN, MAXV = 200000, 10**9
+random.seed(4604)
+MAXN, MAXA = 300000, 10**9
 tests = []
-R = random.randint
 
 
-def add(d, w, a):
+def add(a):
     n = len(a)
-    assert 1 <= n <= MAXN and 0 <= d <= MAXV and 0 <= w <= MAXV and all(0 <= x <= MAXV for x in a)
-    tests.append(f"{n} {d} {w}\n" + " ".join(map(str, a)) + "\n")
+    assert 1 <= n <= MAXN and all(1 <= x <= MAXA for x in a)
+    tests.append(f"{n}\n" + " ".join(map(str, a)) + "\n")
 
 
-def clip(a):
-    return [min(MAXV, max(0, x)) for x in a]
+def rnd(n, lo, hi):
+    return [random.randint(lo, hi) for _ in range(n)]
 
 
-def plan(n, d, w, start, keep):
-    a = []
-    for i in range(n):
-        x = start + d * i
-        if random.random() > keep:
-            x += R(-3 * d - 5, 3 * d + 5)
-        a.append(x)
-    return clip(a)
+def shuffled(a):
+    a = a[:]
+    random.shuffle(a)
+    return a
 
 
-def walk(n, d, start, p_exact, drop):
-    a, x = [], start
-    for _ in range(n):
-        a.append(x)
-        r = random.random()
-        if r < p_exact:
-            x += d
-        elif r < 1 - drop:
-            x += d + R(1, 2 * d + 2)
-        else:
-            x -= R(1, 20 * d + 20)
-    return clip(a)
+def blocks(n, k, inside, between, expo=False):
+    a, base = [], 1
+    for g in range(k):
+        size = n // k + (1 if g < n % k else 0)
+        part = []
+        for _ in range(size):
+            part.append(base)
+            base += int(random.expovariate(1 / inside)) if expo else random.randint(0, inside)
+        random.shuffle(part)
+        a += part
+        base += between + random.randint(0, between)
+    return a
 
 
-def trap(n, d, w, frac):
-    a = []
-    for i in range(1, n + 1):
-        line = w + d * (i - 1)
-        if i >= 2 and random.random() < frac:
-            a.append(line - 1)
-        else:
-            a.append(R(line, min(MAXV, line + 40 * d + 1000)))
-    return clip(a)
+def near_sorted(n, swaps, reach, hi):
+    a = sorted(rnd(n, 1, hi))
+    for _ in range(swaps):
+        i = random.randrange(n - 1)
+        j = min(n - 1, i + random.randint(1, reach))
+        a[i], a[j] = a[j], a[i]
+    return a
 
 
-add(2, 10, [12, 11, 17, 20, 25])
-add(1, 8, [5, 9, 11, 10, 14])
-add(1, 3, [3, 5, 8, 10])
-add(5, 100, [50, 60, 70])
-add(0, 3, [9, 4, 6, 2, 7, 8])
+add([7, 3, 3, 12, 13])
+add([6, 26, 17, 26, 27])
+add([2, 5, 5, 9])
+add([12, 10, 12, 17, 28, 32])
+add([MAXA, 1])
 
-add(7, 10, [9])
-add(0, 5, [5, 5, 5, 5, 5, 5, 5])
-add(3, 4, [4, 7, 10, 13, 16, 19, 22, 25, 28, 31])
-add(3, 4, [3, 6, 9, 12, 15, 18, 21, 24, 27, 30])
-add(MAXV, 0, [MAXV, 0, MAXV, 0, MAXV, MAXV])
-add(MAXV, 0, [0, MAXV, 5, 0, MAXV])
-add(2, 1, plan(16, 2, 1, 1, 0.6))
-add(1, 6, trap(16, 1, 6, 0.5))
-add(3, 0, [R(0, 40) for _ in range(18)])
-
-add(1, 50, [49 + i for i in range(60000)])
-add(3000, 0, walk(40000, 3000, 10**7, 0.5, 0.02))
+add([5])
+add([4, 4, 4])
+add([3, 1, 2])
+add([5, 1, 2, 3, 4])
+add([10, 20, 30, 1, 2, 3])
+add(shuffled(rnd(8, 1, 20)))
+add(blocks(40, 4, 3, 50))
+add(near_sorted(60, 5, 3, 1000))
+add(shuffled(rnd(300, 1, 50)))
+add(blocks(1500, 10, 1000, 100000))
+add(shuffled(rnd(2000, 1, MAXA)))
 
 N = MAXN
-add(1000, 0, [R(0, MAXV) for _ in range(N)])
-add(3000, 1000, plan(N, 3000, 1000, 1000 + 7, 0.7))
-add(3000, 0, walk(N, 3000, 10**7, 0.6, 0.02))
-add(2500, 123456, trap(N, 2500, 123456, 0.5))
-add(0, 30, [R(0, 100) for _ in range(N)])
-add(1, 0, sorted([R(0, MAXV) for _ in range(N)], reverse=True))
-add(2000, 1000000, walk(N, 2000, 3 * 10**7, 0.3, 0.05))
-add(1000, 3000, trap(N, 1000, 3000, 0.6))
-add(2000, 500000000, [R(500000000, MAXV) for _ in range(N)])
-add(1, 1, plan(N, 1, 1, 1, 0.9))
-add(0, 0, [i // 7 for i in range(N)][::-1][:N // 2] + [R(0, 10) for _ in range(N - N // 2)])
-add(4999, 0, plan(N, 4999, 0, 0, 0.95))
-add(3000, 777, trap(N, 3000, 777, 0.35))
+add(shuffled(rnd(N, 1, MAXA)))
+add(sorted(rnd(N, 1, MAXA), reverse=True))
+a = sorted(rnd(N, 1, MAXA))
+add([a[-1]] + a[:-1])
+add(blocks(N, 50, 2800, 10**6, True))
+add(blocks(N, 300, 2400, 500000, True))
+a = sorted(rnd(N, 1, MAXA))
+add(a[1:] + [a[0]])
+a = sorted(rnd(N, 1, MAXA))
+add(a[N // 2:] + a[:N // 2])
+add(blocks(N, 2, 2500, MAXA // 10, True))
+a = near_sorted(N, 30000, 50, MAXA)
+add([max(a)] + a[:-1] if max(a) == a[-1] else a)
+add(shuffled(rnd(N - 1, 1, MAXA)) + [MAXA])
+add(blocks(N, 1000, 2700, 100000, True))
+add(near_sorted(N, 5000, 100000, MAXA))
+
+add(shuffled(rnd(100000, 1, 1000)))
+add(near_sorted(100000, 500, 20, 10**6))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

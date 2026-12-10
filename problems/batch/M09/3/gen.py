@@ -1,62 +1,103 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(490012)
-MAXN = 200000
-MAXA = 10 ** 9
+random.seed(4913)
+MAXN, MAXH = 200000, 10 ** 9
 tests = []
 
 
-def add(a):
-    n = len(a)
-    assert 1 <= n <= MAXN
-    assert all(1 <= x <= MAXA for x in a)
-    tests.append(f"{n}\n{' '.join(map(str, a))}\n")
+def add(w, d, h, shuffle=True):
+    n = len(h)
+    assert 1 <= n <= MAXN and 1 <= w <= n and 0 <= d <= MAXH
+    assert all(0 <= x <= MAXH for x in h)
+    h = h[:]
+    if shuffle:
+        random.shuffle(h)
+    tests.append(f"{n} {w} {d}\n" + " ".join(map(str, h)) + "\n")
 
 
-def value(r, big=False):
-    top = (MAXA - r) // 3
-    x = 3 * (random.randint(top - 1000, top) if big else random.randint(0, top)) + r
-    return x if x >= 1 else 3
+def build(segs, d, base=0):
+    h, cur = [], base
+    for s in segs:
+        cur += d + 1 + random.randint(0, 3)
+        if s[0] == "iso":
+            for _ in range(s[1]):
+                h.append(cur)
+                cur += d + 1 + random.randint(0, 2)
+        elif s[0] == "run":
+            for _ in range(s[1]):
+                h.append(cur)
+                cur += s[2]
+            cur -= s[2]
+        else:
+            h += [cur + random.randint(0, s[2]) for _ in range(s[1])]
+            cur += s[2]
+    assert h[-1] <= MAXH
+    return h
 
 
-def mix(x, y, z, big=False):
-    a = [value(0, big) for _ in range(x)] + [value(1, big) for _ in range(y)] + [value(2, big) for _ in range(z)]
-    random.shuffle(a)
-    return a
+def mixed(n, lead, kinds, small_iso=(1, 3)):
+    segs, total = [("iso", lead)], lead
+    while total < n:
+        s = random.choice(kinds)()
+        k = min(s[1], n - total)
+        segs.append((s[0], k) + s[2:])
+        total += k
+        if total < n:
+            k = min(random.randint(*small_iso), n - total)
+            segs.append(("iso", k))
+            total += k
+    return segs
 
 
-add([3, 4, 8, 6, 7])
-add([2, 3, 4, 5, 1])
-add([3, 9, 6])
-add([1000000000, 999999999, 999999998])
-add([7])
-add([2])
+add(3, 5, [160, 171, 158, 175, 163, 170], False)
+add(2, 1, [10, 4, 11, 5, 20], False)
+add(3, 3, [7, 1, 4, 10], False)
+add(1, 0, [5, 5, 2, 9], False)
+add(3, 0, [10 ** 9] * 3, False)
+add(3, 4, [8, 1, 4, 2, 9, 6], False)
 
-add([5, 5, 2])
-add(mix(0, 7, 0))
-add(mix(2, 0, 7))
-add(mix(1, 9, 2))
-add(mix(3, 2, 10))
-add(mix(0, 6, 4))
-add(mix(4, 5, 7))
-add(mix(0, 1, 13))
-add([random.randint(1, 30) for _ in range(random.randint(10, 18))])
+add(3, 3, [random.randint(0, 12) for _ in range(12)])
+add(2, 0, [random.randint(1, 4) for _ in range(11)])
+add(4, 7, [7] * 12)
+add(12, 10 ** 9, [random.randint(0, MAXH) for _ in range(12)])
+add(5, 6, [random.randint(0, 25) for _ in range(12)])
+add(1, 0, [random.randint(0, MAXH) for _ in range(10)])
+add(2, 3, [MAXH - random.randint(0, 9) for _ in range(12)])
 
-add(mix(0, 150000, 50000))
-add(mix(0, 50000, 150000))
-add(mix(0, 200000, 0))
-add(mix(0, 0, 200000))
-add(mix(100000, 60000, 40000))
-add(mix(1, 199999, 0))
-add(mix(66666, 66667, 66667))
-add(mix(2, 99999, 99999))
-add(mix(0, 100001, 99999))
-add(mix(0, 133333, 66667))
-add(mix(10, 180000, 19990))
-add(mix(5, 1, 199994))
-add(mix(0, 150000, 50000, big=True))
-add(mix(3, 66667, 133330, big=True))
+add(5, 30, [random.randint(0, 10000) for _ in range(3000)])
+add(7, 10 ** 9, [random.randint(0, MAXH) for _ in range(2500)])
+add(3, 6, build(mixed(2800, 300, [lambda: ("run", random.randint(2, 30), 2), lambda: ("lump", 3, 6)]), 6))
+
+
+N = MAXN
+
+add(2, 8, build(mixed(N, 90001, [lambda: ("run", random.randint(3, 40), 4)]), 8))
+
+add(3, 0, build(mixed(N, 100000, [lambda: ("lump", random.randint(1, 10), 0)], (1, 2)), 0))
+
+add(5, 5, build(mixed(N, 80000, [lambda: ("run", random.randint(5, 60), 1)]), 5))
+
+add(20, 1000, build(mixed(N, 100000, [lambda: ("lump", random.randint(20, 45), 1000),
+                                      lambda: ("run", random.randint(20, 80), 50)]), 1000))
+
+add(100, 1000, build(mixed(N, 100000, [lambda: ("run", random.randint(100, 350), 10)]), 1000))
+
+add(1000, 50, build(mixed(N, 90000, [lambda: ("lump", random.randint(1000, 3500), 50)], (1, 999)), 50))
+
+add(N // 2, 5, build([("iso", N // 2 - 1), ("lump", N // 2, 5), ("iso", 1)], 5))
+
+add(N // 2 - 1, 3, build([("iso", 100002), ("lump", N // 2 - 2, 3)], 3))
+
+add(40000, 20, build([("iso", 60000), ("lump", 50000, 20), ("iso", 1), ("lump", 41000, 20), ("iso", 48999)], 20))
+
+add(2, 1, build(mixed(N, 100001, [lambda: ("run", random.randint(2, 9), 1)]), 1, MAXH - 700000))
+
+add(7, 14, build(mixed(N, 90000, [lambda: ("run", random.randint(7, 70), 2)], (1, 6)), 14))
+
+add(3, 1, build(mixed(N, 100000, [lambda: ("lump", random.randint(3, 5), 1)], (1, 4)), 1))
+
+add(250, 1000, build(mixed(N, 100000, [lambda: ("run", random.randint(250, 700), 4)], (1, 300)), 1000))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t

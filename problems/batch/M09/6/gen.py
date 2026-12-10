@@ -1,111 +1,112 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
 import os, random
 
-random.seed(490006)
-MAXN = 100000
-MAXM = 150000
-MAXV = 10 ** 9
+random.seed(106172)
+MAXN, MAXF, MAXM, MAXP = 10 ** 9, 100, 10000, 10 ** 6
 tests = []
 
 
-def add(n, ev):
-    m = len(ev)
-    assert 1 <= n <= MAXN and 1 <= m <= MAXM
-    assert any(e[0] == 4 for e in ev)
-    for e in ev:
-        assert e[0] in (1, 2, 3, 4)
-        assert 1 <= e[1] <= n
-        if e[0] in (1, 2):
-            assert len(e) == 3 and 1 <= e[2] <= n
-        elif e[0] == 3:
-            assert len(e) == 3 and -MAXV <= e[2] <= MAXV
+def ri(a, b):
+    k = b - a + 1
+    bits = k.bit_length()
+    while True:
+        r = random.getrandbits(bits)
+        if r < k:
+            return a + r
+
+
+def add(n, F, A, matches):
+    assert 1 <= n <= MAXN and 1 <= F <= MAXF and 1 <= A <= F
+    assert 0 <= len(matches) <= min(n, MAXM)
+    last = 0
+    for d, p, c in matches:
+        assert isinstance(d, int) and last < d <= n
+        assert isinstance(p, int) and 1 <= p <= MAXP
+        assert isinstance(c, int) and 1 <= c <= F
+        last = d
+    tests.append(f"{n} {F} {A}\n{len(matches)}\n" + "".join(f"{d} {p} {c}\n" for d, p, c in matches))
+
+
+def days_clustered(n, m, clusters, gapmax):
+    sizes = [m // clusters + (1 if i < m % clusters else 0) for i in range(clusters)]
+    steps = [[ri(1, gapmax + 1) for _ in range(s)] for s in sizes]
+    free = n - sum(sum(s) for s in steps) - ri(0, 5)
+    assert free >= 0
+    days, d = [], 0
+    for i in range(clusters):
+        lead = free if i == clusters - 1 else ri(0, free // (clusters - i))
+        free -= lead
+        d += lead
+        for s in steps[i]:
+            d += s
+            days.append(d)
+    assert all(x < y for x, y in zip(days, days[1:])) and 1 <= days[0] and days[-1] <= n
+    return days
+
+
+def big(F, A, clusters, gapmax, plo, phi, clo, chi):
+    days = days_clustered(MAXN, MAXM, clusters, gapmax)
+    add(MAXN, F, A, [(d, ri(plo, phi), ri(clo, min(chi, F))) for d in days])
+
+
+def bait(F, A, clusters, gapmax):
+    days = days_clustered(MAXN, MAXM, clusters, gapmax)
+    ms = []
+    for d in days:
+        if ri(0, 3) == 0:
+            ms.append((d, ri(MAXP // 2, MAXP), ri(1, F)))
         else:
-            assert len(e) == 2
-    tests.append(f"{n} {m}\n" + "".join(" ".join(map(str, e)) + "\n" for e in ev))
+            ms.append((d, ri(1, MAXP // 20), ri(1, F)))
+    add(MAXN, F, A, ms)
 
 
-def rv(lo=-MAXV, hi=MAXV):
-    return random.randint(lo, hi)
+def small(n, F, A, m, phi=30):
+    chosen = set()
+    while len(chosen) < m:
+        chosen.add(ri(1, n))
+    add(n, F, A, [(d, ri(1, phi), ri(1, F)) for d in sorted(chosen)])
 
 
-def rand_events(n, m, w=(2, 2, 3, 3), pick=None, vr=(-MAXV, MAXV)):
-    pick = pick or (lambda: random.randint(1, n))
-    ev = []
-    for t in random.choices((1, 2, 3, 4), weights=w, k=m - 1):
-        if t == 4:
-            ev.append((4, pick()))
-        elif t == 3:
-            ev.append((3, pick(), rv(*vr)))
-        else:
-            ev.append((t, pick(), pick()))
-    ev.append((4, pick()))
-    return ev
+add(6, 8, 4, [(3, 4, 1), (4, 7, 6), (5, 7, 4)])
+add(1000000000, 10, 4, [(3, 5, 2), (1000000000, 9, 10)])
+add(5, 6, 6, [(1, 10, 3)])
+add(7, 6, 3, [(3, 8, 1), (5, 9, 1), (7, 9, 3)])
 
 
-def sample(text):
-    lines = text.strip().split("\n")
-    n, m = map(int, lines[0].split())
-    ev = [tuple(map(int, l.split())) for l in lines[1:]]
-    assert len(ev) == m
-    add(n, ev)
+add(1, 1, 1, [])
+add(1, 1, 1, [(1, 5, 1)])
+add(3, 100, 100, [(2, 1000000, 100), (3, 1000000, 1)])
+add(4, 1, 1, [(2, 1000000, 1), (3, 1000000, 1), (4, 1000000, 1)])
+add(12, 7, 5, [(2, 9, 3), (3, 1, 1), (5, 8, 3), (6, 7, 2), (9, 6, 6), (12, 9, 1)])
+for _ in range(3):
+    F = ri(4, 15)
+    small(ri(6, 14), F, ri(2, F), ri(2, 6))
+for _ in range(2):
+    F = ri(20, 100)
+    small(ri(3000, 20000), F, ri(2, F), ri(200, 2000), MAXP)
+small(100000, 100, 37, 10000, MAXP)
 
 
-sample("4 7\n3 1 5\n1 1 2\n3 2 3\n2 1 3\n3 3 10\n4 1\n4 3")
-sample("3 7\n3 1 7\n1 1 2\n3 2 1\n2 3 1\n3 3 4\n4 1\n4 3")
-sample("1 3\n3 1 -1000000000\n3 1 -999999999\n4 1")
-sample("5 6\n1 1 2\n2 3 3\n3 1 6\n1 4 1\n3 4 -2\n4 2")
-sample("3 5\n1 1 2\n3 2 1000000000\n2 1 3\n3 3 999999999\n4 1")
+bait(100, 31, 10, 3)
+bait(100, 47, 3, 2)
+bait(97, 13, 25, 6)
+bait(100, 64, 1, 1)
+big(100, 23, 8, 4, 1, MAXP, 1, 100)
+big(100, 9, 40, 12, 1, MAXP, 1, 30)
+big(100, 50, 5, 2, MAXP // 2, MAXP, 1, 100)
+big(100, 2, 10, 60, 1, MAXP, 1, 100)
+big(100, 100, 6, 3, 1, MAXP, 1, 100)
+big(100, 1, 6, 5, 1, MAXP, 1, 100)
+big(83, 29, 20, 3, 1, MAXP, 20, 83)
+big(100, 41, 2, 8, MAXP - 1000, MAXP, 1, 10)
+big(60, 17, 12, 2, 1, MAXP, 1, 60)
+big(100, 7, 10000, 0, 1, MAXP, 1, 100)
+big(1, 1, 3, 0, MAXP, MAXP, 1, 1)
+big(100, 33, 1, 0, 1, MAXP, 1, 100)
+bait(100, 19, 50, 4)
 
-add(2, rand_events(2, 30, vr=(-9, 9)))
-add(5, rand_events(5, 60, vr=(-20, 20)))
-add(8, rand_events(8, 100, w=(1, 4, 3, 3)))
-add(8, rand_events(8, 120, w=(4, 1, 3, 3)))
-add(30, rand_events(30, 300, w=(3, 3, 2, 3)))
-add(50, rand_events(50, 400, w=(2, 5, 2, 3), vr=(MAXV - 10, MAXV)))
-
-add(2000, rand_events(2000, 10000))
-add(1000, rand_events(1000, 10000, w=(1, 3, 3, 3), pick=lambda: random.randint(1, 20) if random.random() < 0.5 else random.randint(1, 1000)))
-add(3000, rand_events(3000, 12000, w=(5, 2, 2, 2)))
-
-
-def chains(n, m, s, k, w, vr=(-MAXV, MAXV), hot=0.3):
-    ev = [(1, i, i + k) for i in range(1, s - k + 1)]
-    h = 2 * k + 10
-    pick = lambda: random.randint(1, h) if random.random() < hot else random.randint(1, n)
-    ev += rand_events(n, m - len(ev), w=w, pick=pick, vr=vr)
-    return ev
-
-
-def grow_into_singletons(n, m, w):
-    ev = []
-    for i in range(2, n + 1):
-        ev.append((1, 1, i))
-        if i % 3 == 0:
-            ev.append((3, i, rv()))
-        if len(ev) >= m // 2:
-            break
-    ev += rand_events(n, m - len(ev), w=w)
-    return ev
-
-
-add(MAXN, chains(MAXN, MAXM, 50000, 1, (0, 2, 5, 3)))
-add(MAXN, chains(MAXN, MAXM, 50000, 1, (1, 3, 4, 3), vr=(MAXV - 1000, MAXV)))
-add(MAXN, chains(MAXN, MAXM, 60000, 1, (0, 3, 5, 2), vr=(-MAXV, -MAXV + 1000), hot=0.5))
-add(MAXN, grow_into_singletons(MAXN, MAXM, (1, 2, 3, 4)))
-add(MAXN, grow_into_singletons(MAXN, MAXM, (0, 3, 3, 3)))
-add(MAXN, chains(MAXN, MAXM, 60000, 3, (1, 2, 5, 3)))
-add(MAXN, chains(MAXN, MAXM, 30000, 1, (2, 2, 4, 3), hot=0.1))
-add(MAXN, chains(MAXN, MAXM, 50000, 1, (0, 6, 3, 3)))
-add(MAXN, chains(MAXN, MAXM, 50000, 1, (0, 0, 5, 3)))
-add(MAXN, grow_into_singletons(MAXN, MAXM - 7, (0, 1, 4, 3)))
-add(MAXN, chains(MAXN, MAXM, 50000, 2, (1, 6, 3, 3), vr=(MAXV - 5, MAXV)))
-add(MAXN, chains(MAXN, MAXM, 45000, 1, (0, 4, 4, 3), hot=0.6))
-add(MAXN, chains(MAXN, MAXM, 50000, 1, (3, 3, 3, 3)))
-add(MAXN, chains(MAXN, MAXM, 55000, 4, (1, 3, 5, 3), vr=(0, MAXV)))
-
-for t in tests:
-    assert t.endswith("\n") and "  " not in t and " \n" not in t
+assert 25 <= len(tests) <= 35
 os.makedirs("tests", exist_ok=True)
-for i, t in enumerate(tests, 1):
-    with open(f"tests/{i:02d}.in", "w") as f:
-        f.write(t)
+for i, s in enumerate(tests, 1):
+    with open(os.path.join("tests", f"{i:02d}.in"), "w", newline="\n") as f:
+        f.write(s)

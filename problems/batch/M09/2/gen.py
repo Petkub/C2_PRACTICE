@@ -1,118 +1,87 @@
 # Test generator of this problem (the judge runs it to rebuild the big tests).
-import os, random
+import math, os, random
 
-random.seed(490003)
-MAXN = 100000
-MAXK = 10 ** 9
-MAXA = 10 ** 9
-MAXQ = 80000
-CAP = 400000
+random.seed(490001)
+MAXN = 1000
+MAXU = 100000
 tests = []
 
 
-def stacks_at_least(a, k):
-    cur = list(a)
-    while True:
-        nxt = sum(k if x % k == 0 else 1 for x in cur)
-        if nxt == len(cur) or nxt > CAP:
-            return nxt
-        new = []
-        for x in cur:
-            if x % k == 0:
-                new.extend([x // k] * k)
-            else:
-                new.append(x)
-        cur = new
+def add(g, ups):
+    n = len(g)
+    assert 1 <= n <= MAXN and 0 <= len(ups) <= MAXU
+    assert all(len(row) == n and set(row) <= set("#.") for row in g)
+    assert all(1 <= r <= n and 1 <= c <= n for r, c in ups)
+    tests.append(f"{n} {len(ups)}\n" + "".join(row + "\n" for row in g) + "".join(f"{r} {c}\n" for r, c in ups))
 
 
-def add(k, a, qs, top=None):
-    n = len(a)
-    assert 1 <= n <= MAXN and 2 <= k <= MAXK and 1 <= len(qs) <= MAXQ
-    assert all(1 <= x <= MAXA for x in a)
-    if top is None:
-        top = stacks_at_least(a, k)
-    assert all(1 <= l <= r <= top for l, r in qs)
-    tests.append(f"{n} {k}\n{' '.join(map(str, a))}\n{len(qs)}\n" + "".join(f"{l} {r}\n" for l, r in qs))
+def grid(n, p):
+    return ["".join("#" if random.random() < p else "." for _ in range(n)) for _ in range(n)]
 
 
-def rnd(n, lo=1, hi=MAXA):
-    return [random.randint(lo, hi) for _ in range(n)]
+def target(n, width, p):
+    lit = [random.random() < p for _ in range(n + 2)]
+    h = (n - 1) / 2
+    return ["".join("#" if lit[int(math.sqrt((r - h) ** 2 + (c - h) ** 2) / width)] else "." for c in range(n))
+            for r in range(n)]
 
 
-def plain(n, k, lo=1, hi=MAXA):
-    out = []
-    while len(out) < n:
-        x = random.randint(lo, hi)
-        if x % k:
-            out.append(x)
+def frames(n, p):
+    lit = [random.random() < p for _ in range(n + 1)]
+    return ["".join("#" if lit[max(abs(2 * r - n + 1), abs(2 * c - n + 1))] else "." for c in range(n))
+            for r in range(n)]
+
+
+def noise(g, p):
+    flip = {"#": ".", ".": "#"}
+    return ["".join(flip[ch] if random.random() < p else ch for ch in row) for row in g]
+
+
+def ups_random(n, u):
+    return [(random.randint(1, n), random.randint(1, n)) for _ in range(u)]
+
+
+def ups_box(n, u, r0, c0, h):
+    assert 1 <= r0 and r0 + h - 1 <= n and 1 <= c0 and c0 + h - 1 <= n
+    return [(random.randint(r0, r0 + h - 1), random.randint(c0, c0 + h - 1)) for _ in range(u)]
+
+
+def ups_walk(n, u):
+    r, c, out = random.randint(1, n), random.randint(1, n), []
+    for _ in range(u):
+        r = min(n, max(1, r + random.randint(-1, 1)))
+        c = min(n, max(1, c + random.randint(-1, 1)))
+        out.append((r, c))
     return out
 
 
-def multiples(n, k, hi=MAXA):
-    return [k * random.randint(1, hi // k) for _ in range(n)]
+add([".#..", "#..#", "...#", ".##."], [(1, 3), (3, 1)])
+add(["##..##", "###.#.", "..##..", "..###.", ".#..##", "##...#"], [(6, 5), (2, 3)])
+add(["#"], [(1, 1), (1, 1)])
+add([".#...", "#....", ".....", "....#", "...#."], [(1, 4)])
+add(["###..#", "..#..#", "#####.", "..####", "..##..", "#..###"], [])
 
+add(["."], [])
+add(grid(2, 0.5), ups_random(2, 6))
+add(grid(3, 0.5), ups_box(3, 12, 1, 1, 3))
+add(grid(5, 0.4), ups_walk(5, 15))
+add(grid(7, 0.6), ups_random(7, 20))
+add(frames(8, 0.5), ups_walk(8, 20))
+add(target(9, 1, 0.5), ups_box(9, 20, 3, 3, 3))
+add(grid(60, 0.5), ups_random(60, 2000))
+add(noise(target(61, 3, 0.5), 0.05), ups_box(61, 2000, 26, 26, 10))
 
-def pick(n, pool):
-    return [random.choice(pool) for _ in range(n)]
-
-
-def blend(a, b):
-    return [x if random.random() < 0.5 else y for x, y in zip(a, b)]
-
-
-def queries(top, q, mode="random"):
-    out = []
-    for _ in range(q):
-        if mode == "end":
-            l = random.randint(1, max(1, top // 50))
-            r = random.randint(max(l, top - top // 50), top)
-        elif mode == "point":
-            l = r = random.randint(max(1, top - top // 3), top)
-        else:
-            l, r = sorted((random.randint(1, top), random.randint(1, top)))
-        out.append((l, r))
-    return out
-
-
-def case(k, a, q, mode="random"):
-    top = stacks_at_least(a, k)
-    add(k, a, queries(top, q, mode), top)
-
-
-ROUND = [10 ** 9, 5 * 10 ** 8, 2 * 10 ** 8, 3 * 10 ** 8, 64 * 10 ** 6, 10 ** 6, 120000, 7000, 990, 1]
-POW = [536870912, 805306368, 268435456, 999999999, 1, 3]
-SMALL = [5, 10, 25, 50, 125, 250, 625, 3, 7, 999999995]
-
-add(2, [12, 5, 8, 6], [(1, 4), (3, 6), (5, 15)])
-add(3, [18, 7, 9], [(8, 12), (10, 19)])
-add(10 ** 9, [10 ** 9], [(1, 10 ** 9), (500000000, 500000000)])
-add(5, [1, 2, 3, 4, 25], [(3, 3), (1, 29)])
-add(2, [1000000000, 999999999], [(1, 513), (512, 513)])
-
-case(2, rnd(6, 1, 480), 8)
-case(3, rnd(5, 1, 1600), 8)
-case(7, rnd(6, 1, 2400), 8, "point")
-case(1000, pick(3, [1000, 999, 2000, 999000, 1]), 6)
-case(4, rnd(4, 1, 10240), 8, "end")
-
-case(2, rnd(2000, 1, 64000), 2000)
-case(3, rnd(2000, 1, 3 ** 12), 2000, "end")
-
-N, Q = MAXN, MAXQ
-case(2, plain(70000, 2) + rnd(30000), Q)
-case(2, plain(80000, 2) + pick(20000, POW), Q, "end")
-case(3, plain(50000, 3) + rnd(50000), Q)
-case(10 ** 9, [10 ** 9] * N, Q, "end")
-a = rnd(N)
-for i in random.sample(range(N), 12):
-    a[i] = 999999937
-case(999999937, a, Q)
-case(5, plain(60000, 5) + pick(40000, SMALL), Q, "point")
-case(31622, blend(rnd(N - 5), multiples(N - 5, 31622, 9 * 10 ** 8)) + [999950884] * 5, Q, "end")
-case(10, plain(70000, 10) + pick(30000, ROUND), Q)
-case(6, plain(50000, 6) + rnd(50000), Q, "end")
-case(46341, blend(rnd(N), multiples(N, 46341)), Q)
-case(2, plain(50000, 2) + multiples(50000, 2), Q)
+add(grid(1000, 0.5), ups_random(1000, MAXU))
+add(grid(999, 0.5), ups_random(999, MAXU))
+add(["#" * 1000] * 1000, ups_random(1000, MAXU))
+add(["." * 999] * 999, ups_box(999, MAXU, 490, 490, 21))
+add(target(1000, 1, 0.5), ups_walk(1000, MAXU))
+add(noise(frames(997, 0.3), 0.01), ups_box(997, MAXU, 480, 480, 39))
+add(grid(998, 0.1), ups_walk(998, MAXU))
+add(grid(1000, 0.9), [(500, 501)] * MAXU)
+add(noise(target(999, 7, 0.5), 0.002), ups_box(999, MAXU, 1, 900, 100))
+add(target(1000, 2, 0.7), ups_random(1000, MAXU))
+add(grid(1000, 0.5), [(1, 1)] * (MAXU // 2) + ups_walk(1000, MAXU // 2))
 
 for t in tests:
     assert t.endswith("\n") and "  " not in t and " \n" not in t
