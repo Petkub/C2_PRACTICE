@@ -66,7 +66,8 @@ def dumps(man):
 
 def problems(args):
     if "--all" in args:
-        return sorted(os.path.join(BATCH, k, n) for k in os.listdir(BATCH) if k[:2].isdigit() and "_" in k
+        return sorted(os.path.join(BATCH, k, n) for k in os.listdir(BATCH)       # topics NN_Name and Mixed sets M01..
+                      if (k[:2].isdigit() and "_" in k) or (len(k) == 3 and k[0] == "M" and k[1:].isdigit())
                       for n in os.listdir(os.path.join(BATCH, k)) if n.isdecimal())
     return [os.path.join(BATCH, *a.split("/")) for a in args if not a.startswith("--")]
 

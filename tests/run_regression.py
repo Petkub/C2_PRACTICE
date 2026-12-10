@@ -2,7 +2,11 @@
 """
 Regression tests for the POSN Practice Judge.
 
-  python3 tests/run_regression.py          run everything (exit code 0 = all passed)
+  python3 tests/run_regression.py          run everything (exit code 0 = all passed); use this before any release
+  python3 tests/run_regression.py --quick [--since REF]
+      development only: the judge / updater core (1-6 and 5b, release moves included) and the manifest check, but the
+      per-problem checks (gen.py rebuilds every big test, test data, problem manifests) only for the problems that
+      changed against REF (default HEAD: uncommitted and untracked files under problems/batch/)
 
 1. Every sample in samples/expected.json is judged and must get its verdict (and score, when given).
    Verdict = CE if it does not compile, else the first non-AC verdict, else AC.
@@ -50,9 +54,34 @@ import layout  # noqa: E402     tools/layout.py: the names of the student packag
 import updater  # noqa: E402    core/updater.py: its path rules must agree with tools/layout.py
 
 FAILED = []
+QUICK = "--quick" in sys.argv[1:]
+SINCE = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv[1:-1] else "HEAD"
+CHANGED = None          # --quick: {"<set>/<n>", ...} of problems/batch (main() fills it in); None = every problem
 STUDENT_JUDGE = os.path.join(os.pardir, "Judge", "judge.py")     # a package's judge, run from a topic folder
 TOPIC3 = "03_Prefix_Sums_and_Two_Pointers"      # topic 3; its problem 1 (3-1) is the sample problem
 P31 = os.path.join("01", "03-01.cpp")           # its code file inside the topic folder
+
+
+def problem_dirs(batch):
+    """Every problem folder <set>/<n> under a problems/batch folder: topics (NN_Name) and Mixed sets (M01, ...);
+    with --quick only the changed ones (CHANGED)."""
+    out = sorted(os.path.dirname(m) for pat in ("[0-9][0-9]_*", "M[0-9][0-9]")
+                 for m in glob.glob(os.path.join(batch, pat, "*", "manifest.json")))
+    if CHANGED is not None:
+        out = [d for d in out if os.path.relpath(d, batch).replace(os.sep, "/") in CHANGED]
+    return out
+
+
+def changed_problems(ref):
+    """{"<set>/<n>"} of problems/batch with a file that differs from git REF, or is untracked."""
+    git = lambda *a: subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True, check=True).stdout.split("\n")
+    names = git("diff", "--name-only", ref, "--", "problems/batch") + git("ls-files", "--others", "--exclude-standard", "--", "problems/batch")
+    out = set()
+    for n in names:
+        parts = n.strip().split("/")
+        if len(parts) >= 5 and parts[0] == "problems" and parts[1] == "batch" and parts[3].isdecimal():
+            out.add(parts[2] + "/" + parts[3])
+    return out
 
 
 def problems_json():
@@ -1099,9 +1128,8 @@ def test_generated_tests():
         batch = os.path.join(tmp, "C2_Practice", "Judge", "problems", "batch")
         st = judge.Style(color=False, ascii_only=True, tty=False)
         bad, rebuilt = [], 0
-        for m in sorted(glob.glob(os.path.join(batch, "[0-9][0-9]_*", "*", "manifest.json"))):
-            pdir = os.path.dirname(m)
-            with open(m, encoding="utf-8") as f:
+        for pdir in problem_dirs(batch):
+            with open(os.path.join(pdir, "manifest.json"), encoding="utf-8") as f:
                 tests = json.load(f)["tests"]
             missing = [t for t in tests if not t["in_file"]]
             if not missing:
@@ -1113,7 +1141,12 @@ def test_generated_tests():
             if not ok:
                 bad.append(os.path.relpath(pdir, batch))
             rebuilt += len(missing)
-        check(not bad and rebuilt > 0, f"gen.py rebuilds all {rebuilt} big tests (sha256 checked)", ", ".join(bad[:5]))
+        if CHANGED is not None and not rebuilt and not bad:
+            print(f"  (--quick: no changed problem has big tests; {len(CHANGED)} changed problem(s))")
+        else:
+            check(not bad and (rebuilt > 0 or CHANGED is not None),
+                  f"gen.py rebuilds all {rebuilt} big tests (sha256 checked)" + (" of the changed problems" if CHANGED is not None else ""),
+                  ", ".join(bad[:5]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1158,15 +1191,19 @@ def test_data():
     """Every test input has its expected output (the judge silently skips an .in without .out)."""
     print("Test data")
     orphans = []
-    for m in glob.glob(os.path.join(REPO, "problems", "batch", "[0-9][0-9]_*", "*", "manifest.json")):
+    for pdir in problem_dirs(os.path.join(REPO, "problems", "batch")):
+        m = os.path.join(pdir, "manifest.json")
         with open(m, encoding="utf-8") as f:
             shipped_out = {t["name"] for t in json.load(f)["tests"] if t["out_file"]}
         orphans += [f for f in glob.glob(os.path.join(os.path.dirname(m), "*.in"))
                     if os.path.basename(f)[:-3] in shipped_out and not os.path.exists(f[:-3] + ".out")]
     check(not orphans, "every shipped .out exists", ", ".join(os.path.relpath(f, REPO) for f in orphans[:5]))
-    p = subprocess.run([sys.executable, os.path.join(REPO, "tools", "update_problem_manifest.py"), "--check", "--all"],
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    check(p.returncode == 0, "problem manifests (test hashes) are up to date", p.stdout.decode("utf-8", "replace"))
+    which = ["--all"] if CHANGED is None else sorted(CHANGED)
+    if which:
+        p = subprocess.run([sys.executable, os.path.join(REPO, "tools", "update_problem_manifest.py"), "--check", *which],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        check(p.returncode == 0, "problem manifests (test hashes) are up to date" + (" (changed problems)" if CHANGED is not None else ""),
+              p.stdout.decode("utf-8", "replace"))
 
 
 def test_manifest():
@@ -1176,10 +1213,27 @@ def test_manifest():
     check(p.returncode == 0, "manifest.json is up to date", p.stdout.decode("utf-8", "replace"))
 
 
+def timed(fn, *a):
+    """Run one test section and print its wall time."""
+    t = time.time()
+    fn(*a)
+    print(f"  ({fn.__name__}: {time.time() - t:.1f} s)", flush=True)
+
+
 def main():
+    global CHANGED
     if not shutil.which("g++"):
         print("g++ not found: the regression tests need a C++ compiler in PATH.")
         return 1
+    start = time.time()
+    if QUICK:
+        try:
+            CHANGED = changed_problems(SINCE)
+        except subprocess.CalledProcessError as e:
+            print(f"--quick --since {SINCE}: git cannot compare with this ref ({e.stderr.strip()})")
+            return 1
+        print(f"--quick (development only; run the full regression before a release): {len(CHANGED)} problem(s) "
+              f"changed against {SINCE}" + (": " + ", ".join(sorted(CHANGED)[:20]) if CHANGED else ""))
     # samples and command line run in a built package: problem 3-1's big tests are rebuilt there by gen.py,
     # never inside the repo
     global judge, JUDGE
@@ -1192,30 +1246,30 @@ def main():
         spec = importlib.util.spec_from_file_location("judge", JUDGE)
         judge = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(judge)
-        test_samples()
-        test_exited_peak()
-        test_missed_last_reading()
-        test_cli()
+        timed(test_samples)
+        timed(test_exited_peak)
+        timed(test_missed_last_reading)
+        timed(test_cli)
     finally:
         judge, JUDGE = repo_judge, os.path.join(CORE, "judge.py")
         shutil.rmtree(pkg, ignore_errors=True)
-    test_student_package()
-    test_reports()
-    test_updater()
-    test_versions()
-    test_fast_update()
-    test_future_update()
-    test_release_moves()
-    test_crlf_generator()
-    test_generated_tests()
-    test_stale_tests()
-    test_data()
-    test_manifest()
+    timed(test_student_package)
+    timed(test_reports)
+    timed(test_updater)
+    timed(test_versions)
+    timed(test_fast_update)
+    timed(test_future_update)
+    timed(test_release_moves)
+    timed(test_crlf_generator)
+    timed(test_generated_tests)
+    timed(test_stale_tests)
+    timed(test_data)
+    timed(test_manifest)
     print()
     if FAILED:
         print(f"{len(FAILED)} FAILED: " + ", ".join(FAILED))
         return 1
-    print("All regression tests passed.")
+    print("All regression tests passed" + (" (--quick: not a release check)" if QUICK else "") + f". {time.time() - start:.0f} s")
     return 0
 
 
