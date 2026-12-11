@@ -1,5 +1,17 @@
 POSN Practice Judge - changes
 
+4.6.1  คำสั่งสั้นสำหรับตรวจหาเวอร์ชันใหม่ทันที: make update (Windows: judge update) · โจทย์ไม่เปลี่ยน
+       - ในโฟลเดอร์เรื่องหรือโฟลเดอร์ชุด Mixed (เช่น 00_Mixed/M01) พิมพ์ make update (Windows: judge update)
+         เพื่อตรวจหาและติดตั้งเวอร์ชันใหม่ทันที แทนคำสั่งยาว python3 ../Judge/judge.py --update (ยังใช้ได้เหมือนเดิม)
+         New: make update (Windows: judge update) inside any topic or Mixed set folder checks for a new version
+         now, instead of the long python3 ../Judge/judge.py --update (which still works).
+       - คำสั่งนี้ใช้ได้หลังจากสั่งตรวจโจทย์ตามปกติหนึ่งครั้ง (เช่น make หรือ make 5) ซึ่งจะติดตั้งเวอร์ชันนี้
+         พร้อม Makefile และ judge.bat ใหม่
+         It works once one normal judge run (make, make 5, ...) has installed this update, which brings the new
+         Makefile and judge.bat.
+       - โจทย์ ชุดทดสอบ และไฟล์โค้ดของคุณไม่เปลี่ยน
+         No problem, test or code file changes.
+
 4.6.0  โจทย์ใหม่ 12 ข้อในชุด Mixed · เรียงลำดับข้อใหม่ใน 6 ชุด · แก้ถ้อยคำและชื่อโจทย์หลายข้อ
        - 12 ข้อในชุด Mixed เปลี่ยนเป็นโจทย์ใหม่ (รหัสโจทย์ใหม่):
            M02/2 ตู้อุปกรณ์หลังเวที, M02/5 เงินห้องลงสนาม, M04/2 คะแนนห่างจากทั้งห้อง,
