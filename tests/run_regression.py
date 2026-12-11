@@ -24,6 +24,7 @@ Regression tests for the POSN Practice Judge.
    speed, against tools/fake_report_server.py on this computer.
 7. manifest.json is up to date.
 """
+import concurrent.futures
 import contextlib
 import functools
 import glob
@@ -1158,19 +1159,26 @@ def test_generated_tests():
         batch = os.path.join(tmp, "C2_Practice", "Judge", "problems", "batch")
         st = judge.Style(color=False, ascii_only=True, tty=False)
         bad, rebuilt = [], 0
-        for pdir in problem_dirs(batch):
+
+        def one(pdir):          # each problem rebuilds in its own temp folder and writes only its own folder
             with open(os.path.join(pdir, "manifest.json"), encoding="utf-8") as f:
                 tests = json.load(f)["tests"]
             missing = [t for t in tests if not t["in_file"]]
             if not missing:
-                continue
+                return [], 0
+            out = []
             if any(os.path.exists(os.path.join(pdir, t["name"] + ".in")) for t in missing):
-                bad.append(os.path.relpath(pdir, batch) + " ships a big test")
-            with contextlib.redirect_stdout(io.StringIO()):
-                ok = judge.ensure_tests(pdir, st)
-            if not ok:
-                bad.append(os.path.relpath(pdir, batch))
-            rebuilt += len(missing)
+                out.append(os.path.relpath(pdir, batch) + " ships a big test")
+            if not judge.ensure_tests(pdir, st):
+                out.append(os.path.relpath(pdir, batch))
+            return out, len(missing)
+        # REGRESSION_GEN_JOBS (default 4; 1 = one by one): problems rebuilt at a time (C2_PRACTICE_SRC plans/SPEEDUP_STUDY.md #3)
+        jobs = max(1, int(os.environ.get("REGRESSION_GEN_JOBS", "4")))
+        with contextlib.redirect_stdout(io.StringIO()):
+            with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+                for out, n in pool.map(one, problem_dirs(batch)):      # results in problem order, as before
+                    bad += out
+                    rebuilt += n
         if CHANGED is not None and not rebuilt and not bad:
             print(f"  (--quick: no changed problem has big tests; {len(CHANGED)} changed problem(s))")
         else:
