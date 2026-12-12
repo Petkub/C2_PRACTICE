@@ -147,7 +147,9 @@ student/               the rest of the student package: README.txt, .vscode/,
 samples/               known-verdict programs used by the tests (expected.json says which verdict each must get)
 tests/run_regression.py   the test suite: run before every push
 tools/layout.py           the names of the student package (folders, code files, PDFs): the one place for them
-tools/build_manifest.py   writes manifest.json (hashes of everything students get) and bundles/
+tools/build_manifest.py   writes manifest.json (hashes of everything students get) and bundles/, then bot_index.json
+tools/bot_index.py        writes bot_index.json: the problem list the teacher's Discord bot imports by itself after a
+                          release (labels, titles, sets, tiers, PDF names); students never get it (not in the manifest)
 tools/build_dist.py       builds dist/C2_Practice.zip for new students (dist/ is not committed)
 tools/moves/              problems_<version>.json of earlier releases (from 4.0.0 on; none yet): how students' files
                           find their problems after a release that moves them (section 4f)
@@ -179,7 +181,7 @@ cd ~/stupidGrader/C2_PRACTICE            # or wherever your clone is
 python3 tests/run_regression.py       # 1. tests pass
 cat VERSION                           # 2. bump the version: one higher than this
 echo 4.0.1 > VERSION
-python3 tools/build_manifest.py       # 3. rebuild manifest.json (ALWAYS after the change, never before)
+python3 tools/build_manifest.py       # 3. rebuild manifest.json and bot_index.json (ALWAYS after the change, never before)
 git add -A
 git commit -m "04/5: add test 17"        # 4. commit ...
 git push                              #    ... and push
