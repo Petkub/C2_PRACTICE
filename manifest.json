@@ -2548,7 +2548,7 @@
 ]
 },
 "files": {
-"CHANGELOG.txt": "86de49e0d1082c3947721fe644facfc8bfa1da83c34d39751eec6dc7a8ed3abc",
+"CHANGELOG.txt": "2142f55b7f4551235a4af5f81241a277cf564e97f686cf1c6feba6995f004c30",
 "README.txt": "7da18223f9c03a5a9bcebfb8c5a771dde1ba57612a04f0416b046276cc49118e",
 "config.json": "ab65287d2a9fe234cb3c1e8055186604d02a5760a219e54c52de2bd250c48c40",
 "include/bits/stdc++.h": "1545f1f4b55b3acb866effca73203f3a9131773f147331cbf4e983ebf36d6cc9",
@@ -29398,5 +29398,5 @@
 "": "core/",
 "problems/": "problems/"
 },
-"version": "4.6.1"
+"version": "4.6.2"
 }
