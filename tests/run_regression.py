@@ -29,11 +29,13 @@ Regression tests for the POSN Practice Judge.
 """
 import concurrent.futures
 import contextlib
+import faulthandler
 import functools
 import glob
 import hashlib
 import http.server
 import importlib.util
+import signal
 import socket
 import threading
 import time
@@ -45,6 +47,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import traceback
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(REPO, "core")
@@ -58,6 +61,10 @@ import layout  # noqa: E402     tools/layout.py: the names of the student packag
 import updater  # noqa: E402    core/updater.py: its path rules must agree with tools/layout.py
 
 FAILED = []
+SECTION = ["start-up", time.time(), None]   # the test section running now, when it began, its last check
+CHECKS = [0]
+START = time.time()
+DONE = [False]          # the summary line was printed (any other way out is reported by stopped())
 QUICK = "--quick" in sys.argv[1:]
 SINCE = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv[1:-1] else "HEAD"
 CHANGED = None          # --quick: {"<set>/<n>", ...} of problems/batch (main() fills it in); None = every problem
@@ -97,10 +104,83 @@ os.environ["STUPIDGRADER_HOME"] = tempfile.mkdtemp(prefix="judge_login_")   # ne
 
 
 def check(ok, name, detail=""):
+    CHECKS[0] += 1
+    SECTION[2] = name
     detail = detail.encode("ascii", "backslashreplace").decode("ascii")    # Windows consoles: cp1252
     print(("  ok    " if ok else "  FAIL  ") + name + ("" if ok else "   " + detail))
     if not ok:
         FAILED.append(name)
+
+
+def output_detail(out, head=1500, tail=2500):
+    """The output of a failed command for a check's detail: its start (the header, the first verdicts) and its
+    end (the score), not only the last few hundred characters (that hid the failing verdict once on macOS)."""
+    return out if len(out) <= head + tail else out[:head] + f"\n[... {len(out) - head - tail} characters ...]\n" + out[-tail:]
+
+
+def stopped(why):
+    """Say what was running and why the run stops: a test run must never end without a reason."""
+    name, t, last = SECTION
+    print(f"\nSTOPPED: {why}, during {name} after {time.time() - t:.1f} s (last check: {last or 'none'}; "
+          f"{CHECKS[0]} checks, {len(FAILED)} failed, run time {time.time() - START:.0f} s)", flush=True)
+
+
+def on_signal(signum, frame):
+    try:
+        sig = signal.Signals(signum).name
+    except ValueError:
+        sig = str(signum)
+    stopped(f"signal {sig}")
+    faulthandler.dump_traceback(all_threads=True)
+    DONE[0] = True                      # reported: the exit below needs no second message
+    sys.exit(128 + signum)
+
+
+def install_stop_reports():
+    """faulthandler for crashes of the interpreter (SIGSEGV, SIGABRT ...), a handler that names the section for
+    SIGTERM / SIGHUP (a CI cancel or timeout, a killed terminal), and REGRESSION_WATCHDOG=<seconds>: dump every
+    thread's stack once the whole run is that old (a hang before the CI job timeout)."""
+    faulthandler.enable(all_threads=True)
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), on_signal)
+    limit = float(os.environ.get("REGRESSION_WATCHDOG") or 0)
+    if limit > 0:
+        faulthandler.dump_traceback_later(limit, exit=False)
+
+
+def selftest_section(mode):
+    """REGRESSION_SELFTEST=<mode>: one section that stops the run on purpose (test_stop_reports)."""
+    check(True, "self-test: a check before the stop")
+    if mode == "exception":
+        raise RuntimeError("self-test exception")
+    if mode == "exit":
+        sys.exit(3)
+    if mode == "signal":
+        os.kill(os.getpid(), signal.SIGTERM)
+    if mode == "hang":
+        time.sleep(4)
+
+
+def test_stop_reports():
+    """A run that stops in the middle (an exception, sys.exit, SIGTERM, a hang) says which section and why."""
+    cases = [("exception", "uncaught RuntimeError: self-test exception", 2), ("exit", "sys.exit(3)", 3),
+             ("hang", "Timeout (0:00:02)!", None)]
+    if os.name != "nt":
+        cases.append(("signal", "signal SIGTERM", 128 + signal.SIGTERM))
+    for mode, why, want in cases:
+        env = dict(os.environ, REGRESSION_SELFTEST=mode, PYTHONUNBUFFERED="1")
+        if mode == "hang":
+            env["REGRESSION_WATCHDOG"] = "2"
+        p = subprocess.run([sys.executable, os.path.abspath(__file__)], env=env, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, timeout=120)
+        out = p.stdout.decode("utf-8", "replace")
+        named = "during selftest_section" in out and "last check: self-test: a check before the stop" in out
+        if mode == "hang":       # the watchdog dumps the stacks while the section still runs, then the run goes on
+            ok = why in out and "selftest_section" in out and p.returncode == 0
+        else:
+            ok = p.returncode == want and "STOPPED: " + why in out and named
+        check(ok, f"a run stopped by {mode} says which section and why", f"exit {p.returncode}\n{output_detail(out)}")
 
 
 # ----------------------------------------------------------------------------- 1. verdicts
@@ -354,11 +434,11 @@ def test_judging(root, tmp):
         for args, what in ((["1"], "make 1 in the topic folder"), (["01"], "make 01 in the topic folder")):
             r = subprocess.run(["make"] + args, cwd=set1, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             out = r.stdout.decode("utf-8", "replace")
-            check(r.returncode == 0 and "ACCEPTED" in out, what, out[-600:])
+            check(r.returncode == 0 and "ACCEPTED" in out, what, output_detail(out))
         r = subprocess.run(["make"], cwd=set1, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         out = r.stdout.decode("utf-8", "replace")
         check(r.returncode == 0 and "Total" in out and " 100 / 2000" in out, "make in the topic folder (whole topic)",
-              out[-600:])
+              output_detail(out))
         bad = []
         for s in judge.load_sets():
             d = os.path.join(root, *layout.folder(s).split("/"))
@@ -478,10 +558,10 @@ def test_mixed_sets(root):
         env = dict(os.environ, PYTHON=sys.executable, NO_COLOR="1")
         r = subprocess.run(["make", "3"], cwd=m1, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         out = r.stdout.decode("utf-8", "replace")
-        check(r.returncode == 0 and f"Mixed {name}" in out and "Result" in out, f"make 3 in 00_Mixed/{name}", out[-600:])
+        check(r.returncode == 0 and f"Mixed {name}" in out and "Result" in out, f"make 3 in 00_Mixed/{name}", output_detail(out))
         r = subprocess.run(["make"], cwd=m1, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         out = r.stdout.decode("utf-8", "replace")
-        check(r.returncode == 0 and "Total" in out and " / 600" in out, f"make in 00_Mixed/{name} (whole set)", out[-600:])
+        check(r.returncode == 0 and "Total" in out and " / 600" in out, f"make in 00_Mixed/{name} (whole set)", output_detail(out))
     code, out, _ = run_judge(["--list", "--no-color"], cwd=root, judge_path=os.path.join("Judge", "judge.py"))
     first_topic = out.find("Topic 1 ")
     check(code == 0 and f"Mixed {mixed[-1]['dir']}" in out and f"Topic {mixed[0]['set']}" not in out
@@ -780,7 +860,7 @@ def test_versions():
             check(snapshot() == before and "restarting" not in auto and word in forced
                   and not os.path.exists(os.path.join(judge_dir, ".backup")),
                   f"installed {version}, release 9.9: nothing changes (no file, no PDF retired), also with --update",
-                  forced[-500:])
+                  output_detail(forced))
         header = os.path.join("include", "bits", "stdc++.h")         # the same bytes in the release: put back
         os.remove(os.path.join(judge_dir, header))
         os.remove(os.path.join(judge_dir, "README.txt"))              # other bytes in the release: not touched
@@ -790,13 +870,13 @@ def test_versions():
         check("repaired 1 files" in p.stdout.decode() and after.get("Judge/include/bits/stdc++.h") == before["Judge/include/bits/stdc++.h"]
               and after.get("Judge/README.txt") is None and after.get("Judge/report.py") == before.get("Judge/report.py"),
               "same version, forced: only a file the release has exactly as installed is put back (README.txt differs: not)",
-              p.stdout.decode()[-300:])
+              output_detail(p.stdout.decode()))
         shutil.copy(os.path.join(REPO, "core", "README.txt"), os.path.join(judge_dir, "README.txt"))
         mark("9.8")
         auto, _ = runs()
         check("restarting" in auto and "marker-v9.9" in open(os.path.join(judge_dir, "judge.py"), encoding="utf-8").read()
               and os.path.exists(os.path.join(root, *retitled.split("/"))),
-              "installed 9.8, release 9.9: the normal update", auto[-500:])
+              "installed 9.8, release 9.9: the normal update", output_detail(auto))
         srv.shutdown()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -983,14 +1063,14 @@ def test_update_resilience():
         code, out, _ = run_student(["--update", "--no-color"], set1, url)
         check(code == 0 and "Checking for a new version ..." in out and "repaired 1 files" in out
               and os.path.exists(os.path.join(judge_dir, "README.txt")),
-              "--update (same version) puts a missing file back", out[-600:])
+              "--update (same version) puts a missing file back", output_detail(out))
         with open(os.path.join(judge_dir, "README.txt"), "a", encoding="utf-8") as f:
             f.write("damaged\n")
         code, out, _ = run_student(["--update", "--no-color"], set1, url)
         code2, out2, _ = run_student(["--repair", "--no-color"], set1, url)
         check("up to date" in out and code2 == 0 and "repaired 1 files" in out2
               and sha(os.path.join(judge_dir, "README.txt")) == sha(os.path.join(repo2, "core", "README.txt")),
-              "a damaged file: --update trusts it, --repair re-reads and fixes it", out2[-600:])
+              "a damaged file: --update trusts it, --repair re-reads and fixes it", output_detail(out2))
         srv.shutdown()
 
         # b) a slow first byte of the manifest and stalled downloads (both longer than the old 2 s): a normal run updates
@@ -999,7 +1079,7 @@ def test_update_resilience():
         srv, url = serve_slow(repo2, ttfb=2.5, stall=2.5, every=2)
         code, out, dt = run_student([P31, "--no-color"], set1, url)
         check(code == 0 and "restarting" in out and "ACCEPTED" in out and "marker-slow-b" in read(os.path.join(judge_dir, "judge.py"))
-              and dt < 120, f"slow manifest (2.5 s to the first byte) and stalled files: updated in {dt:.1f} s", out[-800:])
+              and dt < 120, f"slow manifest (2.5 s to the first byte) and stalled files: updated in {dt:.1f} s", output_detail(out))
         srv.shutdown()
 
         # c) offline: one line with the reason and the fix, judged as usual, quickly; no stamp, so the next run checks again
@@ -1009,11 +1089,11 @@ def test_update_resilience():
         lines = [l for l in out.splitlines() if "Update check:" in l]
         check(code == 0 and "ACCEPTED" in out and len(lines) == 1 and "Couldn't reach GitHub" in lines[0]
               and "make update" in lines[0] and dt < 15 and not os.path.exists(stamp),
-              f"offline: one line ({lines[0].strip()[:60] if lines else ''}...), judged in {dt:.1f} s, no stamp", out[-800:])
+              f"offline: one line ({lines[0].strip()[:60] if lines else ''}...), judged in {dt:.1f} s, no stamp", output_detail(out))
         code, out, _ = run_student([P31, "--no-color"], set1, dead)
         check("Update check:" in out, "offline again: the next run checks again (a failed check sets no stamp)")
         code, out, _ = run_student(["--update", "--no-color"], set1, dead)
-        check(code == 1 and "No update: Couldn't reach GitHub" in out, "--update offline: the reason", out[-400:])
+        check(code == 1 and "No update: Couldn't reach GitHub" in out, "--update offline: the reason", output_detail(out))
 
         # d) an interrupted try: no stamp; the verified downloads stay; the next run goes on from there
         repo2 = make_repo2(tmp, next_version(next_version(next_version(version))), "marker-slow-d")
@@ -1041,7 +1121,7 @@ def test_update_resilience():
               and not os.path.exists(os.path.join(judge_dir, ".update_tmp")) and done_before and kept
               and not any(x in log2 for x in done_before),
               f"the next run updates; files verified before the kill are not downloaded again ({done_before})",
-              f"{out[-800:]}\nbefore {log}\nafter {log2}")
+              f"{output_detail(out)}\nbefore {log}\nafter {log2}")
         srv.shutdown()
 
         # e) a package file another program holds open (Windows: a PDF in a viewer): the rest goes in, the update
@@ -1081,7 +1161,7 @@ def test_update_resilience():
             srv, url = serve(repo2)
             code, out, _ = run_student(["--update", "--no-color"], set1, url)
             check(code == 0 and "updated to v" in out and "marker-slow-f" in read(os.path.join(judge_dir, "judge.py")),
-                  "the judge.py of 4.6.1 with this updater.py: --update installs the new version", out[-600:])
+                  "the judge.py of 4.6.1 with this updater.py: --update installs the new version", output_detail(out))
             srv.shutdown()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1507,8 +1587,9 @@ def test_manifest():
 
 
 def timed(fn, *a):
-    """Run one test section and print its wall time."""
+    """Run one test section and print its wall time (SECTION names it if the run stops in the middle)."""
     t = time.time()
+    SECTION[:] = [fn.__name__, t, None]
     fn(*a)
     print(f"  ({fn.__name__}: {time.time() - t:.1f} s)", flush=True)
 
@@ -1519,6 +1600,10 @@ def main():
         print("g++ not found: the regression tests need a C++ compiler in PATH.")
         return 1
     start = time.time()
+    if os.environ.get("REGRESSION_SELFTEST"):
+        timed(selftest_section, os.environ["REGRESSION_SELFTEST"])
+        DONE[0] = True
+        return 0
     if QUICK:
         try:
             CHANGED = changed_problems(SINCE)
@@ -1560,7 +1645,9 @@ def main():
     timed(test_data)
     timed(test_manifest)
     timed(test_bot_index)
+    timed(test_stop_reports)
     print()
+    DONE[0] = True
     if FAILED:
         print(f"{len(FAILED)} FAILED: " + ", ".join(FAILED))
         return 1
@@ -1568,5 +1655,26 @@ def main():
     return 0
 
 
+def run():
+    install_stop_reports()
+    try:
+        code = main()
+    except KeyboardInterrupt:
+        stopped("Ctrl-C (SIGINT)")
+        return 130
+    except SystemExit as e:
+        if DONE[0]:
+            raise
+        stopped(f"sys.exit({e.code})")
+        return e.code if isinstance(e.code, int) else 1
+    except BaseException as e:
+        stopped(f"uncaught {type(e).__name__}: {e}")
+        traceback.print_exc()
+        return 2
+    if not DONE[0]:
+        stopped(f"main() returned {code} without a summary")
+    return code
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())
