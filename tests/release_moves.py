@@ -16,6 +16,9 @@ Expected:
 - nothing new outside 00_Mixed/ except files the new manifest ships;
 - no NN_Mixed_* folder and no old/ folder outside 00_Mixed/M<xx>/;
 - progress.json is not touched, so old best scores stay under the old ids and none appear under the new ids;
+- no file is lost: every file that was there (outside Judge/) is still there, or its bytes are somewhere in the
+  package (a moved code file) or in Judge/.backup/ (a replaced or retired package file); a written topic file stays;
+- the update run takes at most BUDGET seconds (local HTTP: a hang or a full re-read of the package shows here);
 - a second run is quiet.
 
 When the new build has the 9 ids of MIXED_REPLACE_9, each of the 9 old problems a version still has must be among
@@ -33,6 +36,7 @@ Edge cases, on the newest released version:
   code is lost;
 - an untouched starter in a replaced slot: nothing is moved and no old/ file appears."""
 import functools, glob, hashlib, http.server, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, threading
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPLACE9 = {"M04/1": (4401, 4411), "M06/1": (4601, 4611), "M06/4": (4604, 4614), "M07/1": (4701, 4711),
@@ -47,6 +51,8 @@ FIX460_MOVED = {4302: "M03/1", 4303: "M03/2", 4301: "M03/3", 4504: "M05/3", 4503
                 5104: "M11/6"}
 FIX460_RETITLED = {4104, 4206, 4602, 5004, 4406}
 FAILED = []
+BUDGET = 180            # seconds for one old judge's update run over local HTTP (about 5-20 s on a normal machine)
+TOPIC_CODE = "04_Binary_Search/05/04-05.cpp"     # a topic slot the student wrote (no release moves topic problems)
 
 
 def check(ok, name, detail=""):
@@ -70,8 +76,8 @@ def git(*args, binary=False):
 def sources(new_problems=None):
     """[(label, git ref)] of every version >= 4.0.0, oldest first: each tag, and each VERSION a commit gave but no
     tag has (an unpushed release such as 4.5.2, newest commit of that version). A version whose problems.json has
-    the same bytes as the build under test (new_problems) has nothing to move (e.g. HEAD once the new build is
-    committed) and is left out."""
+    the same bytes as the build under test (new_problems) has nothing to move but is still updated (labelled
+    "same problems"): every release must reach the new build."""
     if not os.path.isdir(os.path.join(REPO, ".git")):
         return []
     tags = [t for t in git("tag").split() if re.fullmatch(r"v[0-9]+(\.[0-9]+)*", t) and vkey(t) >= (4,)]
@@ -83,11 +89,9 @@ def sources(new_problems=None):
             seen.add(vkey(v))
             out.append((f"{v} ({c[:8]})", c))
     out.sort(key=lambda lr: vkey(lr[0].split()[0]))
-    if new_problems is not None:
-        same = [l for l, r in out if git("show", f"{r}:problems/batch/problems.json", binary=True) == new_problems]
-        for l in same:
-            print(f"  (skipped {l}: its problems.json is the build under test, nothing to move)")
-        out = [(l, r) for l, r in out if l not in same]
+    if new_problems is not None:      # nothing moves from these, but the update itself is still tested
+        out = [(l + " (same problems)" if git("show", f"{r}:problems/batch/problems.json", binary=True) == new_problems
+                else l, r) for l, r in out]
     return out
 
 
@@ -197,7 +201,7 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
     retitled = [pid for pid in stay if mixed[pid]["en"] != here[title[pid]][1]["en"]]
     keep = [stay[0], stay[len(stay) // 2], stay[-1]] if len(stay) >= 3 else stay
     keep = keep + [pid for pid in retitled if pid not in keep]
-    if all(str(i) in T for i in FIX460_NEW):
+    if all(str(i) in T for i in FIX460_NEW) and "same problems" not in label:     # what changed from older versions
         miss = sorted(i for i in FIX460_OUT if str(i) in mixed and str(i) not in replaced)
         wrong = sorted(f"{i}->{moved[str(i)][1]['dir'] if str(i) in moved else mixed[str(i)]['dir']}" for i, d in FIX460_MOVED.items()
                        if str(i) in mixed and title[str(i)] == T.get(str(i), {}).get("en")
@@ -233,14 +237,22 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
     for pid, text in written.items():
         with open(code[pid], "w", encoding="utf-8") as f:
             f.write(text)
+    topic_text = f"// {label}: my code for {TOPIC_CODE}\nint main() {{ return 0; }}\n"
+    had_topic = os.path.isfile(os.path.join(root, *TOPIC_CODE.split("/")))
+    if had_topic:
+        with open(os.path.join(root, *TOPIC_CODE.split("/")), "w", encoding="utf-8") as f:
+            f.write(topic_text)
     prog = os.path.join(root, "Judge", "progress.json")
     with open(prog, "w", encoding="utf-8") as f:
         json.dump({"version": 1, "problems": {pid: {"best": 100, "attempts": 3, "best_at": "2026-12-01 10:00:00"}
                                              for pid in list(replaced) + list(moved) + keep}}, f, indent=1)
     prog_sha = sha(prog)
     before = snapshot(root)
+    t0 = time.time()
     rc, out = run_judge(root, ["--help", "--no-color"], url)
+    dt = time.time() - t0
     check(rc == 0 and "restarting" in out, f"{label}: one normal run of the old judge installs the new build", out[-1500:])
+    check(dt < BUDGET, f"{label}: the update run took {dt:.1f} s (budget {BUDGET} s)")
     if any(p != starter for p in replaced):
         check("Problems changed in this update" in out, f"{label}: the moves are printed once", out[-1500:])
     after = snapshot(root)
@@ -272,6 +284,10 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
         check(not badm, f"{label}: {len(moved)} reordered Mixed problems: the code follows to the new slot", badm[:5])
         same = [p for p, (np, _) in moved.items() if np != p]
         check(not same, f"{label}: the reordered problems keep their ids (their best scores still count)", same)
+    kept = set(after.values()) | set(snapshot(os.path.join(root, "Judge", ".backup")).values())
+    lost = [p for p, h in before.items() if p not in after and h not in kept]
+    check(not lost and read(os.path.join(root, *TOPIC_CODE.split("/"))) == (topic_text if had_topic else None),
+          f"{label}: no file lost ({len(before)} files before; written code in {TOPIC_CODE} kept)", lost[:10])
     new = sorted(set(after) - set(before))
     stray = [p for p in new if not p.startswith("00_Mixed/") and p not in shipped]
     stray += [p for p in new if p.startswith("00_Mixed/") and p not in shipped
@@ -311,7 +327,7 @@ def main(new_build=None):
         moved = {}
         for label, ref in srcs:
             moved[label] = one_update(label, ref, tmp, url, repo2, T, layout, renamed)
-        label, ref = srcs[-1]
+        label, ref = ([lr for lr in srcs if "same problems" not in lr[0]] or srcs)[-1]   # edge cases need moves
         one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=True)
         srv.shutdown()
         print("  replaced Mixed slots with code, per version: " + ", ".join(f"{k} {n}" for k, n in moved.items()))

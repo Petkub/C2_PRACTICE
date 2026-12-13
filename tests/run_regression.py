@@ -18,8 +18,11 @@ Regression tests for the POSN Practice Judge.
    (hashes, backups, restart, create-only code files), and must refuse bad hashes, bad paths and no network.
 5. A later release (a fake next version, VERSION + 1 in the last place) over local HTTP: a re-titled, a replaced and a moved problem, a clash,
    files the updater did not ship, a new Mixed set 00_Mixed/M<last + 1> and a re-titled Mixed problem, and a quiet second run.
-5b. Every released version (git tags) updated to this build: replaced Mixed slots, unchanged slots, edge cases
-   (tests/release_moves.py).
+5b. Every released version (git tags) updated to this build: replaced Mixed slots, unchanged slots, edge cases,
+   no file lost, within a time budget (tests/release_moves.py).
+5c. Updates on slow, broken and interrupted networks (the 4.5.1 field bug, 2026-12-13): --update trusts the installed
+   hashes (--repair re-reads them), progress lines, a slow manifest and stalled downloads, offline (one line, quick),
+   an interrupted try (no stamp, the next run goes on), a locked package file, an old judge.py with this updater.
 6. Reports to the teacher (tests/report_tests.py, the same file in C2_MOCK): login, outbox, pull, backup / restore,
    speed, against tools/fake_report_server.py on this computer.
 7. manifest.json is up to date.
@@ -635,7 +638,7 @@ def test_updater():
         if os.name != "nt" and shutil.which("make"):
             for d, what in ((set1, "the topic folder"), (os.path.join(root, *m1.split("/")), m1)):
                 code, out = run_make(["update"], d, url)
-                check(code == 0 and "Checking for updates" in out and "up to date" in out,
+                check(code == 0 and "Checking for a new version" in out and "up to date" in out,
                       f"make update in {what}: judge.py --update (up to date)", f"exit {code}\n{out}")
 
         # b) a newer version appears: normal runs wait 10 minutes, --update takes it now
@@ -863,6 +866,225 @@ def test_fast_update():
 def build_version():
     with open(os.path.join(REPO, "VERSION"), encoding="utf-8") as f:
         return f.read().strip()
+
+
+def serve_slow(folder, ttfb=0.0, stall=0.0, every=1, hang=(), log=None):
+    """Like serve(), slowly: wait ttfb seconds before answering manifest.json, pause stall seconds half-way through
+    every every-th other file, and never finish a file whose path ends with one of hang (until shutdown)."""
+    stop, count, lock = threading.Event(), [0], threading.Lock()
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            path = self.path.split("?")[0].lstrip("/")
+            if log is not None:
+                log.append(path)
+            with lock:
+                count[0] += 1
+                n = count[0]
+            full = os.path.join(folder, *path.split("/"))
+            if not os.path.isfile(full):
+                self.send_response(404)
+                self.end_headers()
+                return
+            with open(full, "rb") as f:
+                data = f.read()
+            if path == "manifest.json":
+                time.sleep(ttfb)
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            try:
+                self.wfile.write(data[:len(data) // 2])
+                self.wfile.flush()
+                if any(path.endswith(h) for h in hang):
+                    stop.wait(120)
+                    return
+                if stall and path not in ("manifest.json", "VERSION") and n % every == 0:
+                    time.sleep(stall)
+                self.wfile.write(data[len(data) // 2:])
+            except OSError:
+                pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    real_shutdown = srv.shutdown
+    srv.shutdown = lambda: (stop.set(), real_shutdown())
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+
+
+def load_updater(judge_dir):
+    """A package's own updater.py as a fresh module (in-process checks: counting file reads, a locked file)."""
+    spec = importlib.util.spec_from_file_location("pkg_updater_%d" % time.time_ns(), os.path.join(judge_dir, "updater.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@contextlib.contextmanager
+def update_url(url):
+    old = os.environ.get("JUDGE_UPDATE_URL")
+    os.environ["JUDGE_UPDATE_URL"] = url
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("JUDGE_UPDATE_URL", None)
+        else:
+            os.environ["JUDGE_UPDATE_URL"] = old
+
+
+def installed_version(judge_dir):
+    with open(os.path.join(judge_dir, "manifest.json"), encoding="utf-8") as f:
+        return json.load(f).get("version")
+
+
+def test_update_resilience():
+    """The 4.5.1 field bug (2026-12-13): --update re-hashed all ~23,000 files before any output (minutes on Windows
+    or WSL), every network operation had 2 s (a slow link or a slow first byte failed every time), the stamp was
+    written before the check (an interrupted run blocked the next 10 minutes) and an automatic check failed silently."""
+    print("Updates on slow, broken and interrupted networks")
+    tmp = tempfile.mkdtemp(prefix="judge_slow_")
+    try:
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "build_dist.py"), "--out", tmp, "--no-zip"],
+                       check=True, stdout=subprocess.DEVNULL)
+        root = os.path.join(tmp, "C2_Practice")
+        judge_dir, set1 = os.path.join(root, "Judge"), os.path.join(root, TOPIC3)
+        shutil.copy(os.path.join(SAMPLES, "batch", "grid_ok.cpp"), os.path.join(set1, P31))
+        mine = sha(os.path.join(set1, P31))
+        stamp = os.path.join(judge_dir, ".update_check")
+        version = build_version()
+
+        # a) --update trusts the installed hashes (reads only what changed); --repair reads every file
+        repo2 = make_repo2(tmp, next_version(version), "marker-slow-a")
+        srv, url = serve(repo2)
+        u = load_updater(judge_dir)
+        reads, shown = [], []
+        real = u.file_sha
+        u.file_sha = lambda p: (reads.append(p), real(p))[1]
+        with update_url(url):
+            r = u.check(judge_dir, force=True, progress=lambda text, done: shown.append(text))
+        n_files = len(json.load(open(os.path.join(repo2, "manifest.json"), encoding="utf-8"))["files"])
+        changed = len([x for x in reads if ".update_tmp" not in x])
+        check(r.status == "updated" and changed < 100,
+              f"--update of a {n_files}-file package reads {changed} installed files (only those that changed)",
+              f"{r.status} {r.message} reads {len(reads)}")
+        check(any(t.startswith("Comparing files") for t in shown) and any(t.startswith("Downloading Judge v") for t in shown),
+              "progress: Comparing files ... n/N, Downloading ... MB (n/N)", str(shown[-5:]))
+        reads.clear()
+        with update_url(url):
+            r = u.check(judge_dir, force=True, repair=True)
+        check(r.status == "current" and len(reads) >= n_files,
+              f"--repair re-reads every file ({len(reads)}) and finds nothing to fix", f"{r.status} {r.message}")
+        os.remove(os.path.join(judge_dir, "README.txt"))
+        code, out, _ = run_student(["--update", "--no-color"], set1, url)
+        check(code == 0 and "Checking for a new version ..." in out and "repaired 1 files" in out
+              and os.path.exists(os.path.join(judge_dir, "README.txt")),
+              "--update (same version) puts a missing file back", out[-600:])
+        with open(os.path.join(judge_dir, "README.txt"), "a", encoding="utf-8") as f:
+            f.write("damaged\n")
+        code, out, _ = run_student(["--update", "--no-color"], set1, url)
+        code2, out2, _ = run_student(["--repair", "--no-color"], set1, url)
+        check("up to date" in out and code2 == 0 and "repaired 1 files" in out2
+              and sha(os.path.join(judge_dir, "README.txt")) == sha(os.path.join(repo2, "core", "README.txt")),
+              "a damaged file: --update trusts it, --repair re-reads and fixes it", out2[-600:])
+        srv.shutdown()
+
+        # b) a slow first byte of the manifest and stalled downloads (both longer than the old 2 s): a normal run updates
+        repo2 = make_repo2(tmp, next_version(next_version(version)), "marker-slow-b")
+        os.remove(stamp)
+        srv, url = serve_slow(repo2, ttfb=2.5, stall=2.5, every=2)
+        code, out, dt = run_student([P31, "--no-color"], set1, url)
+        check(code == 0 and "restarting" in out and "ACCEPTED" in out and "marker-slow-b" in read(os.path.join(judge_dir, "judge.py"))
+              and dt < 120, f"slow manifest (2.5 s to the first byte) and stalled files: updated in {dt:.1f} s", out[-800:])
+        srv.shutdown()
+
+        # c) offline: one line with the reason and the fix, judged as usual, quickly; no stamp, so the next run checks again
+        os.remove(stamp)
+        dead = f"http://127.0.0.1:{free_port()}/"
+        code, out, dt = run_student([P31, "--no-color"], set1, dead)
+        lines = [l for l in out.splitlines() if "Update check:" in l]
+        check(code == 0 and "ACCEPTED" in out and len(lines) == 1 and "Couldn't reach GitHub" in lines[0]
+              and "make update" in lines[0] and dt < 15 and not os.path.exists(stamp),
+              f"offline: one line ({lines[0].strip()[:60] if lines else ''}...), judged in {dt:.1f} s, no stamp", out[-800:])
+        code, out, _ = run_student([P31, "--no-color"], set1, dead)
+        check("Update check:" in out, "offline again: the next run checks again (a failed check sets no stamp)")
+        code, out, _ = run_student(["--update", "--no-color"], set1, dead)
+        check(code == 1 and "No update: Couldn't reach GitHub" in out, "--update offline: the reason", out[-400:])
+
+        # d) an interrupted try: no stamp; the verified downloads stay; the next run goes on from there
+        repo2 = make_repo2(tmp, next_version(next_version(next_version(version))), "marker-slow-d")
+        log = []
+        srv, url = serve_slow(repo2, hang=["judge.py"], log=log)
+        env = dict(os.environ, JUDGE_UPDATE_URL=url)
+        env.pop("JUDGE_NO_UPDATE", None)
+        p = subprocess.Popen([sys.executable, STUDENT_JUDGE, P31, "--no-color"], cwd=set1, env=env,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        deadline = time.time() + 60
+        while time.time() < deadline and not any(x.endswith("judge.py") for x in log):
+            time.sleep(0.1)
+        time.sleep(1.0)
+        p.kill()                                  # like closing the terminal: no clean-up at all
+        p.wait()
+        kept = sum(len(fs) for _, _, fs in os.walk(os.path.join(judge_dir, ".update_tmp")))
+        check(not os.path.exists(stamp) and installed_version(judge_dir) != next_version(next_version(next_version(version))),
+              f"killed during the download: no stamp, still the old version ({kept} verified files kept)")
+        srv.shutdown()
+        log2 = []
+        srv, url = serve(repo2, log2)
+        code, out, _ = run_student([P31, "--no-color"], set1, url)
+        done_before = [x for x in log if x.endswith("README.txt")]
+        check(code == 0 and "restarting" in out and "marker-slow-d" in read(os.path.join(judge_dir, "judge.py"))
+              and not os.path.exists(os.path.join(judge_dir, ".update_tmp")) and done_before and kept
+              and not any(x in log2 for x in done_before),
+              f"the next run updates; files verified before the kill are not downloaded again ({done_before})",
+              f"{out[-800:]}\nbefore {log}\nafter {log2}")
+        srv.shutdown()
+
+        # e) a package file another program holds open (Windows: a PDF in a viewer): the rest goes in, the update
+        #    fails with that file's name, the next run finishes it
+        repo2 = make_repo2(tmp, next_version(next_version(next_version(next_version(version)))), "marker-slow-e")
+        busy = os.path.join(set1, "Makefile")
+        if os.path.exists(stamp):
+            os.remove(stamp)
+        srv, url = serve(repo2)
+        u = load_updater(judge_dir)
+        real_move = u.move
+        def locked_move(src, dest):                # Windows: a file open in another program cannot be renamed
+            if busy in (src, dest):
+                raise PermissionError(13, "The process cannot access the file because it is being used")
+            return real_move(src, dest)
+        u.move = locked_move
+        with update_url(url):
+            r = u.check(judge_dir)
+        check(r.status == "failed" and "another program has open" in r.message and TOPIC3 + "/Makefile" in r.message
+              and "marker-slow-e" in read(os.path.join(judge_dir, "judge.py")) and "marker-slow-e" not in read(busy)
+              and not os.path.exists(stamp),
+              "a locked package file: everything else installed, the update fails naming it, no stamp", r.message)
+        u.move = real_move
+        with update_url(url):
+            r = u.check(judge_dir)
+        check(r.status == "updated" and "marker-slow-e" in read(busy) and sha(os.path.join(set1, P31)) == mine,
+              "the next check (file closed) finishes the update; the student's code untouched", r.message)
+        srv.shutdown()
+
+        # f) an old judge.py (before the progress lines) with this updater.py, e.g. dropped in by hand
+        old_judge = subprocess.run(["git", "-C", REPO, "show", "v4.6.1:core/judge.py"], capture_output=True).stdout
+        if old_judge:
+            with open(os.path.join(judge_dir, "judge.py"), "wb") as f:
+                f.write(old_judge)
+            repo2 = make_repo2(tmp, next_version(next_version(next_version(next_version(next_version(version))))),
+                               "marker-slow-f")
+            srv, url = serve(repo2)
+            code, out, _ = run_student(["--update", "--no-color"], set1, url)
+            check(code == 0 and "updated to v" in out and "marker-slow-f" in read(os.path.join(judge_dir, "judge.py")),
+                  "the judge.py of 4.6.1 with this updater.py: --update installs the new version", out[-600:])
+            srv.shutdown()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def write(path, text):
@@ -1331,6 +1553,7 @@ def main():
     timed(test_fast_update)
     timed(test_future_update)
     timed(test_release_moves)
+    timed(test_update_resilience)
     timed(test_crlf_generator)
     timed(test_generated_tests)
     timed(test_stale_tests)
