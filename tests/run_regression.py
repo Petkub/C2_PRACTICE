@@ -64,7 +64,8 @@ FAILED = []
 SECTION = ["start-up", time.time(), None]   # the test section running now, when it began, its last check
 CHECKS = [0]
 START = time.time()
-DONE = [False]          # the summary line was printed (any other way out is reported by stopped())
+DONE = [False]
+ONLY = {x for x in os.environ.get("REGRESSION_ONLY", "").split(",") if x}   # debugging: run only these sections          # the summary line was printed (any other way out is reported by stopped())
 QUICK = "--quick" in sys.argv[1:]
 SINCE = sys.argv[sys.argv.index("--since") + 1] if "--since" in sys.argv[1:-1] else "HEAD"
 CHANGED = None          # --quick: {"<set>/<n>", ...} of problems/batch (main() fills it in); None = every problem
@@ -1634,6 +1635,8 @@ def test_manifest():
 
 def timed(fn, *a):
     """Run one test section and print its wall time (SECTION names it if the run stops in the middle)."""
+    if ONLY and fn.__name__ not in ONLY:
+        return
     t = time.time()
     SECTION[:] = [fn.__name__, t, None]
     fn(*a)
@@ -1698,7 +1701,8 @@ def main():
     if FAILED:
         print(f"{len(FAILED)} FAILED: " + ", ".join(FAILED))
         return 1
-    print("All regression tests passed" + (" (--quick: not a release check)" if QUICK else "") + f". {time.time() - start:.0f} s")
+    print("All regression tests passed" + (" (--quick: not a release check)" if QUICK else "")
+          + (f" (REGRESSION_ONLY={','.join(sorted(ONLY))}: not a release check)" if ONLY else "") + f". {time.time() - start:.0f} s")
     return 0
 
 
