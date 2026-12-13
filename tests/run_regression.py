@@ -226,6 +226,52 @@ def test_samples():
             check(PEAK[0] is not None and 0.1 < PEAK[0] < 16, f"peak memory of a small program is measured: {PEAK[0]} MB")
 
 
+MARGIN = 0.25      # an accepted sample may use at most this share of the 1 s time limit on its slowest test
+
+
+def program_time(exe, fin):
+    """Seconds the program needs on one input, its stdout thrown away: CPU time (user + system, from wait4) on
+    Linux / macOS, which a busy or stalled CI machine does not inflate; wall time on Windows."""
+    with open(fin, "rb") as f:
+        t = time.perf_counter()
+        p = subprocess.Popen([exe], stdin=f, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if os.name == "nt":
+            p.wait()
+            return time.perf_counter() - t
+        _, _, ru = os.wait4(p.pid, 0)
+        p.returncode = 0
+        return ru.ru_utime + ru.ru_stime
+
+
+def test_sample_margin():
+    """Every accepted sample stays far under the time limit on every system. grid_ok.cpp with cin / cout needed
+    0.5 s of CPU on 3-1's big tests on a GitHub macOS runner (libc++; 0.02 s on Linux), so now and then a stalled
+    run went over 1 s twice and the whole-topic check scored 95 / 2000 (run 49101277567, 2026-12-13)."""
+    with open(os.path.join(SAMPLES, "expected.json"), encoding="utf-8") as f:
+        expected = json.load(f)
+    meta = judge.load_meta()
+    st = judge.Style(color=False, ascii_only=True, tty=False)
+    for name, want in expected.items():
+        if want["verdict"] != "AC":
+            continue
+        pdir, _ = judge.find_problem(want["problem"], meta)
+        tmp = tempfile.mkdtemp(prefix="judge_margin_")
+        try:
+            exe, _, _, _ = judge.compile_source(os.path.join(SAMPLES, name), tmp)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ready = exe and pdir and judge.ensure_tests(pdir, st)
+            if not ready:
+                check(False, f"{name}: time margin", "could not compile it or build the tests")
+                continue
+            ins = sorted(glob.glob(os.path.join(glob.escape(judge.tests_dir(pdir)), "*.in")))
+            worst, where = max((min(program_time(exe, fin) for _ in range(2)), os.path.basename(fin)) for fin in ins)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        what = "CPU" if os.name != "nt" else "wall"
+        check(worst <= MARGIN, f"{name}: slowest test {where} takes {worst:.3f} s {what} "
+              f"(at most {MARGIN:.2f} s of the 1 s limit, {sys.platform})", f"{len(ins)} tests")
+
+
 def test_exited_peak():
     """A program that exits before the first memory reading must not get the judge's own size (wait4's ru_maxrss)."""
     if os.name == "nt":
@@ -1625,6 +1671,7 @@ def main():
         judge = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(judge)
         timed(test_samples)
+        timed(test_sample_margin)
         timed(test_exited_peak)
         timed(test_missed_last_reading)
         timed(test_cli)
