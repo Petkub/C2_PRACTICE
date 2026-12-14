@@ -27,8 +27,10 @@ Default memory limit 256 MB (Camp 2), not C1's 64 MB.
 **Solutions never go in this repo** (it is public: GitHub raw serves the updates). Problem sources, official
 solutions, generators and the solution book live in the teacher-only folder `C2_PRACTICE_SRC/` next to this repo
 (`/usr/bin/python3 build.py check 4/5`, `/usr/bin/python3 build.py all` exports test data, problems.json, sets.json and PDFs here).
-Today it judges batch problems (`judge.py`). We are adding interactive and communication problems,
-and it updates itself from this GitHub repo so bugs can be fixed without re-sending zip files.
+Today it judges batch problems (`judge.py`) and updates itself from this GitHub repo so bugs can be fixed without
+re-sending zip files. Interactive / communication problems: a future idea, not planned now (teacher, 2026-12-14); keep
+the existing code (the batch judge) working. No interactive or communication code exists in this repo (none in its git
+history either): the "Interactive protocol" and "Communication problems" sections below are design notes only.
 
 ## Hard constraints (never break these)
 
@@ -62,18 +64,16 @@ C2_PRACTICE/
   CLAUDE.md
   core/                         # what students get inside Judge/
     judge.py                    # batch judge (existing, keep working)
-    interactive_judge.py        # interactive problems (prototype exists)
-    communication_judge.py      # TODO: IOI-style manager + stub
+    (interactive_judge.py, communication_judge.py: a future idea, not written)
     updater.py                  # self-update from GitHub (manifest + SHA-256), see below
     report.py                   # results to the teacher, code copies (same file in both packages)
-    config.json                 # report endpoint (the teacher's Apps Script Web App URL)
+    config.json                 # report endpoint (DumbBot /api/report)
     include/bits/stdc++.h       # macOS fallback header
   problems/
     batch/<NN_Name>/N/*.in|out, gen.py, manifest.json   # see "Compact test data" below
     batch/problems.json         # problem bank: id -> title, tier, dir (<NN_Name>/N), samples, optional ml (MB)
     batch/sets.json             # topic K -> dir, group, problem ids (id = 100*K + N)
-    interactive/<name>/{problem.json, interactor.cpp, tests/NN.in}
-    communication/<name>/{problem.json, manager.cpp, stub/, tests/}
+    (interactive/, communication/: a future idea, none yet)
   student/                      # student-side files outside Judge/ (copied by build_dist.py)
     README.txt, .vscode/
     00_Mixed/README.txt                                           # one neutral line (build.py all writes it)
@@ -87,15 +87,14 @@ C2_PRACTICE/
     set_files/template.cpp                                        # (empty) -> <NN_Name>/<slot>/<no.>-<slot>.cpp
   samples/                      # known-verdict programs used as regression tests
     batch/grid_ok.cpp, grid_int.cpp, grid_loop.cpp, grid_crash.cpp, grid_syntax.cpp      # problem 3-1
-    interactive/guess_ok.cpp, guess_noflush.cpp, guess_linear.cpp, guess_crash.cpp
     expected.json               # {"batch/grid_ok.cpp": {"problem": "3-1", "verdict": "AC", "score": 100}, ...}
                                 # verdict: AC/WA/TLE/RE/MLE/CE (first failing test); "score" optional (runs all tests)
   tools/
     layout.py                   # the names of the student package (slot, code_path, pdf_path, old_name): the one place
     build_manifest.py           # writes manifest.json (VERSION + SHA-256 of every file in Judge/); --check for CI
     bot_index.py                # writes bot_index.json (the teacher's bot imports it; called by build_manifest.py)
-    fake_report_server.py       # local stand-in for the Apps Script Web App (tests, trying by hand)
-    moves/problems_<v>.json     # problems.json of release <v> (from 4.0.0 on; none yet), see "Self-update"
+    fake_report_server.py       # local stand-in for the report server (tests, trying by hand)
+    moves/problems_<v>.json     # problems.json of release <v> (4.0.0 ... 4.6.1), see "Self-update"
     replaced.json               # old English title -> "NN_Name/n" of replaced problems (written by build.py all)
     update_problem_manifest.py  # refreshes problems/batch/<NN_Name>/N/manifest.json after adding tests; --check --all in CI
     build_dist.py               # builds the student zip (C2_Practice/ layout with Judge/ and one folder per problem)
@@ -151,7 +150,7 @@ that folder is `core/.build/` (git-ignored, never shipped: `build_manifest.py` s
 - The last 8 KB of the program's stderr are kept; after an RE the last 5 lines are shown (exception text, assert).
 - Samples for the regression suite: `*_mle.cpp`, `*_throw.cpp`, `*_warn.cpp` next to the AC/WA/TLE/RE/CE ones.
 
-## Interactive protocol (already implemented, keep compatible)
+## Interactive protocol (design notes: a future idea, not implemented in this repo)
 
 - Interactor is called as `interactor <input-file> <output-file>` and talks to the student on stdin/stdout.
 - Exit code: `0` OK, `1` Wrong Answer, `2` Presentation Error (treated as WA), `3` judge failure.
@@ -161,30 +160,33 @@ that folder is `core/.build/` (git-ignored, never shipped: `build_manifest.py` s
   (`cin.tie(0); ios::sync_with_stdio(0);` disables the automatic flush; the course template has it).
 - Times are wall-clock on the student's machine: fine for practice, not for ranking.
 
-## Communication problems (next, design before coding)
+## Communication problems (a future idea, not planned now; design before coding)
 
 Manager process + one or more student processes linked by pipes, with a stub/grader header the
-student includes. Reuse the pipe relay and transcript code from `interactive_judge.py`.
+student includes, reusing the interactive pipe relay and transcript (when that exists).
 Propose the design and wait for approval before writing it.
 
-## Reports to the teacher (`core/report.py`, branch grader-discord; design `C2_PRACTICE_SRC/plans/GRADER_DESIGN.md`)
+## Reports to the teacher (`core/report.py`; first design `C2_PRACTICE_SRC/plans/GRADER_DESIGN.md`, Apps Script era)
 
 - `core/report.py`, `tools/fake_report_server.py` and `tests/report_tests.py` are **the same file** in C2_PRACTICE and
   C2_MOCK (the regression compares them when the sibling repo is next to this one): change both. judge.py gives
   report.py a `report.Package` (`report_package()`: pid -> problem label, slot path, title, set, set_kind).
 - Only an installed package reports (`Judge/manifest.json`, `report_ready()`), never `core/judge.py` in the repo.
-  Endpoint: `core/config.json` "endpoint" (the teacher's Apps Script `/exec` URL; empty = no reports, no question);
+  Endpoint: `core/config.json` "endpoint" (DumbBot `https://dumbgrader.petkub2543.workers.dev/api/report`;
+  empty = no reports, no question);
   `JUDGE_REPORT_URL` overrides it (`off`; `http://127.0.0.1:PORT/` for tests). The regression sets
-  `JUDGE_REPORT_URL=off` and `STUPIDGRADER_HOME` (a temp folder) so no test touches Google or the real login file.
+  `JUDGE_REPORT_URL=off` and `STUPIDGRADER_HOME` (a temp folder) so no test touches the real server or the real login file.
 - Login file shared by both packages: `~/.config/stupidgrader/student.json` (Windows `%APPDATA%\stupidgrader\`),
   `Judge/.student` overrides it; `Judge/.outbox.jsonl`, `Judge/.report_state.json` (dot files: never shipped or
   touched by the updater). The first judged run asks only in a terminal that can type (code, then two consents).
 - After the score (not with `--stop`, not for a CE or an empty file): one event to the outbox, then every waiting event
-  is POSTed, at most 3 s, after the result is printed (Apps Script answers with a 302: urllib follows it as a GET).
+  is POSTed, at most 3 s, after the result is printed. DumbBot answers the POST itself (the Apps Script server
+  answered with a 302, which urllib follows; report.py's comments still say so).
   Every report entry point in judge.py catches its own errors: judging must never be slower or break.
 - `--pull` / `--restore` never overwrite written code: a different version goes to `<set folder>/old/<slot>_cloud_<date>.cpp`
-  (`_backup_`). The server side (Code.gs, its node tests and the teacher's setup guide) is in
-  `C2_PRACTICE_SRC/tools/apps_script/`.
+  (`_backup_`). The server is DumbBot (private repo C2_BOT, `POST /api/report` in `src/index.ts`, same protocol).
+  The old Apps Script server (Code.gs, its node tests, the setup guide) in `C2_PRACTICE_SRC/tools/apps_script/`
+  is history.
 
 ## Self-update (implemented: `core/updater.py`, hooks in `judge.py`)
 
@@ -261,7 +263,9 @@ Propose the design and wait for approval before writing it.
   started after the fast updater, so it has no `tools/legacy_manifest.json`. Never add a legacy manifest here.
 - Moves (releases after 4.0.0 move, replace and re-title problems): `moves` is {sha256 of an earlier release's
   `problems.json`: [[from, to], ...]}, built by `build_manifest.py` from `tools/moves/problems_<v>.json` (exact bytes of
-  release `<v>`; none exist yet). The same English title = the same problem (`RENAMED` in `build_manifest.py` maps an
+  release `<v>`; only these files make moves, git tags are not read.
+  Now: 4.0.0, 4.2.0, 4.2.1, 4.3.0, 4.4.0, 4.5.0, 4.5.1, 4.5.3, 4.6.0, 4.6.1; 4.6.2 has the bytes of
+  4.6.1). The same English title = the same problem (`RENAMED` in `build_manifest.py` maps an
   old title to a new one; without it a re-title counts as a replacement); a replaced problem (`tools/replaced.json`)
   goes to `<topic>/old/<n>_<OldTitle>.cpp`. After an update, `follow_moves` finds the hash of the `problems.json` it
   replaced (in `Judge/.backup/`), applies the pairs once (`Judge/.moves_done`) under the rules of hard constraint 3,
@@ -290,7 +294,6 @@ python3 tools/build_manifest.py --check  # CI: fails if manifest.json or bot_ind
 python3 tools/bot_index.py              # only the bot's problem list (bot_index.json); --check
 python3 tools/build_dist.py              # build dist/C2_Practice/ + dist/C2_Practice.zip (--out DIR, --no-zip)
 python3 core/judge.py samples/batch/grid_ok.cpp 3-1       # judge one file from the repo (topic 3, problem 1)
-python3 core/interactive_judge.py guess samples/interactive/guess_ok.cpp
 ```
 In a student package (`dist/C2_Practice/`):
 ```

@@ -56,7 +56,8 @@ Students never clone this repo: they download `C2_Practice.zip` once from
 from this repo** every time you push to `main`.
 
 **4.0.0 is the first release students get.** No student has an older package, so nothing in the code or in this
-guide handles older layouts.
+guide handles older layouts. **Now:** the current version is in `VERSION` (4.6.2 on 2026-12-14), and students use
+it (they started the Mixed sets in 2026-12).
 
 **The student package: one folder per problem.** (The names are written down once, in `tools/layout.py`.)
 
@@ -151,7 +152,7 @@ tools/build_manifest.py   writes manifest.json (hashes of everything students ge
 tools/bot_index.py        writes bot_index.json: the problem list the teacher's Discord bot imports by itself after a
                           release (labels, titles, sets, tiers, PDF names); students never get it (not in the manifest)
 tools/build_dist.py       builds dist/C2_Practice.zip for new students (dist/ is not committed)
-tools/moves/              problems_<version>.json of earlier releases (from 4.0.0 on; none yet): how students' files
+tools/moves/              problems_<version>.json of earlier releases (4.0.0 ... 4.6.1): how students' files
                           find their problems after a release that moves them (section 4f)
 tools/replaced.json       titles of problems that were replaced by new ones (their files go to <topic>/old/);
                           written by C2_PRACTICE_SRC build.py all
