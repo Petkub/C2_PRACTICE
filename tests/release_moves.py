@@ -34,7 +34,14 @@ Edge cases, on the newest released version:
 - the old/ file already holds code: that file is kept, and the incoming file goes to <n>_<OldTitle>-2.cpp;
 - the old/ file exists but is empty: it counts as a starter, and the incoming file takes its place, so no written
   code is lost;
-- an untouched starter in a replaced slot: nothing is moved and no old/ file appears."""
+- an untouched starter in a replaced slot: nothing is moved and no old/ file appears;
+- (d) a replaced slot's file is the untouched template with the student's function above main(): it is code, so
+  it goes to old/ like any other;
+- (e) the old/ file holds such a file: it is code, so it is kept and the incoming file goes to -2.
+(d) and (e) fail when the moves are decided by an updater before 4.6.3 (its starter test only looked at the end of
+the file), so they also show that the moves run in the new build's code (the restarted judge), not in the old judge
+that downloaded it."""
+TEMPLATE_MAIN = "int32_t main() {\n    cin.tie(0); ios::sync_with_stdio(0);\n\n    return 0;\n}\n"
 import functools, glob, hashlib, http.server, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, threading
 import time
 
@@ -78,7 +85,7 @@ def sources(new_problems=None):
     tag has (an unpushed release such as 4.5.2, newest commit of that version). A version whose problems.json has
     the same bytes as the build under test (new_problems) has nothing to move but is still updated (labelled
     "same problems"): every release must reach the new build."""
-    if not os.path.isdir(os.path.join(REPO, ".git")):
+    if not os.path.exists(os.path.join(REPO, ".git")):      # a dir, or a file in a git worktree
         return []
     tags = [t for t in git("tag").split() if re.fullmatch(r"v[0-9]+(\.[0-9]+)*", t) and vkey(t) >= (4,)]
     out = [(t[1:], t) for t in tags]
@@ -229,6 +236,12 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
             del written[starter]
             pre[order[0]] = "// my earlier copy, already in old/\n"      # (a) the old/ file already holds code
             pre[order[1]] = ""                                           # (b) an empty file with that name
+            if len(order) >= 5:                      # (d), (e): a function above an untouched template main()
+                d_dir, e_dir = replaced[order[3]]["dir"], replaced[order[4]]["dir"]
+                written[order[3]] = (f"#include <bits/stdc++.h>\nusing namespace std;\n\nint helper_{d_dir[1:3]}"
+                                     f"_{d_dir[4:]}(int x) {{ return 2 * x; }}\n\n" + TEMPLATE_MAIN)
+                pre[order[4]] = (f"#include <bits/stdc++.h>\nusing namespace std;\n\nint mine_{e_dir[1:3]}"
+                                 f"_{e_dir[4:]}(int x) {{ return x; }}\n\n" + TEMPLATE_MAIN)
             for pid, text in pre.items():
                 os.makedirs(os.path.dirname(old_dst[pid]), exist_ok=True)
                 with open(old_dst[pid], "w", encoding="utf-8") as f:
@@ -274,7 +287,8 @@ def one_update(label, ref, tmp, url, repo2, T, layout, renamed, edge=False):
             bad.append(f"{e['dir']}: slot not a fresh empty starter: {read(code[pid])!r}")
     n_moved = len([p for p in replaced if p != starter])
     check(not bad, f"{label}: {n_moved} replaced Mixed slots: the code is in <set>/old/<n>_<OldTitle>.cpp, "
-          "a fresh empty starter in the slot" + (", edge cases (a) (b) (c) as documented" if edge else ""), bad)
+          "a fresh empty starter in the slot" + (", edge cases (a) (b) (c)"
+          + (" (d) (e)" if len(pre) >= 3 else "") + " as documented" if edge else ""), bad)
     check(all(read(code[pid]) == written[pid] for pid in keep),
           f"{label}: {len(keep)} unchanged Mixed slots keep their code ({', '.join(mixed[p]['dir'] for p in keep)})"
           + (f", {len(retitled)} of them re-titled" if retitled else ""))

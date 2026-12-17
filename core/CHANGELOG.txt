@@ -1,5 +1,13 @@
 POSN Practice Judge - changes
 
+4.6.3  อัปเดตปลอดภัยขึ้นสำหรับไฟล์ที่เขียนฟังก์ชันไว้เหนือ main() · โจทย์ไม่เปลี่ยน
+       - ไฟล์ที่มีฟังก์ชันหรือคอมเมนต์ของคุณอยู่เหนือ main() ที่ยังไม่ได้แก้ นับเป็นโค้ดของคุณเสมอ เมื่อการอัปเดตย้ายหรือเปลี่ยนโจทย์
+         ไฟล์นี้จะย้ายตามโจทย์ของมัน และจะไม่ถูกเขียนทับ
+         Safer updates: a file with your own functions or comments above an untouched main() always counts as your
+         code; when an update moves or replaces problems, it follows its problem and is never written over.
+       - โจทย์ ชุดทดสอบ และไฟล์โค้ดของคุณไม่เปลี่ยน
+         No problem, test or code file changes.
+
 4.6.2  อัปเดตเวอร์ชันใหม่ได้เสถียรขึ้น · คำสั่งใหม่ --repair · โจทย์ไม่เปลี่ยน
        - การอัปเดตอัตโนมัติรับมือเน็ตช้าหรือหลุดเป็นช่วง ๆ ได้ และแสดงความคืบหน้าระหว่างตรวจไฟล์และดาวน์โหลด
          Updates are more reliable: a slow or patchy connection is fine now, and the judge shows its progress

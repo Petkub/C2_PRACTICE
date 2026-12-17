@@ -46,7 +46,8 @@ history either): the "Interactive protocol" and "Communication problems" section
    the manifest's `moves` let a student's written file follow its problem once (`follow_moves` in `updater.py`): by
    English title to `<topic>/<slot>/<no.>-<slot>.cpp`; a replaced problem's file to `<topic>/old/<n>_<OldTitle>.cpp`;
    never over written code (on a clash the incoming file goes to `<topic>/old/<name>_moved.cpp` and the judge
-   prints it); empty starters stay; nothing deleted; every move printed once (`show_moves` in `judge.py`), the
+   prints it); empty starters stay (`is_starter`: an empty file or the exact template, its `#include` /
+   `using` lines + the untouched main(); since 4.6.3 a function or comment above main() is code); nothing deleted; every move printed once (`show_moves` in `judge.py`), the
    second run is quiet.
 4. **Never delete files the updater does not own.** No "wipe and reinstall" step, ever.
 5. **Fail safe.** If the network is down or too slow, a file is locked or a hash does not match, keep the current
@@ -264,8 +265,8 @@ Propose the design and wait for approval before writing it.
 - Moves (releases after 4.0.0 move, replace and re-title problems): `moves` is {sha256 of an earlier release's
   `problems.json`: [[from, to], ...]}, built by `build_manifest.py` from `tools/moves/problems_<v>.json` (exact bytes of
   release `<v>`; only these files make moves, git tags are not read.
-  Now: 4.0.0, 4.2.0, 4.2.1, 4.3.0, 4.4.0, 4.5.0, 4.5.1, 4.5.3, 4.6.0, 4.6.1; 4.6.2 has the bytes of
-  4.6.1). The same English title = the same problem (`RENAMED` in `build_manifest.py` maps an
+  Now: 4.0.0, 4.2.0, 4.2.1, 4.3.0, 4.4.0, 4.5.0, 4.5.1, 4.5.3, 4.6.0, 4.6.1; 4.6.2 and 4.6.3 have the
+  bytes of 4.6.1). The same English title = the same problem (`RENAMED` in `build_manifest.py` maps an
   old title to a new one; without it a re-title counts as a replacement); a replaced problem (`tools/replaced.json`)
   goes to `<topic>/old/<n>_<OldTitle>.cpp`. After an update, `follow_moves` finds the hash of the `problems.json` it
   replaced (in `Judge/.backup/`), applies the pairs once (`Judge/.moves_done`) under the rules of hard constraint 3,
